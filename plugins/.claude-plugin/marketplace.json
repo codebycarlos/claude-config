@@ -40,5 +40,5 @@
       "description": "Changing and checking the Claude configuration: how the repos deploy, the health check, the memory permanence guard and the deploy-drift guard"
     }
   ],
-  "description": "The author's public Claude Code plugins: writing, GitHub workflow, PR review, UI design, subagents, developer tools and setup maintenance"
+  "description": "The author's public Claude Code plugins: writing, GitHub workflow, PR review, UI design, subagents, developer tools, nodeterm and setup maintenance"
 }
