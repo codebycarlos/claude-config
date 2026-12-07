@@ -1,6 +1,6 @@
 {
   "name": "setup-maintenance",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "description": "Changing and checking the Claude configuration: how the repos deploy, the health check, the memory permanence guard and the deploy-drift guard",
   "author": {
     "name": "setup-maintenance"

@@ -17,7 +17,7 @@ def public_example(settings):
     return shown
 
 
-APP_HOOK_MARKERS = ("/Library/Application Support/", "claude-island", ".kanban-code", ".nodeterm", "record-session-tty")
+APP_HOOK_MARKERS = ("/Library/Application Support/", "claude-island", ".kanban-code", "record-session-tty")
 
 
 def app_installed(group):
