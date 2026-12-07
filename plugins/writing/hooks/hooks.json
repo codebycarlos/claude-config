@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -S \"$HOME/.claude/lib/dispatch.py\" \"${CLAUDE_PLUGIN_ROOT}/hooks/concision-warn.py\"",
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -S \"$HOME/.claude/lib/dispatch.py\" \"${CLAUDE_PLUGIN_ROOT}/hooks/my-voice-context.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "modules": [
+    "./register.tsx"
+  ]
+}

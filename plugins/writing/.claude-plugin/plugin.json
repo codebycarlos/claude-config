@@ -1,0 +1,20 @@
+{
+  "name": "writing",
+  "version": "1.5.0",
+  "description": "Writing rules enforced: reply length and phrasing checks, the slopcheck tool and emission guard, drafting in the author's voice, document style, the miss ledger, and the critic and fact-checker agents",
+  "author": {
+    "name": "claude-setup"
+  },
+  "userConfig": {
+    "mode": {
+      "type": "string",
+      "title": "Mode",
+      "description": "live adds the context; watch logs what the hook would add and adds nothing",
+      "default": "live",
+      "options": [
+        "watch",
+        "live"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# Files the slopcheck commit guard leaves alone. One pattern per line, relative
+# to this directory; a trailing / covers everything under it. Override for a
+# single run with --no-ignore.
+
+# An imported accessibility standard and its component guides. The wording is
+# the source's, so a rewrite would misquote it.
+plugins/ui-design/skills/accessibility-rules/references/
+
+# No CHANGELOG lives here yet, but its wording would be the release history rather
+# than an instruction.
+CHANGELOG*
+
+# The list of sources behind slopcheck's rules. It quotes the words each source
+# bans, so the checker fires on its own bibliography.
+lib/SLOPCHECK-SOURCES.md

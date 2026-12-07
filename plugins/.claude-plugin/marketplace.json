@@ -1,0 +1,44 @@
+{
+  "name": "claude-setup-public",
+  "owner": {
+    "name": "claude-setup"
+  },
+  "plugins": [
+    {
+      "name": "writing",
+      "source": "./writing",
+      "description": "Writing rules enforced: reply length and phrasing checks, the slopcheck tool and emission guard, drafting in the author's voice, document style, the miss ledger, and the critic and fact-checker agents"
+    },
+    {
+      "name": "github",
+      "source": "./github",
+      "description": "GitHub workflow: push, PR and review-reply mechanics, Bash command guards and rewrites, push, merge and PR-text guards and the stranded-work check"
+    },
+    {
+      "name": "pr-review",
+      "source": "./pr-review",
+      "description": "Reviewing pull requests: an adversarial reviewer agent that tries to prove a PR, branch, document or claim wrong"
+    },
+    {
+      "name": "ui-design",
+      "source": "./ui-design",
+      "description": "UI and design work: accessibility rules, Figma mockups and motion matching, and the UI claim guard"
+    },
+    {
+      "name": "subagents",
+      "source": "./subagents",
+      "description": "Subagent defaults: the haiku, sonnet, opus and web-research workers, and the model default rewrite"
+    },
+    {
+      "name": "dev-tools",
+      "source": "./dev-tools",
+      "description": "Developer tools: open diffs and files in Zed, the quiet transcript display and the TypeScript language server wrapper"
+    },
+    {
+      "name": "setup-maintenance",
+      "source": "./setup-maintenance",
+      "description": "Changing and checking the Claude configuration: how the repos deploy, the health check, the memory permanence guard and the deploy-drift guard"
+    }
+  ],
+  "description": "The author's public Claude Code plugins: writing, GitHub workflow, PR review, UI design, subagents, developer tools, nodeterm and setup maintenance"
+}

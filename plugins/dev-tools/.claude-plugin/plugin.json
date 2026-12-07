@@ -1,0 +1,16 @@
+{
+  "name": "dev-tools",
+  "version": "1.3.1",
+  "description": "Developer tools: open diffs and files in Zed, the quiet transcript display and the TypeScript language server wrapper",
+  "author": {
+    "name": "claude-setup"
+  },
+  "userConfig": {
+    "watch": {
+      "type": "boolean",
+      "title": "Watch only",
+      "description": "Log the Zed .diff guard instead of denying the call",
+      "default": true
+    }
+  }
+}

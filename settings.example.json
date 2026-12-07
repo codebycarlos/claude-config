@@ -1,0 +1,74 @@
+{
+  "env": {
+    "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT": "0",
+    "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "30",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "DISABLE_AUTOUPDATER": "1",
+    "BASH_MAX_OUTPUT_LENGTH": "15000",
+    "MAX_MCP_OUTPUT_TOKENS": "12000",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "0",
+    "CLAUDE_CODE_TMUX_TRUECOLOR": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "deny": [
+      "SendFeedback"
+    ]
+  },
+  "hooks": {},
+  "enabledPlugins": {
+    "ruby-lsp@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "cc-plugin-you-should-know@builtin": true,
+    "swift-lsp@claude-plugins-official": true,
+    "pr-review@claude-setup-public": true,
+    "dev-tools@claude-setup-public": true,
+    "subagents@claude-setup-public": true,
+    "setup-maintenance@claude-setup-public": true,
+    "ui-design@claude-setup-public": true,
+    "writing@claude-setup-public": true,
+    "github@claude-setup-public": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-setup-public": {
+      "source": {
+        "source": "directory",
+        "path": "$HOME/Code/claude-setup/plugins"
+      }
+    },
+    "claude-setup-private": {
+      "source": {
+        "source": "directory",
+        "path": "$HOME/Code/claude-setup-private/plugins"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": 300000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 400000
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high",
+      "autoCompactWindow": 300000
+    }
+  },
+  "askUserQuestionTimeout": "5m",
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "editorMode": "normal",
+  "verbose": false,
+  "fileCheckpointingEnabled": true,
+  "remoteControlAtStartup": false,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": false
+}

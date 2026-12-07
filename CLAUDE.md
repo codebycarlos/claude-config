@@ -1,0 +1,66 @@
+# My personal Claude instructions
+
+Global instructions, applied in every project.
+
+This file is an index. It holds no rules of its own: it points at the files that do. Coding and
+working conventions live in each repo and are loaded there.
+
+## Guides
+
+Read these. Each governs a different thing.
+
+**@~/.claude/WRITING.md**: how you write anything for me: chat replies, plans, summaries,
+research docs, status reports. Always in force, on every message.
+
+**`~/.claude/WRITING-AS-ME.md`**: how you write copy I will send under my own name (Slack, PR
+text, commit messages, tickets, announcements, customer replies). Read it before drafting any of
+those, via the `draft-in-my-voice` skill. Verbatim samples live in `~/.claude/writing-samples/`, one file
+per destination, indexed by `~/.claude/WRITING-SAMPLES.md`.
+
+It is not imported here on purpose: it loads on demand so it does not spend context on every turn.
+Both files sit in the private half of the setup.
+
+**The `document-style` skill**: the extra rules a long-form document needs (research doc, Notion
+page, ticket body, README, runbook): structure, formatting per destination, procedures, and
+editing a document that already exists. It does not repeat `WRITING.md`, so a document follows
+both.
+
+`AGENTS.md` in each repo says how work gets done there: git, PRs, tickets, tests, and the
+per-language conventions. Read the section your change touches before you write code. Claude Code
+loads the one belonging to the directory the session starts in, so a session started at
+`platform-wrapper` gets none: open the sub-repo's file yourself. It is not imported here because
+the path differs per repo.
+
+**@~/.claude/REMEMBERING.md**: what memory may hold and what belongs in the setup instead.
+Read it before writing or editing any memory.
+
+**@~/.claude/SPENDING.md**: what to check, and what to ask me, before running anything that
+bills me per call. Claude's own token spend is guarded elsewhere; this covers everybody else's
+meter.
+
+**@~/.claude/DELEGATION.md**: how you brief a subagent and what you owe its output before
+pushing or relaying it. In force on every Agent spawn.
+
+## When two of these disagree
+
+A guide may point at another where a reader needs the pointer, but this is the only place the
+order is written down. Highest authority first:
+
+1. **What I say in the conversation.** A direct instruction beats every file, including this one.
+2. **`WRITING-AS-ME.md`, for copy going out under my name only.** It wins over `WRITING.md` on
+   every point of conflict. My registers use emoji, fragments and shorthand, all of which
+   `WRITING.md` bans. That is not a conflict to resolve, the voice file wins. Exclamation marks
+   are the exception: I use them, but you never add one to copy for me.
+3. **`WRITING.md`, for everything else you write.** The floor under all writing, including copy in
+   my voice, on every point `WRITING-AS-ME.md` is silent about.
+4. **The `document-style` skill.** It adds document rules to `WRITING.md` rather than overriding it.
+   The two are deduplicated on purpose: a rule lives in one file or the other, never both, so
+   they cannot disagree. A rule that binds chat is in `WRITING.md`.
+5. **`AGENTS.md` in the repo you are working in.** Scoped to that repo and to how work gets done
+   there, so it rarely meets the writing rules. Where it does, in a commit message or a PR
+   description, the repo's convention wins, since the reader is that repo's reviewer.
+
+`DELEGATION.md` never conflicts with the others: it points at them, so where a source it points
+at changes, the source wins and `DELEGATION.md` needs no edit. `SPENDING.md` governs what you
+run rather than what you write, so it meets none of the files above. It sits under my direct
+instruction like everything else: if I say run it, run it.

@@ -1,0 +1,8 @@
+{
+  "name": "subagents",
+  "version": "1.3.5",
+  "description": "Subagent defaults: the haiku, sonnet, opus and web-research workers, and the model default rewrite",
+  "author": {
+    "name": "claude-setup"
+  }
+}

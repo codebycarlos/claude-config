@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+#
+# git-on
+#
+#   git-on <branch> <git args...>
+#
+# Runs a git command against the checkout that holds <branch>, without ever
+# switching a branch.
+#
+# The problem it solves: a chained `git checkout <branch> && git commit --amend`
+# rewrites whatever the current branch is when the checkout fails, and a checkout
+# fails whenever the branch is already held by a linked worktree. Piping the
+# checkout through `head` or `tail` hides the failure, because a pipeline exits
+# with the status of its last command and there is no `set -o pipefail` in the
+# interactive shell.
+#
+# Here the branch is an argument rather than ambient state. If no worktree holds
+# it, nothing runs.
+
+set -uo pipefail
+
+usage() {
+  echo "usage: git-on <branch> <git args...>" >&2
+  echo >&2
+  echo "  git-on my-branch commit --amend -F msg.txt" >&2
+  echo "  git-on my-branch log -1 --format=%H" >&2
+}
+
+if [ "$#" -lt 2 ]; then
+  usage
+  exit 2
+fi
+
+branch="$1"
+shift
+
+if ! git rev-parse --git-common-dir >/dev/null 2>&1; then
+  echo "git-on: not inside a git repository" >&2
+  exit 2
+fi
+
+# bash 3.2 on macOS has no mapfile, so collect the matches by hand.
+paths=()
+while IFS= read -r line; do
+  [ -n "$line" ] && paths+=("$line")
+done < <(
+  git worktree list --porcelain | awk -v want="refs/heads/$branch" '
+    /^worktree /  { path = substr($0, 10) }
+    /^branch /    { if (substr($0, 8) == want) print path }
+  '
+)
+
+if [ "${#paths[@]}" -eq 0 ]; then
+  if git show-ref --verify --quiet "refs/heads/$branch"; then
+    echo "git-on: no worktree holds '$branch'. Add one with: git worktree add <path> $branch" >&2
+  else
+    echo "git-on: no branch '$branch' in this repository" >&2
+  fi
+  exit 1
+fi
+
+if [ "${#paths[@]}" -gt 1 ]; then
+  echo "git-on: '$branch' resolves to ${#paths[@]} worktrees: ${paths[*]}" >&2
+  exit 1
+fi
+
+exec git -C "${paths[0]}" "$@"

@@ -1,0 +1,16 @@
+#!/bin/sh
+self=$(cd "$(dirname "$0")" && pwd -P)/$(basename "$0")
+real=
+oldifs=$IFS
+IFS=:
+for dir in $PATH; do
+  cand=$dir/typescript-language-server
+  if [ -x "$cand" ] && [ "$(cd "$(dirname "$cand")" && pwd -P)/$(basename "$cand")" != "$self" ] && [ "$cand" != "$HOME/.local/bin/typescript-language-server" ]; then
+    real=$cand
+    break
+  fi
+done
+IFS=$oldifs
+[ -n "$real" ] || { echo "typescript-language-server: real binary not found" >&2; exit 127; }
+export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--max-old-space-size=${TS_LSP_MAX_MB:-2048}"
+exec "$real" "$@"

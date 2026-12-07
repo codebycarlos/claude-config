@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|Artifact|mcp__claude-in-chrome__navigate|mcp__claude-in-chrome__tabs_create_mcp|mcp__dev-tools__open-zed-diff",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -S \"$HOME/.claude/lib/dispatch.py\" \"${CLAUDE_PLUGIN_ROOT}/hooks/screen-guard.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
