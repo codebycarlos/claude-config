@@ -77,6 +77,7 @@ GH_FILE_FLAGS = {"--body-file", "-F", "--notes-file"}
 GH_FIELD_FLAGS = {"-f", "-F", "--field", "--raw-field", "--input"}
 SEPARATORS = {";", "&&", "||", "|", "&"}
 ASSIGNMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+VARIABLE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)")
 GITHUB_SLUG = re.compile(r"github\.com[:/]([^/\s]+/[^/\s]+?)(?:\.git)?\s*$")
 API_SLUG = re.compile(r"repos/([^/\s]+/[^/\s]+)")
 
@@ -335,16 +336,23 @@ def file_writes(seg, here):
     return [("path", resolve(here, f), None, "") for f in found if f]
 
 
+def substitute(word, names):
+    return VARIABLE.sub(lambda m: names.get(m.group(1) or m.group(2), m.group(0)), word)
+
+
 def bash_writes(command, cwd):
     """Each write a command makes, as (kind, path, repo slug, text)."""
     try:
         words = split_words(command)
     except ValueError:
         return []
-    found, here = [], cwd
+    found, here, names = [], cwd, {}
     for seg in segments(words):
         while ASSIGNMENT.match(word_at(seg, 0)):
+            name, _, value = seg[0].partition("=")
+            names[name] = substitute(value, names)
             seg = seg[1:]
+        seg = [substitute(word, names) for word in seg]
         if not seg:
             continue
         changes_dir = seg[0] == "cd"

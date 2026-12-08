@@ -76,6 +76,8 @@ CASES = [
     ("inside gh terms on a neutral repo", call(acme, "Bash", {"command": "gh pr create --repo me/setup --title 'from acme'"}), True),
     ("inside pushes a foreign checkout", call(acme, "Bash", {"command": f"git -C {other} push"}), True),
     ("inside pushes a neutral checkout", call(acme, "Bash", {"command": f"git -C {neutral} push"}), False),
+    ("a variable set earlier names the checkout", call(acme, "Bash", {"command": f"R={acme}; git -C $R commit -m x"}), False),
+    ("a variable set earlier names a foreign checkout", call(acme, "Bash", {"command": f"R={other}; git -C ${{R}} push"}), True),
     ("read-only commands pass", call(acme, "Bash", {"command": f"git -C {other} log; gh pr view 1 --repo you/x"}), False),
     ("inside cp into another folder", call(acme, "Bash", {"command": f"cp a {other}/"}), True),
     ("inside cp into itself", call(acme, "Bash", {"command": f"cp a {acme}/b"}), False),
