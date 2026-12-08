@@ -7,11 +7,15 @@ of the code, so they build on something nobody committed and nobody can find
 later.
 
 Reporting every dirty file would be useless here: the platform-wrapper root
-alone carries eighty untracked probe scripts that are meant to stay untracked.
-So the hook reports a change only when all of these hold:
+alone carries eighty untracked probe scripts that are meant to stay untracked,
+and other sessions dirty their own worktrees. So the hook reports a change only
+when all of these hold:
 
-  - the session made it, rather than finding it. The first run records what was
-    already dirty and never reports those paths again.
+  - this session wrote it. The session transcript (transcript_path) is read for
+    every file path passed to an Edit, Write, MultiEdit or NotebookEdit tool
+    call, and a dirty file is reported only if it is in that set. A session
+    with no such writes reports nothing. Known limit: edits made through Bash
+    (sed, formatters, git commands) are not attributed.
   - it survived a turn boundary, so work still in progress is left alone. The
     claude-config repos are the exception and are reported at once, because
     leaving config uncommitted there breaks the next session's drift guard.
@@ -185,6 +189,41 @@ def dirty(repo):
     return found
 
 
+WRITE_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
+
+
+def written_paths(transcript, cwd):
+    """Real paths this session wrote through its own file-edit tool calls."""
+    found = set()
+    try:
+        with open(transcript, encoding="utf-8") as fh:
+            for line in fh:
+                if '"tool_use"' not in line:
+                    continue
+                try:
+                    msg = json.loads(line).get("message") or {}
+                except Exception:
+                    continue
+                content = msg.get("content")
+                if not isinstance(content, list):
+                    continue
+                for block in content:
+                    if not isinstance(block, dict) or block.get("type") != "tool_use":
+                        continue
+                    if block.get("name") not in WRITE_TOOLS:
+                        continue
+                    args = block.get("input") or {}
+                    path = args.get("file_path") or args.get("notebook_path")
+                    if isinstance(path, str) and path:
+                        path = os.path.expanduser(path)
+                        if not os.path.isabs(path):
+                            path = os.path.join(cwd, path)
+                        found.add(os.path.realpath(path))
+    except Exception:
+        return set()
+    return found
+
+
 def main():
     try:
         payload = json.load(sys.stdin)
@@ -201,15 +240,20 @@ def main():
     if payload.get("stop_hook_active"):
         return
 
+    cwd = payload.get("cwd") or os.getcwd()
+    mine = written_paths(payload.get("transcript_path") or "", cwd)
+    if not mine:
+        return
+
     session = payload.get("session_id") or "unknown"
     state = load_state(session)
     turn = int(state.get("turn", 0)) + 1
     seen = state.get("seen", {})
-    first_run = not state.get("started")
 
     report = []
-    for repo in watched(payload.get("cwd") or os.getcwd()):
-        now = dirty(repo)
+    for repo in watched(cwd):
+        now = {rel: t for rel, t in dirty(repo).items()
+               if os.path.realpath(os.path.join(repo, rel)) in mine}
         known = seen.setdefault(repo, {})
         for rel in list(known):
             if rel not in now:
@@ -218,10 +262,7 @@ def main():
         fresh = []
         for rel in sorted(now):
             if rel not in known:
-                # What was already dirty on the first run predates the session,
-                # so it goes in at a turn that never comes due. A config repo is
-                # never legitimately dirty, so there it is reported anyway.
-                known[rel] = -1 if first_run and not hard else turn
+                known[rel] = turn
             if known[rel] < 0:
                 continue
             if hard or known[rel] < turn:
@@ -245,9 +286,11 @@ def main():
         lines.append(f"  {where}: {shown}")
 
     count = sum(len(files) for _, files in report)
-    thing = "file" if count == 1 else "files"
+    head = (f"{count} file this session changed is not committed:" if count == 1
+            else f"{count} files this session changed are not committed:")
     print(json.dumps({
-        "systemMessage": f"{count} {thing} uncommitted:\n" + "\n".join(lines)
+        "systemMessage": head + "\n" + "\n".join(lines)
+        + "\nCommit them, or say why they stay uncommitted."
     }))
 
 
