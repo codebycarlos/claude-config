@@ -286,19 +286,19 @@ def equip(label, rel, source, tree, args, journal):
     return copied, skipped, already
 
 
-def link_account_overrides(args):
-    """Link a separate account's overrides/ to ~/.claude/overrides, as its agents/ and settings.json are."""
+def link_account_plugin_instructions(args):
+    """Link a separate account's plugin-instructions/ to ~/.claude/plugin-instructions, as its agents/ and settings.json are."""
     account = os.environ.get("CLAUDE_CONFIG_DIR")
-    if not account or Path(account).resolve() == LIVE.resolve() or not (LIVE / "overrides").is_dir():
+    if not account or Path(account).resolve() == LIVE.resolve() or not (LIVE / "plugin-instructions").is_dir():
         return []
-    link = Path(account) / "overrides"
+    link = Path(account) / "plugin-instructions"
     if link.is_symlink() and not link.exists():
         link.unlink()
     if link.exists():
         return []
     if not args.dry_run:
-        link.symlink_to(LIVE / "overrides")
-    return [f"{link} -> {LIVE / 'overrides'}"]
+        link.symlink_to(LIVE / "plugin-instructions")
+    return [f"{link} -> {LIVE / 'plugin-instructions'}"]
 
 
 RETIRED_MARKETPLACES = ("claude-setup-mods",)
@@ -554,8 +554,8 @@ def main():
             return 1
     for note in sync_plugins(args):
         print(f"  PLUGINS: {note}")
-    for note in link_account_overrides(args):
-        print(f"  OVERRIDES: {note}")
+    for note in link_account_plugin_instructions(args):
+        print(f"  PLUGIN-INSTRUCTIONS: {note}")
     if not args.dry_run:
         print("\nsetup-doctor:", flush=True)
         subprocess.run([sys.executable, str(REPO / "scripts" / "setup-doctor.py"), "--quiet"])
