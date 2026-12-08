@@ -520,6 +520,8 @@ KEBAB = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
 def names_consistent(ctx):
     problems, seen = [], {}
     for root, name, plugin in ctx.plugin_dirs():
+        if plugin.is_symlink():
+            continue
         entries = [(p.parent.name, p, "skill") for p in sorted((plugin / "skills").glob("*/SKILL.md"))]
         entries += [(p.stem, p, "agent") for p in sorted((plugin / "agents").glob("*.md"))]
         for expected, path, kind in entries:
