@@ -1,8 +1,8 @@
 {
   "name": "github",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "GitHub workflow: push, PR and review-reply mechanics, Bash command guards and rewrites, push, merge and PR-text guards and the stranded-work check",
   "author": {
-    "name": "claude-setup"
+    "name": "claude-config"
   }
 }

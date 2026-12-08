@@ -56,7 +56,7 @@ async function inSetupRepo($: Dollar, memo: Memo, cwd: string | undefined) {
   }
   const ran = await $.process.run(['git', 'rev-parse', '--show-toplevel'], { cwd, timeoutMs: 5000 }).catch(() => undefined)
   const top = String(ran?.stdout ?? '').trim()
-  const result = top.split('/').pop()?.startsWith('claude-setup') ?? false
+  const result = top.split('/').pop()?.startsWith('claude-config') ?? false
   if (ran) {
     memo.setup.set(key, result)
   }

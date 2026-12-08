@@ -1,4 +1,4 @@
-# claude-setup
+# claude-config
 
 My Claude Code configuration. It makes Claude write like a colleague, follow git and ticket
 conventions without reminders, and spend tokens where the work needs them. Each piece works alone,
@@ -107,7 +107,7 @@ with every change to a plugin.
 
 ## The private half
 
-Files that name an employer, a product or a colleague live in a second repo, `claude-setup-private`:
+Files that name an employer, a product or a colleague live in a second repo, `claude-config-private`:
 the personal voice file with its writing samples, `settings.json` and the per-repo conventions.
 `deploy-config.py` deploys both repos into the same `~/.claude`, and a path tracked by both stops the
 deploy. The private half is optional. Without it the script installs the public plugins and nothing

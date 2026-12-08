@@ -1,7 +1,7 @@
 {
-  "name": "claude-setup-public",
+  "name": "claude-config",
   "owner": {
-    "name": "claude-setup"
+    "name": "claude-config"
   },
   "plugins": [
     {

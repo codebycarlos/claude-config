@@ -2,7 +2,7 @@
 name: learn-from-misses
 description: Turns the author's dissatisfaction with Claude's work into prevention. Use whenever the author corrects, rejects or rewrites an output, says work missed the mark ("this is wrong", "that's horrific", "not what I asked", "why did you..."), points out something Claude should have caught, asks how to stop a mistake recurring, flags a word or phrase as slop, AI-sounding, robotic, or "sounds like a model" and asks for it to be banned, or asks for a postmortem on something a session did (an unexplained post, commit or action he has to trace). Diagnoses why the output went wrong and recommends where the lesson should live (memory, an instruction file, slopcheck, a hook, a skill) so the same miss cannot happen twice, and keeps a ledger of past misses so a repeat escalates to a stronger layer instead of earning another rule that says the same thing.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Learning from a miss
@@ -48,7 +48,7 @@ the miss unrepeatable is the rest, and it runs in the same turn rather than wait
      situation and the right call, so the judgement is available next time.
 
    Memory is the last home to reach for. It suits what is temporary, one-off or situational and
-   fits none of the claude-setup homes: a fact, a judgement call, the state of an investigation.
+   fits none of the claude-config homes: a fact, a judgement call, the state of an investigation.
 
    Anything systematic and long-lived (a rule about how work is done, a procedure, an
    enforcement) belongs in an instruction file, a skill, a hook or slopcheck, and a memory

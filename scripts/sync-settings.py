@@ -24,7 +24,7 @@ live = pathlib.Path.home() / ".claude" / "settings.json"
 # settings.json lives in the private half: its hook commands carry absolute
 # paths, so it names a home directory. The example beside this repo's other
 # files is written from it with the home directory replaced.
-private = pathlib.Path(__file__).resolve().parent.parent.parent / "claude-setup-private"
+private = pathlib.Path(__file__).resolve().parent.parent.parent / "claude-config-private"
 here = private / "settings.json"
 example = pathlib.Path(__file__).resolve().parent.parent / "settings.example.json"
 

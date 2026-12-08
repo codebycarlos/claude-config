@@ -11,7 +11,7 @@ from pathlib import Path
 
 LIVE = Path.home() / ".claude"
 REPO = Path(__file__).resolve().parent.parent
-PRIVATE = REPO.parent / "claude-setup-private"
+PRIVATE = REPO.parent / "claude-config-private"
 FOLDERS = ("hooks", "scripts", "lib")
 DEPLOYED = ("hooks", "lib")
 
@@ -49,7 +49,7 @@ def cutover_time():
     except (OSError, ValueError):
         return None
     times = [entry.get("installedAt") for key, entries in data.get("plugins", {}).items()
-             if "@claude-setup" in key for entry in entries]
+             if "@claude-config" in key for entry in entries]
     times = [t for t in times if t]
     if not times:
         return None
@@ -81,7 +81,7 @@ def main():
         return 0
     since = cutover_time()
     if since is None:
-        print("No claude-setup plugin is installed, so these files are still the live setup. Nothing moved.")
+        print("No claude-config plugin is installed, so these files are still the live setup. Nothing moved.")
         return 1
     blocking = older_sessions(since)
     print(f"{len(files)} old files in {LIVE}:")

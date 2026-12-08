@@ -1,13 +1,13 @@
 ---
 name: change-claude-setup
-description: How to change the author's Claude configuration - the instruction files, skills, hooks, agents and scripts in the claude-setup repo. Covers where every file lives, deploying a change so it actually loads, and what to do when the repo and the deployed copy disagree. Use whenever editing anything under ~/.claude or ~/Code/claude-setup, adding or changing a skill or hook, or when the session-start guard says the config is out of step.
+description: How to change the author's Claude configuration - the instruction files, skills, hooks, agents and scripts in the claude-config repo. Covers where every file lives, deploying a change so it actually loads, and what to do when the repo and the deployed copy disagree. Use whenever editing anything under ~/.claude or ~/Code/claude-config, adding or changing a skill or hook, or when the session-start guard says the config is out of step.
 metadata:
-  version: "2.7.2"
+  version: "2.7.3"
 ---
 
 # Changing the Claude configuration
 
-The setup lives in `~/Code/claude-setup` (public) and in private repos: `~/Code/claude-setup-private`,
+The setup lives in `~/Code/claude-config` (public) and in private repos: `~/Code/claude-config-private`,
 the source of record for the author's own files, and one repo per domain that holds that domain's
 plugins and conventions. `scripts/deploy-config.py` deploys every repo whose `plugins/` the private
 `settings.json` registers. Claude Code reads two kinds of output from them.
@@ -15,8 +15,8 @@ plugins and conventions. `scripts/deploy-config.py` deploys every repo whose `pl
 Plain files
 (instruction files, `settings.json`, `lib/`, the core hooks, the author's data files) are copied
 into `~/.claude`. Skills, agents, hooks and mods ship as plugins from each repo's `plugins/`
-folder, which Claude Code installs from the marketplaces `claude-setup-public` and
-`claude-setup-private` that `settings.json` registers. **A change committed to a repo and not
+folder, which Claude Code installs from the marketplaces `claude-config` and
+`claude-config-private` that `settings.json` registers. **A change committed to a repo and not
 deployed does nothing**, and a plugin's installed copy only changes when its `plugin.json`
 version changes.
 
@@ -33,11 +33,11 @@ version changes.
 
 A plugin named for a product belongs in the private repo; any other belongs in the public one.
 
-claude-setup may use files from claude-setup-private, and no other setup repo imports or runs files from
+claude-config may use files from claude-config-private, and no other setup repo imports or runs files from
 another, through `~/.claude/lib` or a path into the other checkout. A helper that two repos need is copied into the repo that needs it, inside the
 plugin that calls it (`plugins/<plugin>/hooks/lib/`) and loaded relative to the plugin's own folder,
 and it is never deployed into `~/.claude/lib`, where it would overwrite another repo's file of the same
-name. A duplicate is the accepted price. Within claude-setup, a library that two or more of its own plugins
+name. A duplicate is the accepted price. Within claude-config, a library that two or more of its own plugins
 call lives once in its `lib/` and deploys to `~/.claude/lib`.
 
 The exceptions, which live in the repos and are never deployed to `~/.claude`:
@@ -87,7 +87,7 @@ labels are registered with launchd.
 
 ## Making a change
 
-1. Edit in `~/Code/claude-setup`, so the change is under version control from the start.
+1. Edit in `~/Code/claude-config`, so the change is under version control from the start.
    Read the file as it stands first: a version you composed earlier will overwrite his
    changes without a warning. The deployed copy under `~/.claude` is output, never a source:
    writing to it directly is what the deploy guard refuses, and it then has to be told which
@@ -104,7 +104,7 @@ labels are registered with launchd.
    and carries no plugin prefix (Claude Code shows `plugin:name`). A hook or mod name ends in
    `-guard` (blocks), `-warn` (flags), `-rewrite` (changes input) or `-context`
    (adds text); a hook that mixes effects is split. Plugin names cannot start with `claude-`.
-2. Deploy it: `python3 ~/Code/claude-setup/scripts/deploy-config.py`. That copies only what is
+2. Deploy it: `python3 ~/Code/claude-config/scripts/deploy-config.py`. That copies only what is
    safe, reports anything it left alone, registers the marketplaces, installs or updates every
    enabled plugin, and never removes a file from `~/.claude/hooks`, `~/.claude/scripts` or
    `~/.claude/lib`, and restores what it changed if a hook path in `settings.json` is missing
@@ -172,8 +172,8 @@ The domain guard refuses a write into this repo that names a product it does not
 
 A new skill or agent belongs in the plugin that owns its subject: `plugins/<plugin>/skills/<name>/SKILL.md`
 or `plugins/<plugin>/agents/<name>.md`. A new plugin needs a folder with `.claude-plugin/plugin.json`
-and an entry in that repo's `plugins/.claude-plugin/marketplace.json`, plus `<name>@claude-setup-public`
-or `<name>@claude-setup-private` under `enabledPlugins` in `settings.json`. Run
+and an entry in that repo's `plugins/.claude-plugin/marketplace.json`, plus `<name>@claude-config`
+or `<name>@claude-config-private` under `enabledPlugins` in `settings.json`. Run
 `claude plugin validate <folder>` before the deploy.
 
 In a skill body, write `${CLAUDE_SKILL_DIR}` for a file beside the skill and

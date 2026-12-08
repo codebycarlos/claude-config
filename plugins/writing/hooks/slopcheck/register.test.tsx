@@ -136,7 +136,7 @@ test('a stamped message with a phrasing hit is still refused', async ($, on) => 
 
 
 test('a commit in the setup repo skips the stamp and checks the phrasing for chat', async ($, on) => {
-  const seen = await setup($, on, { toplevel: '/Users/x/Code/claude-setup' })
+  const seen = await setup($, on, { toplevel: '/Users/x/Code/claude-config' })
   const answer: any = await call($, { tool: 'Bash', command: 'git commit -m "chore: tidy the helper"' })
   expect(answer.deny).toBeUndefined()
   expect(seen.helper.at(-1).dest).toBe('chat')

@@ -501,7 +501,7 @@ CHECK_STACK = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "check-stack.py"
 )
 MAX_SCANNED_COMMITS = 40
-CONFIG_REPOS = ("claude-setup", "claude-setup-private")
+CONFIG_REPOS = ("claude-config", "claude-config-private")
 
 
 def own_new_commits(directory, remote, local):

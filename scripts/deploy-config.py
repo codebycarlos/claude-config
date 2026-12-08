@@ -50,7 +50,7 @@ LIVE = Path.home() / ".claude"
 # The half that names an employer, their products or colleagues lives in a
 # sibling private repo with the same layout. It is optional: without it this
 # repo deploys on its own.
-PRIVATE = REPO.parent / "claude-setup-private"
+PRIVATE = REPO.parent / "claude-config-private"
 
 
 def halves():

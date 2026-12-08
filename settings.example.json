@@ -26,25 +26,25 @@
     "typescript-lsp@claude-plugins-official": true,
     "cc-plugin-you-should-know@builtin": true,
     "swift-lsp@claude-plugins-official": true,
-    "pr-review@claude-setup-public": true,
-    "dev-tools@claude-setup-public": true,
-    "subagents@claude-setup-public": true,
-    "setup-maintenance@claude-setup-public": true,
-    "ui-design@claude-setup-public": true,
-    "writing@claude-setup-public": true,
-    "github@claude-setup-public": true
+    "pr-review@claude-config": true,
+    "dev-tools@claude-config": true,
+    "subagents@claude-config": true,
+    "setup-maintenance@claude-config": true,
+    "ui-design@claude-config": true,
+    "writing@claude-config": true,
+    "github@claude-config": true
   },
   "extraKnownMarketplaces": {
-    "claude-setup-public": {
+    "claude-config": {
       "source": {
         "source": "directory",
-        "path": "$HOME/Code/claude-setup/plugins"
+        "path": "$HOME/Code/claude-config/plugins"
       }
     },
-    "claude-setup-private": {
+    "claude-config-private": {
       "source": {
         "source": "directory",
-        "path": "$HOME/Code/claude-setup-private/plugins"
+        "path": "$HOME/Code/claude-config-private/plugins"
       }
     }
   },

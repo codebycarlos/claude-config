@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SessionStart hook: flag when ~/.claude is out of step with the claude-setup repo.
+"""SessionStart hook: flag when ~/.claude is out of step with the claude-config repo.
 
 The repo is the source of record and ~/.claude is what Claude Code actually
 reads, so a rule that has been committed but not copied over is a rule that
@@ -21,7 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path.home() / "Code" / "claude-setup"
+REPO = Path.home() / "Code" / "claude-config"
 LIVE = Path.home() / ".claude"
 
 # Files whose contents change how Claude behaves. A stale copy of any of these
@@ -45,7 +45,7 @@ SKIP_PREFIXES = ("conventions/", "daemons/", "plugins/")
 # the checkout it describes, because the @AGENTS.md import in that repo's
 # CLAUDE.md refuses a path outside the project and fails silently. Those copies
 # drift the same way, so they get the same report.
-PRIVATE = REPO.parent / "claude-setup-private"
+PRIVATE = REPO.parent / "claude-config-private"
 
 
 def checkouts():
@@ -209,8 +209,8 @@ def main():
 
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext":
         "CONFIG OUT OF STEP: what Claude Code reads from ~/.claude does not match "
-        f"the claude-setup repo, so some rules may not be loaded.\n{lines}\n"
-        "  Deploy with: python3 ~/Code/claude-setup/scripts/deploy-config.py"}}))
+        f"the claude-config repo, so some rules may not be loaded.\n{lines}\n"
+        "  Deploy with: python3 ~/Code/claude-config/scripts/deploy-config.py"}}))
     return 0
 
 

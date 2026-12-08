@@ -30,7 +30,7 @@ const DIFF_BULLET = /^\s*(?:[-*\u2022]|\d+[.)])\s+(?:add(?:s|ed)?|updat(?:e|es|e
 const DIFF_BULLET_LIMIT = 2
 const FOLD_OVERRIDE = 'CLAUDE_ALLOW_NEW_COMMIT'
 const BASE_CANDIDATES = ['origin/main', 'origin/master', 'main', 'master']
-const CONFIG_REPOS = ['claude-setup', 'claude-setup-private']
+const CONFIG_REPOS = ['claude-config', 'claude-config-private']
 
 export function commitSegments(tokens: string[]): { segment: string[]; run: GitRun }[] {
   return gitRuns(tokens)

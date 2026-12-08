@@ -13,7 +13,7 @@ So the hook reports a change only when all of these hold:
   - the session made it, rather than finding it. The first run records what was
     already dirty and never reports those paths again.
   - it survived a turn boundary, so work still in progress is left alone. The
-    claude-setup repos are the exception and are reported at once, because
+    claude-config repos are the exception and are reported at once, because
     leaving config uncommitted there breaks the next session's drift guard.
   - it is a tracked file, or an untracked one inside a source tree. A loose
     script at a repo root is a scratch file.
@@ -32,9 +32,9 @@ import sys
 import time
 
 STATE_DIR = os.path.expanduser("~/.claude/run/uncommitted-work")
-CHECKOUTS = os.path.expanduser("~/Code/claude-setup-private/checkouts.json")
-CONFIG_REPOS = (os.path.expanduser("~/Code/claude-setup"),
-                os.path.expanduser("~/Code/claude-setup-private"))
+CHECKOUTS = os.path.expanduser("~/Code/claude-config-private/checkouts.json")
+CONFIG_REPOS = (os.path.expanduser("~/Code/claude-config"),
+                os.path.expanduser("~/Code/claude-config-private"))
 
 # Paths that are meant to sit dirty. The AGENTS.md set is untracked on purpose
 # and its edits are never committed.

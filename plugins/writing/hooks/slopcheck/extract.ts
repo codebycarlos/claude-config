@@ -352,7 +352,7 @@ export const GH_NO_REPO = /(?:^|[;&|(]\s*|\n\s*)gh\s+(?:pr|issue)\s+\w+(?![^\n]*
 export const GH_PR_EDIT = /\bgh\s+pr\s+edit\s+(\d+)/
 export const GH_REPO_FLAG = /(?:-R|--repo)[\s=](\S+)/
 export const LONG_OVERRIDE = /(?:^|[\s;&|(])CLAUDE_ALLOW_LONG_EMISSION=1(?=\s)/
-export const SETUP_REPO = /(?:^|[\s/])claude-setup(?:-private)?(?=\/|\s|$)/
+export const SETUP_REPO = /(?:^|[\s/])claude-config(?:-private)?(?=\/|\s|$)/
 export const HTML_TABLE = /<table\b.*?<\/table>/gis
 
 export function cdDirectory(command: string, io: Io) {

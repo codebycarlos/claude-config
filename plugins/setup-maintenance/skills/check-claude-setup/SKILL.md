@@ -1,10 +1,10 @@
 ---
 name: check-claude-setup
-description: Runs the health check over the Claude configuration and says what each failure means. Use after deploying a config change, when a hook, skill or rule seems not to load, when the session-start guard says the config is out of step, or when asked whether the setup is healthy or to check it for regressions. Changing the configuration itself is the claude-setup skill.
+description: Runs the health check over the Claude configuration and says what each failure means. Use after deploying a config change, when a hook, skill or rule seems not to load, when the session-start guard says the config is out of step, or when asked whether the setup is healthy or to check it for regressions. Changing the configuration itself is the change-claude-setup skill.
 context: fork
 model: sonnet
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Checking the Claude setup
@@ -15,9 +15,9 @@ symlink and so never loads, a sleep hold that outlived its session. Claude Code'
 checks the installation and cannot be extended, so this script sits beside it.
 
 ```sh
-python3 ~/Code/claude-setup/scripts/setup-doctor.py            # every check, grouped
-python3 ~/Code/claude-setup/scripts/setup-doctor.py --quiet    # failures and skips only
-python3 ~/Code/claude-setup/scripts/setup-doctor.py --only hooks conventions
+python3 ~/Code/claude-config/scripts/setup-doctor.py            # every check, grouped
+python3 ~/Code/claude-config/scripts/setup-doctor.py --quiet    # failures and skips only
+python3 ~/Code/claude-config/scripts/setup-doctor.py --only hooks conventions
 ```
 
 `deploy-config.py` runs it after every deploy. A check needing something the machine lacks, such as the private half or

@@ -1,7 +1,7 @@
 """The public view of a settings.json: what settings.example.json may carry."""
 
-PUBLIC_MARKETPLACES = ("claude-setup-public", "claude-setup-private")
-PUBLIC_PLUGIN_SOURCES = ("claude-setup-public", "claude-plugins-official", "builtin")
+PUBLIC_MARKETPLACES = ("claude-config", "claude-config-private")
+PUBLIC_PLUGIN_SOURCES = ("claude-config", "claude-plugins-official", "builtin")
 
 
 def public_example(settings):

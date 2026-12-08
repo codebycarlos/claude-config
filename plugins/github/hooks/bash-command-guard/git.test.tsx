@@ -79,11 +79,11 @@ test('a commit without the switch refuses a ticket key', async ($, on) => {
 test('a commit staging a config instruction file with slopcheck hits is refused', async ($, on) => {
   const report = ['CONFIRMED (fix these)', '  WRITING.md:3 a banned phrase', '    detail', '', 'WATCHLIST'].join('\n')
   const { bash } = arrange($, on, {
-    cwd: '/work/claude-setup',
-    files: { [`${HOME}/.claude/lib/slopcheck.py`]: '', '/work/claude-setup/WRITING.md': 'x' },
+    cwd: '/work/claude-config',
+    files: { [`${HOME}/.claude/lib/slopcheck.py`]: '', '/work/claude-config/WRITING.md': 'x' },
     proc: argv => {
       if (argv.includes('--show-toplevel')) {
-        return { stdout: '/work/claude-setup' }
+        return { stdout: '/work/claude-config' }
       }
       if (argv.includes('--cached')) {
         return { stdout: 'WRITING.md\nhooks/a.py' }

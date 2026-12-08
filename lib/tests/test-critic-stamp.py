@@ -66,7 +66,7 @@ missing = subprocess.run([sys.executable, STAMP, "add", draft], capture_output=T
                          env={**config_env_clean, **config_env})
 check("add with no mod store says so and fails", (missing.returncode, "no writing store" in missing.stderr), (1, True))
 
-store = os.path.join(store_dir, "writing_claude-setup-public-abc123.json")
+store = os.path.join(store_dir, "writing_claude-config-abc123.json")
 unrelated = os.path.join(store_dir, "other-theme_other-1.json")
 with open(store, "w") as handle:
     json.dump({"stamps": [], "other-key": 7}, handle)
