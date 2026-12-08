@@ -26,7 +26,6 @@
     "typescript-lsp@claude-plugins-official": true,
     "cc-plugin-you-should-know@builtin": true,
     "swift-lsp@claude-plugins-official": true,
-    "pr-review@claude-config": true,
     "dev-tools@claude-config": true,
     "subagents@claude-config": true,
     "setup-maintenance@claude-config": true,

@@ -1,7 +1,7 @@
 {
   "name": "ui-design",
-  "version": "1.4.1",
-  "description": "UI and design work: accessibility rules, Figma mockups and motion matching, and the screen guard",
+  "version": "1.5.0",
+  "description": "UI and design work: Figma mockups and motion matching, and the screen guard",
   "author": {
     "name": "claude-config"
   }

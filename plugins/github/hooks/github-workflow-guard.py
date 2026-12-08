@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PreToolUse(Bash) hook: no GitHub work before the github-workflow skill is loaded.
+"""PreToolUse(Bash) hook: no GitHub work before the manage-pull-requests skill is loaded.
 
 The skill carries how pushing, pull requests, reviews and replies are done
 here, and a session that never loads it falls back on generic instincts. That
@@ -30,8 +30,8 @@ import sys
 sys.path.insert(0, os.path.expanduser("~/.claude/lib"))
 from shell_words import split_words
 
-SKILL = "github-workflow"
-SKILL_NAME = re.compile(r"(^|:)github-workflow$")
+SKILL = "manage-pull-requests"
+SKILL_NAME = re.compile(r"(^|:)manage-pull-requests$")
 STATE_DIR = os.path.expanduser("~/.claude/run/github-skill")
 OPERATORS = {"|", "||", "&&", ";", "&", "(", ")", "{", "}", "|&"}
 
@@ -137,7 +137,7 @@ def main():
                 "hookEventName": "PreToolUse",
                 "permissionDecision": "deny",
                 "permissionDecisionReason": (
-                    "This command writes to GitHub, and the github-workflow skill is not loaded. "
+                    "This command writes to GitHub, and the manage-pull-requests skill is not loaded. "
                     "Invoke it with the Skill tool, then run this command again."
                 ),
             }
@@ -152,7 +152,7 @@ def main():
     print(json.dumps({
         "hookSpecificOutput": {
             "hookEventName": "PreToolUse",
-            "additionalContext": "The github-workflow skill is not loaded. Invoke it before any push, "
+            "additionalContext": "The manage-pull-requests skill is not loaded. Invoke it before any push, "
                                  "pull request change, review or reply.",
         }
     }))

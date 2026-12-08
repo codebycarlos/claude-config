@@ -23,9 +23,8 @@ version changes.
 | Plugin | Repo | Holds |
 |---|---|---|
 | `writing` | public | reply and slop checks, voice and document skills, the critic agents |
-| `github` | public | GitHub workflow skill, Bash command guards, push, merge and PR-text guards |
-| `pr-review` | public | PR understanding, colleague review, PR diagrams, the reviewer agent that tries to prove a PR wrong |
-| `ui-design` | public | accessibility, mockups, Figma motion, UI proof and previews |
+| `github` | public | Bash command guards, push, merge and PR-text guards |
+| `ui-design` | public | mockups, Figma motion, UI proof and previews |
 | `subagents` | public | the Sonnet, Opus and web-research workers, the model default |
 | `dev-tools` | public | Zed, session sharing, debugging, quiet transcript |
 | `setup-maintenance` | public | this skill, the health check, the memory guard and the deploy guard |

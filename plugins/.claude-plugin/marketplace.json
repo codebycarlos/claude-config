@@ -12,17 +12,12 @@
     {
       "name": "github",
       "source": "./github",
-      "description": "GitHub workflow: push, PR and review-reply mechanics, Bash command guards and rewrites, push, merge and PR-text guards and the stranded-work check"
-    },
-    {
-      "name": "pr-review",
-      "source": "./pr-review",
-      "description": "Reviewing pull requests: an adversarial reviewer agent that tries to prove a PR, branch, document or claim wrong"
+      "description": "GitHub guards: Bash command guards and rewrites, push, merge and PR-text guards and the stranded-work check"
     },
     {
       "name": "ui-design",
       "source": "./ui-design",
-      "description": "UI and design work: accessibility rules, Figma mockups and motion matching, and the UI claim guard"
+      "description": "UI and design work: Figma mockups and motion matching, and the UI claim guard"
     },
     {
       "name": "subagents",

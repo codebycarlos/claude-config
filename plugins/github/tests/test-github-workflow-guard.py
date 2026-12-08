@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the github-workflow guard nudges once on a read and refuses a write.
+"""Check the manage-pull-requests guard nudges once on a read and refuses a write.
 
 Run with: python3 <plugin>/tests/test-github-workflow-guard.py
 """
@@ -47,7 +47,7 @@ def main():
             return json.loads(out)["hookSpecificOutput"] if out else {}
 
         first = decision(run(home, "s1", "gh pr view 1", transcript))
-        if "permissionDecision" in first or "github-workflow skill" not in first.get("additionalContext", ""):
+        if "permissionDecision" in first or "manage-pull-requests skill" not in first.get("additionalContext", ""):
             failures.append(f"first read should carry the nudge and no decision: {first!r}")
 
         if run(home, "s1", "gh pr view 2", transcript):
@@ -59,7 +59,7 @@ def main():
 
         loaded = home / "loaded.jsonl"
         loaded.write_text(json.dumps({"message": {"content": [
-            {"type": "tool_use", "name": "Skill", "input": {"skill": "github-workflow"}}]}}) + "\n")
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "manage-pull-requests"}}]}}) + "\n")
         if run(home, "s4", "git push origin x", loaded):
             failures.append("a write with the skill loaded should be silent")
 

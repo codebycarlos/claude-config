@@ -34,7 +34,7 @@ He should never have to ask how it is going. While agents or long commands run:
 
 ## What always gets delegated
 
-A review meant to prove the work wrong is sent to a fresh `adversarial-reviewer` agent, never to the session that
+A review meant to prove the work wrong is sent to a fresh `review-work:adversarial-reviewer` agent, never to the session that
 wrote the work or has already read it. The whole value is the independent read: a session
 holding its own reasoning defends it, so the same session grading its own diff writes a
 summary and calls it a challenge. This holds for a PR, a branch, a document or a single claim,
@@ -58,7 +58,7 @@ Every turn in a big session re-reads its whole context, so a Linear write or a m
 - Name the memory files that rule out a known non-finding for this work: a behaviour that is by design, a failure that is not ours, a decision already made. A reviewer without them reports the same "bug" on every pass, and the author has to say "we keep having this conversation" each time.
 - If the task ends in a commit, say so and point at the commit rules; do not leave identity and attribution to chance. Say **where** the commit goes as well as what is in it: on a branch that already has commits, name the one to `--fixup`, or tell the agent to leave the work uncommitted so the placement gets decided here. "Add one commit on top" instructs the wrong thing, and reviewing the agent's diff for correctness while ignoring where it sits misses half the review.
 - Hand over sources, never premises. A design decision you have not checked (one component reused by two features, every step sharing one layout) belongs in the brief as a question, with the design link for each feature it touches, or not at all. A reviewer told a premise as fact never tests it.
-- A rule drawn from a review thread quotes the comment that records the decision, not the one that opened the thread. Read the whole thread before you summarise any comment in a brief, per the github-workflow skill's "Reading a review thread": a reply summarised without its parent hands the agent a premise that can be the opposite of what was said.
+- A rule drawn from a review thread quotes the comment that records the decision, not the one that opened the thread. Read the whole thread before you summarise any comment in a brief, per the `manage-pull-requests` skill's "Review threads": a reply summarised without its parent hands the agent a premise that can be the opposite of what was said.
 - Put the finding in the brief: quote the line, the config value or the ticket's acceptance criteria you already read, with its path. A worker sent to a file you have read reads it again.
 - Tell an agent with no standing wait rule (`general-purpose`, a fork) to wait with one blocking command and a timeout, never a sleep loop.
 - Cap the report: a word limit and the layout you want back (a table, a list, paragraphs).
@@ -76,7 +76,7 @@ You own what the subagent produced. Before you push it, relay it, or report it d
 - Read the agent's tool record for work outside the brief (files it was not asked to touch, commits or pushes it was not asked to make), and report anything you find rather than letting it ride.
 - Check every claim you relay: mark what was run against what was read, and test one instance of any rule or measurement again before it reaches the author or a document. Relayed claims have fallen apart on first contact (a "rule" contradicted by its own source, a bench result explained by a wrong flag).
 - A subagent's mistake reported by the author is a brief-writing failure first. Fix the output, then fix the brief pattern in this file's sources or in memory.
-- A mistake the author spots in any piece of work means reviewing that whole piece again, since it probably holds more. Fix the reported spot, then run a fresh pass over the artefact it came from (an `adversarial-reviewer` for a document or a PR) and report what else it found.
+- A mistake the author spots in any piece of work means reviewing that whole piece again, since it probably holds more. Fix the reported spot, then run a fresh pass over the artefact it came from (a `review-work:adversarial-reviewer` for a document or a PR) and report what else it found.
 - A notice that an agent is "completed" can mean it ended its turn while its own background check keeps running, and the notice says "waiting on its own background work" when so. Never kill a build until its agent's latest notice is a final report; only builds left by a stopped or finished agent are safe to kill, by PID.
 
 ## Working with the author

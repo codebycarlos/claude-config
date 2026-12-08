@@ -33,9 +33,8 @@ serves and the aim it could work against.
 | Plugin | What it adds |
 |---|---|
 | `writing` | Reply length and phrasing checks, `document-style`, `draft-in-my-voice` and `learn-from-misses` skills, the `writing-critic` and `fact-checker` agents |
-| `github` | The `github-workflow` skill, guards for commits, branches, pushes, merges and pull request text |
-| `pr-review` | The `adversarial-reviewer` agent, which tries to prove a pull request, branch, document or claim wrong |
-| `ui-design` | `accessibility-rules`, `design-canvas-mockup` and `match-figma-motion` skills, and a guard against unverified UI claims |
+| `github` | Guards for commits, branches, pushes, merges and pull request text |
+| `ui-design` | `design-canvas-mockup` and `match-figma-motion` skills, and a guard against unverified UI claims |
 | `subagents` | Sonnet, Opus, Haiku and web-research workers with model and effort pinned, and a rewrite that sets the model default |
 | `dev-tools` | `open-in-zed`, the quiet transcript display and the TypeScript language server wrapper |
 | `setup-maintenance` | `change-claude-setup` and `check-claude-setup` skills, the memory guard and a guard that flags deployed files that differ from the repo |
