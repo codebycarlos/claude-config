@@ -19,6 +19,11 @@ not change. A write (a push, a pull request or review change, an API call that
 sends data) is refused until the skill is loaded, since that is the part it
 governs. The skill body is too long to inject: the harness cuts it to a preview.
 
+The guard applies only where the skill is enabled for the project: it walks up
+from the payload's cwd and enforces only if an `enabledPlugins` key starting
+with `manage-pull-requests@` is true in a `.claude/settings.local.json` or
+`.claude/settings.json` on the way. Elsewhere it exits silently.
+
 Silent on every failure, since a broken check must never stop work.
 """
 
@@ -109,6 +114,26 @@ def skill_loaded(path):
     return False
 
 
+def skill_enabled(cwd):
+    """True when a settings file from cwd upwards enables manage-pull-requests@*."""
+    here = os.path.abspath(cwd or os.getcwd())
+    while True:
+        for name in ("settings.local.json", "settings.json"):
+            try:
+                with open(os.path.join(here, ".claude", name), encoding="utf-8") as handle:
+                    plugins = json.load(handle).get("enabledPlugins", {})
+            except (OSError, ValueError, AttributeError):
+                continue
+            if isinstance(plugins, dict) and any(
+                k.startswith("manage-pull-requests@") and v is True for k, v in plugins.items()
+            ):
+                return True
+        parent = os.path.dirname(here)
+        if parent == here:
+            return False
+        here = parent
+
+
 def injected_path(session):
     return os.path.join(STATE_DIR, re.sub(r"[^A-Za-z0-9_.-]", "_", str(session)))
 
@@ -122,6 +147,8 @@ def main():
     command = payload.get("tool_input", {}).get("command", "")
     kinds = set(github_calls(command)) if command else set()
     if not kinds:
+        return 0
+    if not skill_enabled(payload.get("cwd")):
         return 0
     path = payload.get("transcript_path")
     if not path:
