@@ -971,10 +971,39 @@ def run_expanded(sh, words, targets, bodies, depth):
             run_expanded(sh, words, targets, bodies, depth)
         sh.loops[name] = values
         return
+    start = len(sh.found)
     for target in targets:
         sh.write(target)
     if words:
         run_words(sh, words, bodies, depth)
+    carry_text(sh, start, words, bodies)
+
+
+TEXT_WRITERS = {"echo", "printf", "sed"}
+
+
+def written_text(sh, words, bodies, written):
+    """The text a command writes: its heredoc bodies, plus echo, printf or sed's own words."""
+    body = " ".join(bodies)
+    name = os.path.basename(word_at(words, 0))
+    if name not in TEXT_WRITERS:
+        return body
+    args = [w for w in words[1:] if resolve(sh.here, w) not in written]
+    return " ".join(args) + " " + body
+
+
+def carry_text(sh, start, words, bodies):
+    """Attach the written text to each new file write, so a neutral folder can check it for terms."""
+    written = {w[1] for w in sh.found[start:]}
+    text = written_text(sh, words, bodies, written)
+    for k in range(start, len(sh.found)):
+        kind, path, slug, old = sh.found[k]
+        already_known = old or slug
+        if kind != "path":
+            continue
+        if already_known:
+            continue
+        sh.found[k] = (kind, path, slug, text)
 
 
 def run_segment(sh, seg, depth):
