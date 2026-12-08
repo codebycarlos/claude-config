@@ -1,8 +1,0 @@
-{
-  "name": "pr-review",
-  "version": "1.4.1",
-  "description": "Reviewing pull requests: an adversarial reviewer agent that tries to prove a PR, branch, document or claim wrong",
-  "author": {
-    "name": "claude-config"
-  }
-}

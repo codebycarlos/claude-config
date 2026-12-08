@@ -210,6 +210,19 @@ def main():
     )
     push_guard = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(push_guard)
+    redirect_cases = {
+        "git push -q 2>&1 | tail -2": ("origin", []),
+        "git push origin main 2>/dev/null": ("origin", [("main", "main")]),
+        "git push origin main >out.log": ("origin", [("main", "main")]),
+        "git push origin main > out.log": ("origin", [("main", "main")]),
+        "git push origin main >> out.log": ("origin", [("main", "main")]),
+        "git push origin main &>log": ("origin", [("main", "main")]),
+    }
+    for redirected, want in redirect_cases.items():
+        got = push_guard.push_targets(redirected.split())
+        if got != want:
+            failures.append((redirected, str(got), "a redirect was read as a push argument"))
+    print(f"redirects are not push arguments: {len(redirect_cases)} checked")
     leaking, clean_msg = leaking_repo()
     failures += check("push refused when a new commit names a bare section",
                       "git-push-guard.py", [f"git -C {leaking} push origin feature"],

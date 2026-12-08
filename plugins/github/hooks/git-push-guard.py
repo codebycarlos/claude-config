@@ -228,14 +228,27 @@ def is_force(rest):
     )
 
 
+# `2>&1`, `>file`, `>>`, `2>/dev/null`, `&>log`, `<in`: a redirect is not a push argument.
+# A bare operator (`>`) takes the next token as its file.
+REDIRECT = re.compile(r"^(\d*|&)(>>?|<)(&\d+|-)?(.*)$")
+
+
 def push_targets(rest):
     """(remote, [(local, remote_branch), ...]) for one `git push ...` run."""
     positional = []
     if "push" not in rest:
         return "origin", []
+    skip_next = False
     for token in rest[rest.index("push") + 1:]:
         if os.path.basename(token) == "git" or token in COMMAND_STARTS:
             break
+        if skip_next:
+            skip_next = False
+            continue
+        redirect = REDIRECT.match(token)
+        if redirect:
+            skip_next = not (redirect.group(3) or redirect.group(4))
+            continue
         if token.startswith("-"):
             continue
         if token.endswith(SEPARATOR_TAILS):
