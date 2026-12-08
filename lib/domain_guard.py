@@ -14,7 +14,8 @@ domain.json fields, every one optional:
     folders          paths and globs the domain owns; a git worktree whose
                      common dir sits in one belongs to it too
     scratch          paths its sessions may write anything into
-    repos            GitHub owner/name globs
+    repos            GitHub owner/name globs; a checkout whose origin matches one
+                     belongs to the domain wherever it sits on disk
     servers          MCP server names the domain owns
     neutral_servers  MCP servers its sessions may also write to
     neutral_folders  paths its sessions may write into without the terms
@@ -134,10 +135,13 @@ def owns_path(domain, path):
     path = expand(path)
     if under(path, domain["folders"]):
         return True
-    common = run_git(existing_dir(path), "rev-parse", "--path-format=absolute", "--git-common-dir")
+    where = existing_dir(path)
+    common = run_git(where, "rev-parse", "--path-format=absolute", "--git-common-dir")
     if not common:
         return False
-    return under(os.path.dirname(os.path.realpath(common.strip())), domain["folders"])
+    if under(os.path.dirname(os.path.realpath(common.strip())), domain["folders"]):
+        return True
+    return owns_repo(domain, remote_slug(where))
 
 
 def repo_in(slug, globs):

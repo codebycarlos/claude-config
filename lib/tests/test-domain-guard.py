@@ -24,6 +24,9 @@ for folder in (acme, other, scratch):
     folder.mkdir()
 subprocess.run(["git", "init", "-q", str(acme)], check=True)
 subprocess.run(["git", "-C", str(acme), "remote", "add", "origin", "git@github.com:acme-org/app.git"], check=True)
+clone = root / "elsewhere"
+subprocess.run(["git", "init", "-q", str(clone)], check=True)
+subprocess.run(["git", "-C", str(clone), "remote", "add", "origin", "https://github.com/acme-org/tools.git"], check=True)
 worktree = root / "acme-wt"
 subprocess.run(["git", "-C", str(acme), "commit", "-q", "--allow-empty", "-m", "init"], check=True)
 subprocess.run(["git", "-C", str(acme), "worktree", "add", "-q", str(worktree)], check=True)
@@ -55,6 +58,7 @@ domain = domain_guard.load(str(spec))
 
 CASES = [
     ("inside edits its own file", call(acme, "Write", {"file_path": str(acme / "a.txt"), "content": "acme"}), False),
+    ("a checkout of a domain repo counts as inside", call(clone, "Write", {"file_path": str(other / "a.md"), "content": "hello"}), True),
     ("worktree counts as inside", call(worktree, "Write", {"file_path": str(worktree / "a.txt"), "content": "AC-1"}), False),
     ("inside writes scratch", call(acme, "Write", {"file_path": str(scratch / "n.md"), "content": "acme"}), False),
     ("inside writes a neutral folder", call(acme, "Write", {"file_path": str(neutral / "a.md"), "content": "hello"}), False),
