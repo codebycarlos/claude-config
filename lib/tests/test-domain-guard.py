@@ -100,6 +100,80 @@ CASES = [
     ("outside push passes", call(other, "Bash", {"command": f"cd {acme} && git push"}), False),
 ]
 
+data["terms"] = [r"\bacme\b", r"\bAC-\d+", "zeta"]
+spec.write_text(json.dumps(data))
+domain = domain_guard.load(str(spec))
+os.environ["GUARD_TEST_SCRATCH"] = str(scratch)
+
+
+def bash(command, start=acme):
+    return call(start, "Bash", {"command": command})
+
+
+CASES += [
+    ("a newline ends a command", bash(f"mkdir -p out\nls {other}"), False),
+    ("a heredoc body is not part of the command", bash(f"D={scratch}/x; mkdir -p $D\ncat > $D/a <<'EOF'\nsee //x and > {other}/y | tee {other}/z\nEOF"), False),
+    ("a comment writes nothing", bash(f"ls # > {other}/x"), False),
+    ("grep -o takes a pattern", bash(f"grep -o '{other}/.*' f"), False),
+    ("rg -o takes no value", bash(f"rg -o '{other}' src"), False),
+    ("find -o is an or", bash("find . -name a -o -name b"), False),
+    ("cd - returns to the last folder", bash(f"cd {other} && cd - && touch x"), False),
+    ("cp -t names the destination", bash(f"cp -t {acme}/d {other}/a {other}/b"), False),
+    ("touch -r reads its reference", bash(f"touch -r {other}/ref new"), False),
+    ("a quoted > is text", bash(f"gh pr comment 1 --body '>{other}/q'"), False),
+    ("a [[ comparison is not a redirect", bash(f"[[ $a > {other} ]] && echo y"), False),
+    ("gh placeholders mean the current repo", bash("gh api repos/{owner}/{repo}/pulls/1/comments -f body=x"), False),
+    ("gh --repo given as a URL", bash("gh pr comment 1 --repo https://github.com/acme-org/app --body ok"), False),
+    ("gh -X GET after a field is a read", bash("gh api repos/you/x/pulls -f state=open -X GET"), False),
+    ("a worktree made in the same command is the domain's", bash(f"git -C {acme} worktree add {scratch}/wt -b y && git -C {scratch}/wt commit -m z"), False),
+    ("an environment variable expands", bash("touch $GUARD_TEST_SCRATCH/a"), False),
+    ("$_ is the last argument, not the guard's own", bash(f"mkdir -p {scratch}/u && cd $_ && touch a"), False),
+    ("a commit in a scratch repo passes", bash(f"git init -q {scratch}/r && cd {scratch}/r && git commit -qm i"), False),
+    ("a loop over neutral folders passes", bash(f"for d in {neutral} {scratch}; do touch $d/a; done"), False),
+    ("a subshell cd does not carry over", bash(f"(cd {other}) && touch a"), False),
+    ("sed -i inside passes", bash("sed -i '' 's/a/b/' f"), False),
+    ("a term inside a longer word is not the term", call(acme, "Write", {"file_path": str(neutral / "a.md"), "content": "zetabyte"}), False),
+    ("a term on its own still counts", call(acme, "Write", {"file_path": str(neutral / "a.md"), "content": "the zeta app"}), True),
+    ("a get tool is a read", call(acme, "mcp__mail__get_draft", {}), False),
+    ("recall is a read", call(acme, "mcp__mail__Recall-Context", {}), False),
+    ("a camelCase read is a read", call(acme, "mcp__mail__getJiraIssue", {}), False),
+    ("signing in is not a write", call(acme, "mcp__mail__complete_authentication", {}), False),
+    ("certify is a write", call(acme, "mcp__mail__certify_query", {}), True),
+    ("the first verb decides", call(acme, "mcp__mail__Bulk-Edit-Events", {}), True),
+    ("a write inside a loop", bash(f"for f in a b; do cp $f {other}/; done"), True),
+    ("a write inside an if", bash(f"if true; then touch {other}/z; fi"), True),
+    ("a cd inside a subshell", bash(f"(cd {other} && touch a)"), True),
+    ("pushd changes folder", bash(f"pushd {other} && touch a"), True),
+    ("bash -c is read", bash(f"bash -c 'echo x > {other}/f'"), True),
+    ("a command substitution is read", bash(f"echo $(cp a {other}/b)"), True),
+    ("sudo wraps a command", bash(f"sudo tee {other}/x"), True),
+    ("env wraps a command", bash(f"env X=1 cp a {other}/b"), True),
+    ("xargs wraps a command", bash(f"ls | xargs -I{{}} cp {{}} {other}/"), True),
+    ("find -exec runs a command", bash(f"find . -exec cp {{}} {other}/ \\;"), True),
+    ("rm writes", bash(f"rm -rf {other}/x"), True),
+    ("sed -i writes its files", bash(f"sed -i '' 's/a/b/' {other}/f"), True),
+    ("python -c writes a file", bash(f"python3 -c \"open('{other}/x', 'w')\""), True),
+    ("a redirect glued to a word", bash(f"echo a>{other}/x"), True),
+    ("a redirect before the command", bash(f"> {other}/x ls"), True),
+    ("a clobber redirect", bash(f"ls >|{other}/x"), True),
+    ("a >& file redirect", bash(f"ls >& {other}/x"), True),
+    ("export sets a variable", bash(f"export D={other}; cp a $D/x"), True),
+    ("a command on a later line", bash(f"ls\ncp a {other}/b"), True),
+    ("an apostrophe in a heredoc body", bash(f"cat <<EOF > {other}/out\ndon't\nEOF"), True),
+    ("tar -C extracts into a folder", bash(f"tar -xzf x.tgz -C {other}/d"), True),
+    ("unzip -d extracts into a folder", bash(f"unzip x.zip -d {other}/d"), True),
+    ("wget -O writes a file", bash(f"wget -O {other}/a.zip http://x"), True),
+    ("gcc -o joined to its value", bash(f"gcc -o{other}/out a.c"), True),
+    ("gh --method=POST is a write", bash("gh api repos/you/x/issues --method=POST"), True),
+    ("gh run rerun is a write", bash("gh run rerun 1 --repo you/x"), True),
+    ("gh download into another folder", bash(f"gh release download v1 -R acme-org/app -D {other}/rel"), True),
+    ("GH_REPO names the repo", bash("GH_REPO=you/x gh pr comment 3 -b hi"), True),
+    ("a PR URL names the repo", bash("gh pr comment https://github.com/you/x/pull/3 -b hi"), True),
+    ("git clone into another folder", bash(f"git clone https://github.com/acme-org/app {other}/app"), True),
+    ("git worktree add into another folder", bash(f"git worktree add {other}/wt"), True),
+    ("a loop reaching another folder asks", bash(f"for d in {scratch} {other}; do f=$d/a; touch $f; done"), True),
+]
+
 
 
 def equip_in(start, keys):
