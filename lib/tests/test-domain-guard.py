@@ -172,6 +172,17 @@ CASES += [
     ("git clone into another folder", bash(f"git clone https://github.com/acme-org/app {other}/app"), True),
     ("git worktree add into another folder", bash(f"git worktree add {other}/wt"), True),
     ("a loop reaching another folder asks", bash(f"for d in {scratch} {other}; do f=$d/a; touch $f; done"), True),
+    ("find -exec rm reaches the folder find searches", bash(f"find {other} -name x -exec rm {{}} \\;"), True),
+    ("find -exec grep in another folder passes", bash(f"find {other} -name x -exec grep y {{}} \\;"), False),
+    ("a push to another repo's URL asks", bash("git push https://github.com/foo/bar main"), True),
+    ("git pull in another repo asks", bash(f"git -C {other} pull"), True),
+    ("git checkout in another repo asks", bash(f"git -C {other} checkout -b x"), True),
+    ("git stash list in another repo passes", bash(f"git -C {other} stash list"), False),
+    ("git branch in another repo passes", bash(f"git -C {other} branch --show-current"), False),
+    ("python writing through a literal variable asks", bash(f"python3 -c \"p='{other}/y'; open(p,'w')\""), True),
+    ("python writing to scratch through a variable passes", bash(f"python3 -c \"p='{scratch}/y'; open(p,'w')\""), False),
+    ("os.system with a literal command asks", bash(f"python3 -c \"import os; os.system('rm {other}/y')\""), True),
+    ("subprocess with a literal list asks", bash(f"python3 -c \"import subprocess; subprocess.run(['touch', '{other}/y'])\""), True),
 ]
 
 

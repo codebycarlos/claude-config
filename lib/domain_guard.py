@@ -44,6 +44,7 @@ import json
 from pathlib import Path
 import os
 import re
+import shlex
 import subprocess
 import sys
 
@@ -298,6 +299,12 @@ def git_writes(seg, sh):
         return clone_write(sh, rest, where)
     if verb == "worktree":
         return worktree_write(sh, rest, where)
+    if verb in TREE_VERBS:
+        return tree_write(verb, rest, where)
+    if verb == "push":
+        target = next((w for w in rest if GITHUB_SLUG.search(w)), None)
+        if target:
+            return [(verb, where, GITHUB_SLUG.search(target).group(1), "")]
     if verb not in ("commit", "push"):
         return []
     message = " ".join(rest) if verb == "commit" else ""
@@ -306,6 +313,20 @@ def git_writes(seg, sh):
         return [(verb, made[0], made[1], message)]
     staged = "\n" + staged_added(where) if verb == "commit" else ""
     return [(verb, where, remote_slug(where), message + staged)]
+
+
+TREE_VERBS = {
+    "pull", "checkout", "switch", "reset", "stash", "merge", "rebase", "restore", "clean", "am",
+    "cherry-pick", "rm", "mv", "add",
+}
+STASH_READS = {"list", "show"}
+
+
+def tree_write(verb, rest, where):
+    if verb == "stash":
+        if word_at(rest, 0) in STASH_READS:
+            return []
+    return [("path", where, None, "")]
 
 
 CLONE_VALUE_FLAGS = {
@@ -500,6 +521,9 @@ CODE_WRITES = [
     re.compile(r"""\bopen\s*\(?\s*[^,()'"]+,\s*(['"])\+?>>?\1\s*,\s*(['"])(?P<p>[^'"]+)\2"""),
     re.compile(r"""\bopen\s*\(?\s*[^,()'"]+,\s*(['"])\+?>>?\s*(?P<p>[^'"\s]+)\1"""),
 ]
+ASSIGN_PY = re.compile(r"""(?:^|;)\s*(?P<n>[A-Za-z_]\w*)\s*=\s*(?:Path\(\s*)?(?:os\.path\.expanduser\(\s*)?[rfbu]*(['"])(?P<v>[^'"]+)\2\s*\)*\s*(?=;|$)""", re.M)
+ASSIGN_JS = re.compile(r"""\b(?:const|let|var)\s+(?P<n>[A-Za-z_]\w*)\s*=\s*(?:path\.\w+\(\s*)?(['"`])(?P<v>[^'"`]+)\2\s*\)?""")
+SHELL_CALL = re.compile(r"""\b(?:os\.(?:system|popen)|subprocess\.(?:run|call|check_call|check_output|Popen)|execSync|spawnSync|execFileSync)\(\s*(?P<a>\[[^\]]*\]|(['"`])(?:(?!\2).)+\2)""")
 NEXT = object()
 
 
@@ -622,8 +646,33 @@ def ffmpeg_output(args):
     return [last]
 
 
+def with_literals(text):
+    """The code with each variable set once to a string literal replaced by that literal."""
+    names = {}
+    for pattern in (ASSIGN_PY, ASSIGN_JS):
+        for m in pattern.finditer(text):
+            names[m.group("n")] = m.group("v")
+    for name, value in names.items():
+        text = re.sub(r"(?<![\w.'\"`])" + re.escape(name) + r"(?![\w'\"`(=])", lambda _m: repr(value), text)
+    return text
+
+
 def code_writes(texts):
+    texts = [with_literals(t) for t in texts]
     return [m.group("p") for text in texts for pattern in CODE_WRITES for m in pattern.finditer(text)]
+
+
+def code_commands(text):
+    """The commands code runs through os.system, subprocess or child_process with a literal argument."""
+    found = []
+    for m in SHELL_CALL.finditer(text):
+        arg = m.group("a")
+        if arg[0] == "[":
+            parts = re.findall(r"""(['"])((?:(?!\1).)*)\1""", arg)
+            found.append(" ".join(shlex.quote(p[1]) for p in parts))
+        else:
+            found.append(arg[1:-1])
+    return found
 
 
 def flag_writes(args, name):
@@ -823,7 +872,8 @@ def find_writes(sh, words, depth):
                 if words[end] in (";", "+"):
                     break
                 end += 1
-            run_words(sh, words[k:end], [], depth + 1)
+            for root in roots or ["."]:
+                run_words(sh, [root if w == "{}" else w for w in words[k:end]], [], depth + 1)
             k = end + 1
         elif word == "-delete":
             for root in roots or ["."]:
@@ -884,6 +934,15 @@ def run_command(sh, words, env, bodies, depth):
     else:
         sh.found.extend(command_writes(words, sh, env))
         sh.found.extend(file_writes(words, sh.here, bodies))
+        if INTERPRETER.match(name):
+            run_code_commands(sh, words, bodies, depth)
+
+
+def run_code_commands(sh, words, bodies, depth):
+    code = [word_at(words, k + 1) for k, word in enumerate(words) if word in CODE_FLAGS]
+    for text in code + list(bodies):
+        for command in code_commands(text):
+            walk(sh.child(), command, depth + 1)
 
 
 def run_words(sh, words, bodies, depth):
