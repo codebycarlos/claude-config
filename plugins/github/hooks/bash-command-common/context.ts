@@ -5,6 +5,7 @@ import type { Check, Ctx } from './types'
 export function registerBash(on: Parameters<Register>[0], checks: Check[]) {
   on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
     const env: Ctx['env'] = {
+      CLAUDE_ALLOW_BRANCH_SWITCH: await $.env.get('CLAUDE_ALLOW_BRANCH_SWITCH'),
       CLAUDE_ALLOW_TICKET_KEYS: await $.env.get('CLAUDE_ALLOW_TICKET_KEYS'),
       CLAUDE_ALLOW_NEW_COMMIT: await $.env.get('CLAUDE_ALLOW_NEW_COMMIT'),
       CLAUDE_ALLOW_NO_PROOF: await $.env.get('CLAUDE_ALLOW_NO_PROOF'),
