@@ -10,6 +10,19 @@ export const WATCHED_GLOBS = [
 ]
 const SKIP_PREFIXES = ['conventions/', 'daemons/', 'plugins/']
 const CLI_MANAGED_KEYS = ['model', 'effortLevel', 'feedbackSurveyState']
+// Hooks inside an app's own install belong to that app, which rewrites them itself.
+const APP_HOOK_PREFIXES = ['$HOME/.nodeterm/']
+
+function withoutAppHooks(hooks: any): any {
+  const kept: any = {}
+  for (const [event, groups] of Object.entries<any>(hooks ?? {})) {
+    const out = groups
+      .map((g: any) => ({ ...g, hooks: (g.hooks ?? []).filter((h: any) => !APP_HOOK_PREFIXES.some(x => (h.command ?? '').includes(x))) }))
+      .filter((g: any) => g.hooks.length)
+    if (out.length) kept[event] = out
+  }
+  return kept
+}
 
 /** Tracked paths the guard compares: README.md and the repo-only folders are out. */
 export function watched(lsFiles: string): string[] {
@@ -34,6 +47,7 @@ export function comparable(rel: string, raw: string | undefined, home: string): 
   try {
     const data = JSON.parse(folded)
     for (const key of CLI_MANAGED_KEYS) delete data[key]
+    data.hooks = withoutAppHooks(data.hooks)
     return JSON.stringify(sorted(data))
   } catch {
     return folded
