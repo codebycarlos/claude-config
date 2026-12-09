@@ -36,9 +36,9 @@ the path differs per repo.
 setup instead. A hook injects it when you write or edit a memory file, so read it there before
 saving anything.
 
-**@~/.claude/SPENDING.md**: what to check, and what to ask me, before running anything that
-bills me per call. Claude's own token spend is guarded elsewhere; this covers everybody else's
-meter.
+**The `setup-maintenance` plugin's `SPENDING.md`**: what to check, and what to ask me, before running
+anything that bills me per call. Claude's own token spend is guarded elsewhere; this covers
+everybody else's meter. A session-start hook puts it in context.
 
 **The `brief-a-subagent` skill (`subagents` plugin)**: how you brief a subagent and what you owe its
 output before pushing or relaying it. Load it before any Agent spawn; the Agent tool refuses a

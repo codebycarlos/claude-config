@@ -21,6 +21,16 @@
             "command": "python3 -S \"$HOME/.claude/lib/dispatch.py\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deployed-config-guard.py\""
           }
         ]
+      },
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -S \"${CLAUDE_PLUGIN_ROOT}/hooks/spending-context.py\"",
+            "timeout": 5
+          }
+        ]
       }
     ]
   }
