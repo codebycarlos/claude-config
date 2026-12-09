@@ -1153,6 +1153,7 @@ def stall_jargon(text):
 
 
 EXCLAMATION_PATTERN = re.compile(r"!(?![=\[])")
+AUTOSQUASH_PREFIX = re.compile(r"^\s*(?:(?:fixup|squash|amend)! )+")
 EXCLAMATION_LABEL = "exclamation mark"
 EXCLAMATION_FIX = "a full stop; Claude never adds an exclamation mark to copy written for the author"
 
@@ -1164,7 +1165,9 @@ def exclamation_marks(text):
     is why this detector stays out of the sample self-test: the rule is that
     Claude never adds one on his behalf. Skips an inline code span, a URL and a
     fenced code block, since `!==`, `!success` and a shell history expansion are
-    code rather than tone, and leaves `![alt](url)` and `!=` alone.
+    code rather than tone, and leaves `![alt](url)` and `!=` alone. Also skips
+    git's autosquash prefix (`fixup!`, `squash!`, `amend!`) opening a line,
+    which git needs verbatim to fold a commit.
     """
     in_fence = False
     for lineno, line in enumerate(text.splitlines(), 1):
@@ -1175,6 +1178,7 @@ def exclamation_marks(text):
             continue
         protected = [m.span() for m in re.finditer(r"`[^`]*`", line)]
         protected += [m.span() for m in re.finditer(r"https?://\S+", line)]
+        protected += [m.span() for m in AUTOSQUASH_PREFIX.finditer(line)]
         for m in EXCLAMATION_PATTERN.finditer(line):
             start, end = m.span()
             if any(p0 <= start and end <= p1 for p0, p1 in protected):
