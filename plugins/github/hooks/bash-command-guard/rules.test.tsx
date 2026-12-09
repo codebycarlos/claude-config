@@ -147,7 +147,7 @@ test('a review fetch filtered to one author carries a warning and still runs', a
 
 test('a slopcheck run piped through head carries a warning and still runs', async ($, on) => {
   const { bash, ran } = arrange($, on)
-  const command = 'python3 ~/.claude/lib/slopcheck.py --for pr draft.md | head -3'
+  const command = 'python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/slopcheck.py --for pr draft.md | head -3'
   const result = await bash(command)
   expect(result.context?.join('\n')).toMatch(/hide its hits/)
   expect(ran).toEqual([command])

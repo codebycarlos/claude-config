@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that slopcheck builds its ticket prefixes from registered domain.json files.
 
-Run with: python3 lib/tests/test-slopcheck-ticket-prefixes.py
+Run with: python3 <plugin>/tests/test-slopcheck-ticket-prefixes.py
 """
 
 import importlib.util
@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-LIB = Path(__file__).resolve().parent.parent
+LIB = Path(__file__).resolve().parent.parent / "hooks" / "lib"
 sys.path.insert(0, str(LIB))
 spec = importlib.util.spec_from_file_location("slopcheck", LIB / "slopcheck.py")
 slopcheck = importlib.util.module_from_spec(spec)

@@ -2,7 +2,7 @@
 name: change-claude-setup
 description: How to change the author's Claude configuration - the instruction files, skills, hooks, agents and scripts in the claude-config repo. Covers where every file lives, deploying a change so it actually loads, and what to do when the repo and the deployed copy disagree. Use whenever editing anything under ~/.claude or ~/Code/claude-config, adding or changing a skill or hook, or when the session-start guard says the config is out of step.
 metadata:
-  version: "2.9.0"
+  version: "2.9.1"
 ---
 
 # Changing the Claude configuration
@@ -77,8 +77,8 @@ anywhere, and grep the other files for the rule first.
 
 `identity.json` in the private half holds the author's name and his two addresses, and nothing
 else in either repo carries them. A skill, guard or convention file that names him cannot be
-handed to anyone else unchanged, so write "the author" in the text and read the fields through
-`lib/identity.py` where a script needs the real value. The health check reads the same file to
+handed to anyone else unchanged, so write "the author" in the text and read the fields from
+`~/.claude/identity.json` where a script needs the real value. The health check reads the same file to
 build its search terms, and fails on the file and line that reintroduces a name. Four things are
 exempt and stay literal: the writing samples, `settings.json`, the READMEs and `daemons/`, whose
 labels are registered with launchd.

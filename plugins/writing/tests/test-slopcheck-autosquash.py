@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Check that the exclamation rule lets git's autosquash prefixes through.
 
-Run with: python3 lib/tests/test-slopcheck-autosquash.py
+Run with: python3 <plugin>/tests/test-slopcheck-autosquash.py
 """
 
 import importlib.util
 import sys
 from pathlib import Path
 
-LIB = Path(__file__).resolve().parent.parent
+LIB = Path(__file__).resolve().parent.parent / "hooks" / "lib"
 sys.path.insert(0, str(LIB))
 spec = importlib.util.spec_from_file_location("slopcheck", LIB / "slopcheck.py")
 slopcheck = importlib.util.module_from_spec(spec)

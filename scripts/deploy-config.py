@@ -73,7 +73,7 @@ def halves():
             found.append(root)
     return found
 
-GLOBS = ("*.md", "writing-samples/*.md", "reviewers/*.md", "hooks/*", "lib/*", "settings.json", "keybindings.json", "identity.json")
+GLOBS = ("*.md", "writing-samples/*.md", "reviewers/*.md", "hooks/*", "settings.json", "keybindings.json", "identity.json")
 # settings.example.json documents the hook wiring for a reader; the real one
 # lives in the private half, since its hook commands need absolute paths.
 SKIP_NAMES = {"README.md", "settings.example.json"}

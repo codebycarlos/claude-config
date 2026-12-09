@@ -766,7 +766,7 @@ def checkouts_complete(ctx):
 # --- writing -----------------------------------------------------------------
 
 def slopcheck_path(ctx):
-    path = ctx.repo / "lib" / "slopcheck.py"
+    path = ctx.repo / "plugins" / "writing" / "hooks" / "lib" / "slopcheck.py"
     if not path.exists():
         raise Skip("no slopcheck.py")
     return path

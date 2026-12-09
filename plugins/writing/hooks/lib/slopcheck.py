@@ -110,7 +110,7 @@ NEVER_CHECK = {LOG, MISS_LEDGER}
 # Keep in step with the first two: if a rule is added there, add the detectable part
 # of it here.
 #
-# Full source list with licences: lib/SLOPCHECK-SOURCES.md.
+# Full source list with licences: SLOPCHECK-SOURCES.md.
 #
 # One tier, so every rule runs on every draft, copy written as the author included. The
 # handful of style-guide rules that his own registers sanction ("TL;DR" and the rest of his

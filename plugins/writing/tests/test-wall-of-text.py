@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Assert wall_of_text() fires and stays quiet where the brief says it should.
 
-Run with: python3 lib/tests/test-wall-of-text.py
+Run with: python3 <plugin>/tests/test-wall-of-text.py
 """
 
 import importlib.util
 import sys
 from pathlib import Path
 
-SCRIPTS = Path(__file__).resolve().parent.parent
+SCRIPTS = Path(__file__).resolve().parent.parent / "hooks" / "lib"
 spec = importlib.util.spec_from_file_location("slopcheck", SCRIPTS / "slopcheck.py")
 slopcheck = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(slopcheck)

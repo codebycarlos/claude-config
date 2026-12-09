@@ -1,6 +1,6 @@
 {
   "name": "github",
-  "version": "1.13.0",
+  "version": "1.13.1",
   "description": "GitHub guards: Bash command guards and rewrites, push, merge and PR-text guards and the stranded-work check",
   "author": {
     "name": "claude-config"
