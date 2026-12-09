@@ -38,12 +38,12 @@ def payload(event, tool, tool_input):
 
 
 GROUPS = {
-    "post-edit": ["concision-warn.py", "lint-edit-warn.py", "test-title-guard.py"],
+    "pre-agent": ["agent-brief-guard.py"],
 }
 SAMPLES = {
-    "post-edit": [payload("PostToolUse", t, {"file_path": f, "content": "x"}) for t, f in (
-        ("Edit", "/tmp/nothing-here.txt"), ("Write", "/tmp/nothing.md"),
-        ("Write", "/tmp/a.test.ts"), ("Edit", "/tmp/a.ts"))],
+    "pre-agent": [payload("PreToolUse", "Agent", {"description": d, "prompt": p, "subagent_type": t}) for d, p, t in (
+        ("Find a file", "Find where the config loads.", "Explore"),
+        ("Fix the bug", "Fix the null check in app.ts.", "general-purpose"))],
 }
 
 failed = 0
