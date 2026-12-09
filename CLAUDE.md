@@ -13,15 +13,16 @@ Read these. Each governs a different thing.
 summaries, research docs, status reports. A session-start hook puts it in context, so it is always
 in force, on every message.
 
-**`~/.claude/WRITING-AS-ME.md`**: how you write copy I will send under my own name (Slack, PR
-text, commit messages, tickets, announcements, customer replies). Read it before drafting any of
-those, via the `draft-in-my-voice` skill. Verbatim samples live in `~/.claude/writing-samples/`, one file
-per destination, indexed by `~/.claude/WRITING-SAMPLES.md`.
+**The `write-in-my-voice` plugin (private)**: how you write copy I will send under my own name
+(Slack, PR text, commit messages, tickets, announcements, customer replies).
 
-It is not imported here on purpose: it loads on demand so it does not spend context on every turn.
-Both files sit in the private half of the setup.
+- It holds `WRITING-AS-ME.md`, the verbatim samples (`writing-samples/`, indexed by
+  `WRITING-SAMPLES.md`) and the `draft-in-my-voice` skill.
+- Load the skill before drafting any of those.
+- A prompt that looks like a copy task gets a reminder naming the files.
+- The files load on demand, so they do not spend context on every turn.
 
-**The `document-style` skill**: the extra rules a long-form document needs (research doc, Notion
+**The `document-style` skill (`writing` plugin)**: the extra rules a long-form document needs (research doc, Notion
 page, ticket body, README, runbook): structure, formatting per destination, procedures, and
 editing a document that already exists. It does not repeat `WRITING.md`, so a document follows
 both.
@@ -51,11 +52,11 @@ A guide may point at another where a reader needs the pointer, but this is the o
 order is written down. Highest authority first:
 
 1. **What I say in the conversation.** A direct instruction beats every file, including this one.
-2. **`WRITING-AS-ME.md`, for copy going out under my name only.** It wins over `WRITING.md` on
+2. **`WRITING-AS-ME.md` (`write-in-my-voice`), for copy going out under my name only.** It wins over `WRITING.md` on
    every point of conflict. My registers use emoji, fragments and shorthand, all of which
    `WRITING.md` bans. That is not a conflict to resolve, the voice file wins. Exclamation marks
    are the exception: I use them, but you never add one to copy for me.
-3. **`WRITING.md`, for everything else you write.** The floor under all writing, including copy in
+3. **`WRITING.md` (`writing`), for everything else you write.** The floor under all writing, including copy in
    my voice, on every point `WRITING-AS-ME.md` is silent about.
 4. **The `document-style` skill.** It adds document rules to `WRITING.md` rather than overriding it.
    The two are deduplicated on purpose: a rule lives in one file or the other, never both, so
@@ -64,7 +65,7 @@ order is written down. Highest authority first:
    there, so it rarely meets the writing rules. Where it does, in a commit message or a PR
    description, the repo's convention wins, since the reader is that repo's reviewer.
 
-The `brief-a-subagent` skill and the delegation text never conflict with the others: they point at them, so where a source they point
-at changes, the source wins and they need no edit. `SPENDING.md` governs what you
+The `brief-a-subagent` skill and the delegation text never conflict with the others: they point at
+them, so where a source they point at changes, the source wins and they need no edit. `SPENDING.md` governs what you
 run rather than what you write, so it meets none of the files above. It sits under my direct
 instruction like everything else: if I say run it, run it.

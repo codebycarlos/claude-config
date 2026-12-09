@@ -162,7 +162,9 @@ def stylometry_report(text, parse=False):
 def calibrate(sample_dir=None):
     """Recompute the baseline from his verbatim samples, per file and pooled."""
     import glob
-    sample_dir = sample_dir or os.path.join(HOME, ".claude", "writing-samples")
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import voice_paths
+    sample_dir = sample_dir or voice_paths.samples_dir()
     paths = sorted(glob.glob(os.path.join(sample_dir, "*.md")))
     pooled, per_file = [], {}
     for path in paths:

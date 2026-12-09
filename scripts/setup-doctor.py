@@ -382,7 +382,7 @@ def orphaned_deployed_files(ctx):
             rel = str(path.relative_to(ctx.config))
             if rel in tracked or rel == "CLAUDE.md":
                 continue
-            if (rel.startswith(("hooks/", "lib/")) and path.name in shipped) or path.name in PENDING_CLEANUP:
+            if (rel.startswith(("hooks/", "lib/")) and path.name in shipped) or path.name in PENDING_CLEANUP or rel.startswith("writing-samples/"):
                 continue
             problems.append(f"{rel}: nothing in the repos produces it, so it is a leftover or an edit that only exists here")
     return problems
@@ -742,7 +742,7 @@ def instruction_files_clean(ctx):
     script = slopcheck_path(ctx)
     problems = []
     for root in ctx.roots:
-        files = [root / p for p in git_lines(root, "ls-files", "*.md") if not p.startswith(("writing-samples/", "reviewers/"))]
+        files = [root / p for p in git_lines(root, "ls-files", "*.md") if not p.startswith(("writing-samples/", "reviewers/", "plugins/write-in-my-voice/writing-samples/"))]
         if not files:
             continue
         try:
@@ -773,6 +773,8 @@ NAME_EXEMPT = (
     "settings.json",
     "settings.example.json",
     "writing-samples/",
+    "plugins/write-in-my-voice/writing-samples/",
+    "plugins/write-in-my-voice/WRITING-SAMPLES.md",
     "slopcheck-sample",
 )
 

@@ -3,7 +3,7 @@
 
 Two tiers, and the difference matters:
 
-  CONFIRMED  Every rule that fires on every draft: the ones in ~/.claude/WRITING-AS-ME.md,
+  CONFIRMED  Every rule that fires on every draft: the ones in WRITING-AS-ME.md (the write-in-my-voice plugin),
              each a real catch the author flagged in copy drafted for them, plus the Google
              developer documentation style rules from the document-style skill. Fix
              these silently, no need to ask.
@@ -81,8 +81,10 @@ except ImportError:
     slopmodels = None
 
 HOME = os.path.expanduser("~")
-SAMPLES_INDEX = os.path.join(HOME, ".claude", "WRITING-SAMPLES.md")
-SAMPLES_DIR = os.path.join(HOME, ".claude", "writing-samples")
+import voice_paths  # noqa: E402  the private write-in-my-voice plugin holds the samples
+
+SAMPLES_INDEX = voice_paths.samples_index()
+SAMPLES_DIR = voice_paths.samples_dir()
 SAMPLE_BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                "slopcheck-sample-baseline.json")
 LOG = os.path.join(HOME, ".claude", "slopcheck-log.jsonl")
