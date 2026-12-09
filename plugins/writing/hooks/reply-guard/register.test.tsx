@@ -14,9 +14,16 @@ function bottom(on: any, replies: string[], seen: string[]) {
   })
 }
 
+const slopRuns: string[][] = []
+let slop: (stdin: string) => any = () => ({ value: { exitCode: 0, stdout: '{"problem":null,"digests":[]}', stderr: '' } })
+
 function host(on: any, verdict: (stdin: string) => string) {
   on('process.run', (_: any, e: any) => {
     const argv: string[] = e.argv
+    if (argv[2]?.endsWith('slopcheck-confirmed.py')) {
+      slopRuns.push(argv)
+      return slop(e.init.stdin)
+    }
     if (argv[0] === 'sh') return { value: { exitCode: 0, stdout: '/home/x/.claude', stderr: '' } }
     if (argv[0] === 'cat') return catResult(argv[1])
     if (argv[0] === 'pwd') return { value: { exitCode: 0, stdout: '/work\n', stderr: '' } }
@@ -84,3 +91,40 @@ test('a guard that fails to run lets the reply through', async ($, on) => {
   expect(seen.length).toBe(1)
 })
 
+
+const DRAFT_BAD = 'Here it is.\n````\nIt is worth noting the fix.\n````'
+const DRAFT_GOOD = 'Here it is.\n````\nThe fix is in.\n````'
+
+test('a four-backtick draft with a slopcheck hit is retried and the bad text is never shown', async ($, on) => {
+  const session = mock.session(on)
+  const seen: string[] = []
+  bottom(on, [DRAFT_BAD, DRAFT_GOOD], seen)
+  host(on, () => '')
+  slop = stdin => {
+    const bad = JSON.parse(stdin).raw.includes('worth noting')
+    return { value: { exitCode: 0, stdout: JSON.stringify({ problem: bad ? 'A draft has a slopcheck hit: filler.' : null, digests: [] }), stderr: '' } }
+  }
+  const { shown } = await run($)
+  expect(seen).toEqual([DRAFT_BAD, DRAFT_GOOD])
+  expect(shown).toEqual([DRAFT_GOOD])
+  expect(JSON.stringify(session.appended()[0].message)).toContain('A draft has a slopcheck hit')
+})
+
+test('a reply with no draft block spawns no slopcheck run', async ($, on) => {
+  const seen: string[] = []
+  slopRuns.length = 0
+  bottom(on, ['Plain answer.\n```\ncode\n```'], seen)
+  host(on, () => '')
+  await run($)
+  expect(slopRuns.length).toBe(0)
+})
+
+test('a failing slopcheck runner lets the reply through', async ($, on) => {
+  const seen: string[] = []
+  bottom(on, [DRAFT_BAD], seen)
+  host(on, () => '')
+  slop = () => ({ value: { exitCode: 1, stdout: '', stderr: 'boom' } })
+  const { shown } = await run($)
+  expect(shown).toEqual([DRAFT_BAD])
+  expect(seen.length).toBe(1)
+})

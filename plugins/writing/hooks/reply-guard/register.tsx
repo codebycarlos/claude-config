@@ -1,4 +1,5 @@
 import type { Register } from 'claude-code'
+import { draftSlopcheckVerdict } from '../draft-slopcheck/guard'
 import { lengthVerdict } from '../reply-length/guard'
 
 const GUARD_LIST = 'hooks/reply-guards.json'
@@ -96,6 +97,8 @@ export const register: Register = on => {
           reasons = runs.map(r => (r ? parseVerdict(r.stdout) : undefined)).filter((r): r is string => !!r)
           const length = lengthVerdict(result.answer, messages)
           if (length) reasons.push(length)
+          const draft = await draftSlopcheckVerdict($, result.answer)
+          if (draft) reasons.push(draft)
         } catch {
           reasons = []
         }
