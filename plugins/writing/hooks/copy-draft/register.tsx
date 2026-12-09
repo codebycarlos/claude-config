@@ -35,14 +35,6 @@ export const register: Register = on => {
     if (copied.isCopied) {
       return { text: `copied draft (${words} words, ${picked.draft.length} chars)` }
     }
-    const argv = ['python3', `${$.plugin.root}/scripts/copy-reply.py`, '--draft']
-    if (back !== undefined) {
-      argv.push('--back', String(back))
-    }
-    const ran = await $.process.run(argv, { timeoutMs: 15000 }).catch(() => undefined)
-    if (ran?.exitCode === 0) {
-      return { text: `copied draft (${words} words, ${picked.draft.length} chars)` }
-    }
     return { text: `couldn't copy (${copied.reason}), use --print instead` }
   })
 }
