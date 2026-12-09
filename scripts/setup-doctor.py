@@ -128,7 +128,10 @@ class Ctx:
         found = []
         for root in self.roots:
             for manifest in sorted((root / "plugins").glob("*/.claude-plugin/plugin.json")):
-                found.append((root, manifest.parent.parent.name, manifest.parent.parent))
+                folder = manifest.parent.parent
+                if folder.is_symlink():
+                    continue
+                found.append((root, folder.name, folder))
         return found
 
     def settings(self):
