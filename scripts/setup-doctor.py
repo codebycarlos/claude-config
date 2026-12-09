@@ -43,6 +43,7 @@ DEPLOY_GLOBS = ("*.md", "writing-samples/*.md", "reviewers/*.md", "hooks/*", "li
 PENDING_CLEANUP = {"concision-check.py", "github-skill-guard.py", "jscpd-turn.py", "oxlint-edit.py",
                    "slopcheck-last-message.py", "writing-as-me-reminder.py", "deployed-config-guard.py",
                    "merge-worktree-cleanup.py", "pr-description-guard.py", "uncommitted-work-guard.py",
+                   "git-push-guard.py", "github-workflow-guard.py",
                    }
 # Moved into plugins; the deployed copies stay until every session has restarted. Exact paths
 # under the config dir, so a same-named file anywhere else still has to have a source.

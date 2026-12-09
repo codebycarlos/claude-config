@@ -19,7 +19,7 @@ over that set. A package with tests holds two projects, so a `test/tsconfig.json
 beside the one it finds is checked too.
 
 A branch that passes is recorded under ~/.claude/state/stack-checks/<repo>.json
-against the commit it passed at, which is what `git-push-guard.py` reads to say
+against the commit it passed at, which is what the `git-push-guard` mod reads to say
 whether a push is going out over layers nobody has checked.
 
     python3 check-stack.py                 # this layer and the ones above it
