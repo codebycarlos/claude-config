@@ -41,7 +41,7 @@ DEPLOYED_PREFIXES = ("hooks/", "lib/", "plugins/", "writing-samples/", "reviewer
 NOISE = ("__pycache__", ".DS_Store", ".pyc")
 DEPLOY_GLOBS = ("*.md", "writing-samples/*.md", "reviewers/*.md", "hooks/*", "lib/*")
 PENDING_CLEANUP = {"concision-check.py", "github-skill-guard.py", "jscpd-turn.py", "oxlint-edit.py",
-                   "slopcheck-last-message.py", "writing-as-me-reminder.py",
+                   "slopcheck-last-message.py", "writing-as-me-reminder.py", "deployed-config-guard.py",
                    }
 # Moved into plugins; the deployed copies stay until every session has restarted. Exact paths
 # under the config dir, so a same-named file anywhere else still has to have a source.
@@ -482,7 +482,11 @@ def hooks_registered(ctx):
             problems.append(f"{ctx.repo.name}/hooks/{path.name}: not in settings.json")
     for root, name, plugin in ctx.plugin_dirs():
         commands = plugin_hook_commands(plugin)
+        commands += " ".join(read_text(p) or "" for p in (plugin / "hooks").rglob("register.tsx"))
+        tracked = set(git_lines(root, "ls-files", f"plugins/{name}/hooks"))
         for path in sorted((plugin / "hooks").glob("*")):
+            if f"plugins/{name}/hooks/{path.name}" not in tracked:
+                continue
             if not path.is_file() or is_noise(path.name) or path.suffix not in HOOK_SUFFIXES or path.name in HOOK_EXEMPT:
                 continue
             if path.name not in commands:

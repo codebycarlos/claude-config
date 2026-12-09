@@ -21,7 +21,7 @@ test('a feedback memory write gets the warning and the guide as context', async 
 
 test('a plain personal memory still gets the guide, with the check line', async ($, on) => {
   host(on)
-  const r = await $.tool.call({ tool: 'Write', file_path: MEM, content: 'Carlos likes tea.' })
+  const r = await $.tool.call({ tool: 'Write', file_path: MEM, content: 'The author likes tea.' })
   const ctx = (r.context ?? []).join('\n')
   expect(ctx).toContain('Check this one is personal or temporary')
   expect(ctx).toContain(GUIDE)
