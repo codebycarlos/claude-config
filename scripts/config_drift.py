@@ -107,6 +107,20 @@ def comparable(rel, raw):
         return raw
     for key in CLI_MANAGED_KEYS:
         data.pop(key, None)
+    hooks = data.get("hooks")
+    if isinstance(hooks, dict):
+        for event in list(hooks):
+            kept = []
+            for group in hooks[event]:
+                group["hooks"] = [h for h in group.get("hooks", []) if ".nodeterm/" not in h.get("command", "")]
+                if group["hooks"]:
+                    kept.append(group)
+            if kept:
+                hooks[event] = kept
+            else:
+                del hooks[event]
+        if not hooks:
+            del data["hooks"]
     return json.dumps(data, sort_keys=True).encode()
 
 
