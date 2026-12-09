@@ -41,7 +41,10 @@ DEPLOYED_PREFIXES = ("hooks/", "lib/", "plugins/", "writing-samples/", "reviewer
 NOISE = ("__pycache__", ".DS_Store", ".pyc")
 DEPLOY_GLOBS = ("*.md", "writing-samples/*.md", "reviewers/*.md", "hooks/*", "lib/*")
 PENDING_CLEANUP = {"concision-check.py", "github-skill-guard.py", "jscpd-turn.py", "oxlint-edit.py",
-                   "slopcheck-last-message.py", "writing-as-me-reminder.py"}
+                   "slopcheck-last-message.py", "writing-as-me-reminder.py",
+                   # Moved into plugins; the deployed copies stay until every session has restarted.
+                   "DELEGATION.md", "WRITING.md", "REMEMBERING.md", "SPENDING.md", "WRITING-AS-ME.md",
+                   "WRITING-SAMPLES.md"}
 PREFIXED_NAMES = {"github/github-workflow", "writing/writing-critic"}
 SHELL_RC = (".zshrc", ".zshenv", ".zprofile", ".bashrc", ".bash_profile", ".profile")
 
@@ -379,7 +382,7 @@ def orphaned_deployed_files(ctx):
             rel = str(path.relative_to(ctx.config))
             if rel in tracked or rel == "CLAUDE.md":
                 continue
-            if rel.startswith("hooks/") and (path.name in shipped or path.name in PENDING_CLEANUP):
+            if (rel.startswith(("hooks/", "lib/")) and path.name in shipped) or path.name in PENDING_CLEANUP:
                 continue
             problems.append(f"{rel}: nothing in the repos produces it, so it is a leftover or an edit that only exists here")
     return problems

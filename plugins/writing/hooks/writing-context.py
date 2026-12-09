@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""SessionStart hook: put the writing guide into context.
+
+WRITING.md binds every chat reply, so it stays always-on. Fires on startup, resume, clear and
+compact so the text survives compaction. The guide lives at the plugin root, one folder up.
+
+Claude Code replaces a hook output over 10,000 characters with a short preview, so the guide
+goes out in parts of at most 9,000 characters, split at section headings. hooks.json runs this
+script once per part: `writing-context.py 1`, `2`, `3`. A part past the end prints nothing, so
+the guide can grow to three parts; a fourth needs a fourth entry.
+
+Silent on every failure: a broken hook must never stop work.
+"""
+
+import json
+import os
+import re
+import sys
+
+LIMIT = 9000
+
+
+def parts(text):
+    """Split at '## ' headings into chunks of at most LIMIT characters (a heading is never cut)."""
+    out, current = [], ""
+    for piece in re.split(r"(?m)^(?=## )", text):
+        if current and len(current) + len(piece) > LIMIT:
+            out.append(current)
+            current = ""
+        current += piece
+    if current:
+        out.append(current)
+    return out
+
+
+def main():
+    sys.stdin.read()
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(os.path.dirname(here), "WRITING.md"), encoding="utf-8") as handle:
+        text = handle.read()
+    index = int(sys.argv[1]) - 1 if len(sys.argv) > 1 else 0
+    chunks = parts(text)
+    if index < len(chunks):
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": chunks[index]}}))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception:
+        sys.exit(0)

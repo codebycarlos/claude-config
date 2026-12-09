@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""readability — score a draft against the reading level in ~/.claude/WRITING.md.
+"""readability — score a draft against the reading level in WRITING.md.
 
 Slopcheck greps for phrasings that mark text as machine-written. This measures a
 different thing: how hard the writing is to read. A draft can pass every phrase rule

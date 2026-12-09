@@ -10,7 +10,7 @@ metadata:
 The sequence for copy going out under the author's name. **The voice rules are not repeated
 here:** they live in `~/.claude/WRITING-AS-ME.md`, verbatim examples in `~/.claude/writing-samples/`
 (one file per destination, indexed by `~/.claude/WRITING-SAMPLES.md`),
-and `~/.claude/WRITING.md` is the floor under everything on any point the voice file is silent
+and `WRITING.md` is the floor under everything on any point the voice file is silent
 about. Read them; this file is the process around them.
 
 ## First, whose voice is it

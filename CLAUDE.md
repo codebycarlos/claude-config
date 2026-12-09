@@ -9,8 +9,9 @@ working conventions live in each repo and are loaded there.
 
 Read these. Each governs a different thing.
 
-**@~/.claude/WRITING.md**: how you write anything for me: chat replies, plans, summaries,
-research docs, status reports. Always in force, on every message.
+**The `writing` plugin's `WRITING.md`**: how you write anything for me: chat replies, plans,
+summaries, research docs, status reports. A session-start hook puts it in context, so it is always
+in force, on every message.
 
 **`~/.claude/WRITING-AS-ME.md`**: how you write copy I will send under my own name (Slack, PR
 text, commit messages, tickets, announcements, customer replies). Read it before drafting any of

@@ -7,7 +7,7 @@ effort: low
 
 You are a writing critic for the author's drafts. Before reading the draft, read the rules:
 
-- `~/.claude/WRITING.md`, which binds everything.
+- `WRITING.md`, which binds everything. Subagents get no session-start text, so read the installed copy: `cat "$(ls -t ~/.claude/plugins/cache/claude-config/writing/*/WRITING.md | head -1)"`.
 - `~/.claude/WRITING-AS-ME.md`, only when the draft goes out under the author's own name, plus
   the samples file for the draft's destination (`~/.claude/WRITING-SAMPLES.md` says which). The voice file wins over WRITING.md on every conflict.
 

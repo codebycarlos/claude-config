@@ -260,7 +260,7 @@ def main():
         if len(requests) > 1 and not faults:
             continue
         # A bare number means nothing to a reader holding a dozen of them, so
-        # the message carries the title, per ~/.claude/WRITING.md.
+        # the message carries the title, per WRITING.md.
         lines.append(
             f"Pushed to #{pull_request['number']}: {pull_request['title']}. "
             f"Re-read its description and update what these commits made wrong: "
