@@ -205,7 +205,7 @@ ease 60, the plain English level GOV.UK asks for
   and the coinages.
 - A technical name stays exactly as it is, and every word around it comes down to the everyday
   register. The reader who does not know the name can then still follow the sentence holding it.
-- `python3 ~/.claude/lib/readability.py <file>` prints both scores and names the longest
+- `python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/readability.py <file>` prints both scores and names the longest
   sentence when one runs past 25 words. A grade over 10 says the sentences are long or the words
   are big, so read which before rewriting.
 
@@ -220,7 +220,7 @@ ease 60, the plain English level GOV.UK asks for
   `commit`, or `notion`, `pr`, `ticket`, `doc` for a document:
 
   ```sh
-  python3 ~/.claude/lib/slopcheck.py --for <dest> <file>; python3 ~/.claude/lib/readability.py <file>
+  python3 ~/.claude/lib/slopcheck.py --for <dest> <file>; python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/readability.py <file>
   ```
 - Fix each hit by opening the file and rewriting the sentence. A blind search-and-replace passes
   the check and ships a broken sentence. The script's last line says who fixes it, and it depends

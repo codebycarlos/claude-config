@@ -13,10 +13,11 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+SHARED = os.path.expanduser("~/.claude/lib")  # slopcheck.py is shared with other plugins, so it stays here
 
 
-def load(name, filename):
-    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, filename))
+def load(name, filename, base=HERE):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(base, filename))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -24,7 +25,7 @@ def load(name, filename):
 
 def problem(label, text, dest):
     try:
-        hits = load("slopcheck", "slopcheck.py").confirmed_hits(text, dest)
+        hits = load("slopcheck", "slopcheck.py", SHARED).confirmed_hits(text, dest)
     except Exception as err:
         print(f"slopcheck-guard: the phrasing check did not run: {err}", file=sys.stderr)
         return None

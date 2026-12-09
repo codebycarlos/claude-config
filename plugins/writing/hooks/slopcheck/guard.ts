@@ -83,7 +83,7 @@ async function livePrLines($: Dollar, io: Io, command: string, cwd: string | und
 type Verdict = { problem: string | null; digests: string[] } | undefined
 
 async function confirmed($: Dollar, home: string, label: string, text: string, raw: string, stampText: string, dest: string | undefined): Promise<Verdict> {
-  const script = home + '/.claude/lib/slopcheck-confirmed.py'
+  const script = $.plugin.root + '/hooks/lib/slopcheck-confirmed.py'
   const ran = await $.process
     .run(['python3', '-S', script], { stdin: JSON.stringify({ label, text, raw, stampText, dest }), timeoutMs: 15000 })
     .catch(() => undefined)
@@ -194,9 +194,10 @@ export async function runScripts($: Dollar, input: Event) {
   const stdin = hasFile ? undefined : String(input.text)
   const dest = typeof input.for === 'string' && input.for ? input.for : 'chat'
   const scripts = home + '/.claude/lib/'
+  const own = $.plugin.root + '/hooks/lib/'
   const [slop, read] = await Promise.all([
     $.process.run(['python3', scripts + 'slopcheck.py', '--for', dest, target], { stdin, timeoutMs: 120000 }),
-    $.process.run(['python3', scripts + 'readability.py', target], { stdin, timeoutMs: 60000 }),
+    $.process.run(['python3', own + 'readability.py', target], { stdin, timeoutMs: 60000 }),
   ])
   const part = (name: string, ran: { exitCode: number; stdout: string; stderr: string }) =>
     name + ' (exit ' + ran.exitCode + '):\n' + (ran.stdout + ran.stderr).trim()

@@ -185,7 +185,7 @@ test('the slopcheck tool checks text for a destination and scores it', async ($,
   await call($, { tool: 'mcp__writing__slopcheck', text: 'Draft text.', for: 'slack' })
   const argvs = seen.run.map(argv => argv.join(' '))
   expect(argvs).toContain('python3 ' + HOME + '/.claude/lib/slopcheck.py --for slack -')
-  expect(argvs).toContain('python3 ' + HOME + '/.claude/lib/readability.py -')
+  expect(argvs.some(argv => argv.startsWith('python3 ') && argv.endsWith('/hooks/lib/readability.py -'))).toBe(true)
   expect(seen.stdin.filter(stdin => stdin === 'Draft text.').length).toBe(2)
 })
 

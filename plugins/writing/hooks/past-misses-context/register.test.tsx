@@ -35,7 +35,7 @@ for (const p of PHRASES.slice(0, 2)) {
     expect(context).toContain(REPEATS)
     expect(seen[0].text).toBe(p.hit)
     expect(result.drop).toBeUndefined()
-    expect(runs.some(a => a.includes('/home/x/.claude/lib/miss-ledger.py'))).toBe(true)
+    expect(runs.some(a => a.some(part => part.endsWith('/hooks/lib/miss-ledger.py')))).toBe(true)
   })
 
   test(`live: "${p.name}" miss adds nothing and runs nothing`, live, async ($, on) => {

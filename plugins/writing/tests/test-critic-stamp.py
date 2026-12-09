@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check critic-stamp.py against the store the slopcheck tool reads, and the helper the mod calls.
 
-Run with: python3 scripts/tests/test-critic-stamp.py
+Run with: python3 plugins/writing/tests/test-critic-stamp.py
 """
 
 import json
@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-SCRIPTS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hooks", "lib")
 STAMP = os.path.join(SCRIPTS, "critic-stamp.py")
 HELPER = os.path.join(SCRIPTS, "slopcheck-confirmed.py")
 WORK = tempfile.mkdtemp(prefix="critic-stamp-test-")

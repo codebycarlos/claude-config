@@ -2,14 +2,14 @@
 name: learn-from-misses
 description: Turns the author's dissatisfaction with Claude's work into prevention. Use whenever the author corrects, rejects or rewrites an output, says work missed the mark ("this is wrong", "that's horrific", "not what I asked", "why did you..."), points out something Claude should have caught, asks how to stop a mistake recurring, flags a word or phrase as slop, AI-sounding, robotic, or "sounds like a model" and asks for it to be banned, or asks for a postmortem on something a session did (an unexplained post, commit or action he has to trace). Diagnoses why the output went wrong and recommends where the lesson should live (memory, an instruction file, slopcheck, a hook, a skill) so the same miss cannot happen twice, and keeps a ledger of past misses so a repeat escalates to a stronger layer instead of earning another rule that says the same thing.
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # Learning from a miss
 
 The miss ledger's repeats when this skill loaded:
 
-!`python3 ~/.claude/lib/miss-ledger.py repeats || true`
+!`python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/miss-ledger.py repeats || true`
 
 When the author is unhappy with an output, fixing the output is only part of the job. Making
 the miss unrepeatable is the rest, and it runs in the same turn rather than waiting to be asked.
@@ -20,8 +20,8 @@ the miss unrepeatable is the rest, and it runs in the same turn rather than wait
 2. **Name the miss precisely.** What was produced against what he wanted, in one sentence,
    quoting his words. Do not soften them: "one horrific intro" is the signal, keep it.
 3. **Ask whether this miss already has a rule, before drafting anything.** Start with the
-   ledger, `python3 ~/.claude/lib/miss-ledger.py repeats`, and search it for the miss,
-   `python3 ~/.claude/lib/miss-ledger.py list --tag <slug>`. It answers in one command what grepping answers slowly:
+   ledger, `python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/miss-ledger.py repeats`, and search it for the miss,
+   `python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/miss-ledger.py list --tag <slug>`. It answers in one command what grepping answers slowly:
    whether this has happened before, what was changed last time, and which rung the fix
    already sits on.
 
@@ -77,14 +77,14 @@ it before moving on.
 7. **Record it**, once the change is committed, so the next retro can see this one:
 
    ```sh
-   python3 ~/.claude/lib/miss-ledger.py add \
+   python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/miss-ledger.py add \
      --said "<his own words, quoted>" \
      --layer <judgement|memory|instruction-file|delegation|skill|slopcheck|hook> \
      --change "<what changed>" --commit <sha> --tag <slug>
    ```
 
    The tag is what makes a repeat visible, so reuse the slug an earlier entry already
-   carries rather than coining a new one for the same miss: `python3 ~/.claude/lib/miss-ledger.py list` shows
+   carries rather than coining a new one for the same miss: `python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/miss-ledger.py list` shows
    every slug in use. `--layer` is what was supposed to stop it, not where the fix went.
    Add a second `--tag` for the kind of miss where it has one, so a pattern shows up
    across different subjects: the entries tagged `ambiguous-request-not-queried` say the

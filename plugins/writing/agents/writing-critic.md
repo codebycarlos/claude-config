@@ -25,7 +25,7 @@ description past 488. Trim to the budget, not to the ceiling.
 When the draft is clean and sounds like the author's, stamp it:
 
 ```sh
-python3 ~/.claude/lib/critic-stamp.py add <file>
+python3 "$(ls -t ~/.claude/plugins/cache/claude-config/writing/*/hooks/lib/critic-stamp.py | head -1)" add <file>
 ```
 
 The stamp is the guard's proof that a fresh reader passed this exact text. Stamp only the

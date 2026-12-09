@@ -1,7 +1,7 @@
 import type { Register } from 'claude-code'
 import { matched } from './phrases'
 
-const LEDGER = '/.claude/lib/miss-ledger.py'
+const LEDGER = '/hooks/lib/miss-ledger.py'
 
 export const register: Register = (on, options) => {
   on('prompt.submit', async ($, e, next) => {
@@ -12,8 +12,7 @@ export const register: Register = (on, options) => {
     }
     let repeats = ''
     try {
-      const home = (await $.env.get('HOME')) ?? ''
-      const run = await $.process.run(['python3', home + LEDGER, 'repeats'], { timeoutMs: 10000 })
+      const run = await $.process.run(['python3', $.plugin.root + LEDGER, 'repeats'], { timeoutMs: 10000 })
       repeats = run.stdout.trim()
     } catch {}
     const note = [

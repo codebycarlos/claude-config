@@ -2,7 +2,8 @@
 """SessionStart hook: put the writing guide into context.
 
 WRITING.md binds every chat reply, so it stays always-on. Fires on startup, resume, clear and
-compact so the text survives compaction. The guide lives at the plugin root, one folder up.
+compact so the text survives compaction. The guide lives at the plugin root, one folder up, and `${CLAUDE_PLUGIN_ROOT}` in its text becomes
+that folder, so the readability command names the real path.
 
 Claude Code replaces a hook output over 10,000 characters with a short preview, so the guide
 goes out in parts of at most 9,000 characters, split at section headings. hooks.json runs this
@@ -36,8 +37,9 @@ def parts(text):
 def main():
     sys.stdin.read()
     here = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(os.path.dirname(here), "WRITING.md"), encoding="utf-8") as handle:
-        text = handle.read()
+    root = os.path.dirname(here)
+    with open(os.path.join(root, "WRITING.md"), encoding="utf-8") as handle:
+        text = handle.read().replace("${CLAUDE_PLUGIN_ROOT}", root)
     index = int(sys.argv[1]) - 1 if len(sys.argv) > 1 else 0
     chunks = parts(text)
     if index < len(chunks):
