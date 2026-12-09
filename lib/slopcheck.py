@@ -2020,8 +2020,10 @@ def report(path, text, dest=DEFAULT_DEST, deep=False, quick=False, voice=True):
     watch = list(scan(strip_code(text), WATCHLIST))
     words = len(text.split())
     record(path, confirmed, watch, words, dest)
-    if confirmed or watch:
-        print(f"\n{path}: {words} words")
+    if confirmed:
+        print(f"{path}: {len(confirmed)} CONFIRMED hits, {words} words: not clean, fix before sending")
+    elif watch:
+        print(f"{path}: {len(watch)} watchlist hits, {words} words")
     else:
         print(f"{path}: clean of rule hits, {words} words")
 

@@ -331,3 +331,10 @@ export const prThreadGuard: Check = ctx =>
   COMMENTS.test(ctx.command) && AUTHOR_FILTER.test(ctx.command)
     ? { note: "This fetch keeps one author's review comments and drops the comments they reply to, so a reply can read as the opposite of what it says. Before quoting or relying on any reply, fetch its whole thread: the parent comment (`in_reply_to_id`) and every reply on it." }
     : undefined
+
+const SLOPCHECK_TRUNCATED = /slopcheck(?:\.py)?\b[^|;&\n]*\|\s*(?:head|tail|grep|sed|cut|awk)\b/
+
+export const slopcheckTruncationGuard: Check = ctx =>
+  SLOPCHECK_TRUNCATED.test(ctx.command)
+    ? { note: "A slopcheck run cut short by head, tail or grep can hide its hits, and a clean-looking top line has been reported as a pass. Read the whole output, or the first line, which now says how many CONFIRMED hits there are." }
+    : undefined

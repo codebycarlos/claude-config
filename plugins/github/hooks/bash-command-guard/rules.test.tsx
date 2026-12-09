@@ -145,6 +145,15 @@ test('a review fetch filtered to one author carries a warning and still runs', a
 })
 
 
+test('a slopcheck run piped through head carries a warning and still runs', async ($, on) => {
+  const { bash, ran } = arrange($, on)
+  const command = 'python3 ~/.claude/lib/slopcheck.py --for pr draft.md | head -3'
+  const result = await bash(command)
+  expect(result.context?.join('\n')).toMatch(/hide its hits/)
+  expect(ran).toEqual([command])
+})
+
+
 const KILL_PS: Record<string, string> = { '555': '100', '556': '555', '777': '1', '100': '1' }
 
 function psProc(argv: readonly string[]) {
