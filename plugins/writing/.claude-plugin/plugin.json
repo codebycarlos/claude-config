@@ -1,6 +1,6 @@
 {
   "name": "writing",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "description": "Writing rules enforced: reply length and phrasing checks, the slopcheck tool and emission guard, drafting in the author's voice, document style, the miss ledger, and the critic and fact-checker agents",
   "author": {
     "name": "claude-config"
