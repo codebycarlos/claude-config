@@ -18,12 +18,12 @@ serves and the aim it could work against.
 | Path | What it holds |
 |---|---|
 | `CLAUDE.md` | The index. It names the other files and gives the order of authority when two disagree |
-| `WRITING.md` | The writing rules for everything Claude writes, chat replies included |
-| `DELEGATION.md` | How to brief a subagent and check what it returns |
-| `SPENDING.md` | What to ask before running anything that bills per call |
-| `REMEMBERING.md` | What belongs in memory and what belongs in the setup |
+| `plugins/writing/WRITING.md` | The writing rules for everything Claude writes, chat replies included |
+| `plugins/subagents/skills/brief-a-subagent/` | How to brief a subagent and check what it returns |
+| `plugins/setup-maintenance/SPENDING.md` | What to ask before running anything that bills per call |
+| `plugins/setup-maintenance/REMEMBERING.md` | What belongs in memory and what belongs in the setup |
 | `GOALS.md` | What the setup is for |
-| `plugins/` | Skills, agents and hooks, packaged as seven plugins |
+| `plugins/` | Skills, agents and hooks, packaged as six plugins |
 | `lib/` | Libraries behind the hooks: slopcheck, readability, the miss ledger |
 | `scripts/` | The tools that maintain the setup: `deploy-config.py`, `setup-doctor.py`, `sync-settings.py` |
 | `settings.example.json` | The settings with the home directory written as `$HOME` |

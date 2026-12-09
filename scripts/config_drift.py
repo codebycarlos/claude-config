@@ -2,7 +2,9 @@
 
 Ported from the session-start guard that became the deployed-config-guard mod
 (plugins/setup-maintenance/hooks/deployed-config-guard/logic.ts). Keep the two
-in step: WATCHED_GLOBS, SKIP_PREFIXES, CLI_MANAGED_KEYS and the classify rules.
+in step: WATCHED_GLOBS, SKIP_PREFIXES, CLI_MANAGED_KEYS and the classify rules. The
+nodeterm hook test matches the guard's APP_HOOK_PREFIXES in intent only: that mod tests
+the `$HOME/.nodeterm/` prefix, this one the `agent-hooks/` folder inside it.
 """
 
 import json
@@ -88,6 +90,16 @@ def read(path):
 CLI_MANAGED_KEYS = ("model", "effortLevel", "feedbackSurveyState")
 
 
+# The app installs its hook as `if [ -r '$HOME/.nodeterm/agent-hooks/claude.sh' ]; ...` once
+# comparable() has folded the home path. A user hook that only mentions a .nodeterm folder
+# elsewhere is not the app's.
+NODETERM_HOOK_DIR = "$HOME/.nodeterm/agent-hooks/"
+
+
+def nodeterm_hook(hook):
+    return NODETERM_HOOK_DIR in hook.get("command", "")
+
+
 def comparable(rel, raw):
     """Bytes to compare, with the keys the CLI owns removed from settings.json,
     and a literal home path folded to $HOME.
@@ -112,7 +124,10 @@ def comparable(rel, raw):
         for event in list(hooks):
             kept = []
             for group in hooks[event]:
-                group["hooks"] = [h for h in group.get("hooks", []) if ".nodeterm/" not in h.get("command", "")]
+                if "hooks" not in group:
+                    kept.append(group)
+                    continue
+                group["hooks"] = [h for h in group["hooks"] if not nodeterm_hook(h)]
                 if group["hooks"]:
                     kept.append(group)
             if kept:

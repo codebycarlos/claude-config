@@ -16,7 +16,7 @@ import json
 import pathlib
 import sys
 
-from settings_example import public_example
+from settings_example import public_example, without_nodeterm_hooks
 
 VOLATILE = ("model", "effortLevel")
 
@@ -30,7 +30,7 @@ example = pathlib.Path(__file__).resolve().parent.parent / "settings.example.jso
 
 settings = json.loads(live.read_text())
 dropped = [k for k in VOLATILE if settings.pop(k, None) is not None]
-body = json.dumps(settings, indent=2) + "\n"
+body = json.dumps(without_nodeterm_hooks(settings), indent=2) + "\n"
 example_body = json.dumps(public_example(settings), indent=2) + "\n"
 example.write_text(example_body.replace(str(pathlib.Path.home()), "$HOME"))
 if "--example-only" in sys.argv:
