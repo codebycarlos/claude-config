@@ -3,7 +3,8 @@
 
 Memory is for facts about the author and for temporary state with an end date.
 Anything about how work gets done belongs in the setup, where every session sees
-it. REMEMBERING.md holds the rule; this repeats it at the moment of writing.
+it. REMEMBERING.md, at the plugin root, holds the rule; this injects its text at the moment of
+writing, so it is not in context on every request.
 
 It warns and never blocks: whether something is permanent is a judgement, and
 the agent makes the call. It watches Write and Edit, and REPL and Bash calls
@@ -13,6 +14,7 @@ Silent on every failure: a broken check must never interrupt work.
 """
 
 import json
+import os
 import re
 import sys
 
@@ -43,6 +45,13 @@ def written_text(name, tool_input):
     return "", ""
 
 
+def guide():
+    """The text of REMEMBERING.md, which sits one folder above hooks/."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(os.path.dirname(here), "REMEMBERING.md"), encoding="utf-8") as handle:
+        return handle.read()
+
+
 def main():
     raw = sys.stdin.read()
     if "memory" not in raw:
@@ -54,9 +63,9 @@ def main():
     reasons = [why for pattern, why in TELLS if pattern.search(text)]
     if reasons and TEMPORARY.search(text):
         reasons.append("it reads as temporary, which memory allows, so check its end condition is written down")
-    lead = "memory-guard: memory holds facts about the author and temporary state with an end. A way of working goes in the setup (REMEMBERING.md says where)."
+    lead = "memory-guard: memory holds facts about the author and temporary state with an end. A way of working goes in the setup (the guide below says where)."
     detail = (" This one looks like a way of working: " + "; ".join(reasons) + ". Move it into the file that owns that work unless it really is personal or temporary.") if reasons else " Check this one is personal or temporary before you write it."
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": lead + detail}}))
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": lead + detail + "\n\n" + guide()}}))
     return 0
 
 

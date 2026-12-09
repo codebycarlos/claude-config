@@ -32,8 +32,9 @@ loads the one belonging to the directory the session starts in, so a session sta
 `platform-wrapper` gets none: open the sub-repo's file yourself. It is not imported here because
 the path differs per repo.
 
-**@~/.claude/REMEMBERING.md**: what memory may hold and what belongs in the setup instead.
-Read it before writing or editing any memory.
+**The `setup-maintenance` plugin's `REMEMBERING.md`**: what memory may hold and what belongs in the
+setup instead. A hook injects it when you write or edit a memory file, so read it there before
+saving anything.
 
 **@~/.claude/SPENDING.md**: what to check, and what to ask me, before running anything that
 bills me per call. Claude's own token spend is guarded elsewhere; this covers everybody else's

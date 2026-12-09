@@ -22,7 +22,7 @@ Any way of working is permanent and goes where every session sees it, not into m
 - A rule that starts "always" or "never", or a correction I gave so I would not have to give it
   again.
 
-Put it in the file that owns that work: `WRITING.md`, `DELEGATION.md`, `SPENDING.md`, the
+Put it in the file that owns that work: `WRITING.md`, the `brief-a-subagent` skill, `SPENDING.md`, the
 skill that runs the task, a plugin's own skill for a rule that binds one project only, or the
 repo's `AGENTS.md` for a rule about that repo. Commit and push it like any setup change.
 
