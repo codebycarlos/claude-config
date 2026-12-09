@@ -8,7 +8,7 @@ entry in `hooks/hooks.json`.
 - **Runs:** `python3 -S hooks/delegation-context.py` on startup, resume, clear and compact. It puts
   `delegation-context.md` in the session as context.
 - **Why a mod cannot do it:** `session.start` is observe-only: its result is `{ cwd }`, so it cannot add
-  context. This hook also runs on `resume`, `clear` and `compact` so the text survives compaction,
+  context. This hook also runs on `resume`, `clear` and `compact` so compaction does not drop the text,
   and no `session.start` follows a `/clear`.
 - **What would move it:** a `prompt.compose` section answering with the file's text. The text then
   sits in the system prompt, not in session context. Moving it is the author's call.
