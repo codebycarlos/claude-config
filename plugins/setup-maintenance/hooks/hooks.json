@@ -1,27 +1,6 @@
 {
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Write|Edit|MultiEdit|REPL|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -S \"$HOME/.claude/lib/dispatch.py\" \"${CLAUDE_PLUGIN_ROOT}/hooks/memory-guard.py\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
     "SessionStart": [
-      {
-        "matcher": "startup",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -S \"$HOME/.claude/lib/dispatch.py\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deployed-config-guard.py\""
-          }
-        ]
-      },
       {
         "matcher": "startup|resume|clear|compact",
         "hooks": [
@@ -33,5 +12,8 @@
         ]
       }
     ]
-  }
+  },
+  "modules": [
+    "./register.tsx"
+  ]
 }
