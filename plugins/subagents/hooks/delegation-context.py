@@ -3,7 +3,7 @@
 
 Fires on startup, resume, clear and compact so the text survives compaction. The text lives in
 delegation-context.md beside this file. The rest of the delegation rules sit in the
-brief-a-subagent skill, which agent-brief-guard.py makes a session load before it spawns.
+brief-a-subagent skill, which the agent-brief-guard mod makes a session load before it spawns.
 
 Silent on every failure: a broken hook must never stop work.
 """

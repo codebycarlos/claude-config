@@ -37,14 +37,8 @@ def payload(event, tool, tool_input):
             "tool_name": tool, "tool_input": tool_input, "tool_response": {}}
 
 
-GROUPS = {
-    "pre-agent": ["agent-brief-guard.py"],
-}
-SAMPLES = {
-    "pre-agent": [payload("PreToolUse", "Agent", {"description": d, "prompt": p, "subagent_type": t}) for d, p, t in (
-        ("Find a file", "Find where the config loads.", "Explore"),
-        ("Fix the bug", "Fix the null check in app.ts.", "general-purpose"))],
-}
+GROUPS = {}
+SAMPLES = {}
 
 failed = 0
 
