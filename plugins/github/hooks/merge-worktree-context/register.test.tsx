@@ -8,6 +8,7 @@ const LISTING = `worktree ${MAIN}\nHEAD aaa\nbranch refs/heads/main\n\nworktree 
 type S = { state?: string; status?: string; lsof?: Proc; listing?: string }
 
 const world = (s: S = {}): Host => ({
+  env: { CLAUDE_ALLOW_MERGE: '1' },
   dirs: [MAIN, WT],
   proc: (argv, cwd) => {
     const key = argv.join(' ')
