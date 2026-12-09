@@ -487,6 +487,7 @@ def hooks_registered(ctx):
     for root, name, plugin in ctx.plugin_dirs():
         commands = plugin_hook_commands(plugin)
         commands += " ".join(read_text(p) or "" for p in (plugin / "hooks").rglob("register.tsx"))
+        commands += " " + (read_text(plugin / "hooks" / "reply-guards.json") or "")
         tracked = set(git_lines(root, "ls-files", f"plugins/{name}/hooks"))
         for path in sorted((plugin / "hooks").glob("*")):
             if f"plugins/{name}/hooks/{path.name}" not in tracked:
