@@ -2,7 +2,7 @@
 name: change-claude-setup
 description: How to change the author's Claude configuration - the instruction files, skills, hooks, agents and scripts in the claude-config repo. Covers where every file lives, deploying a change so it actually loads, and what to do when the repo and the deployed copy disagree. Use whenever editing anything under ~/.claude or ~/Code/claude-config, adding or changing a skill or hook, or when the session-start guard says the config is out of step.
 metadata:
-  version: "2.8.0"
+  version: "2.8.1"
 ---
 
 # Changing the Claude configuration
@@ -28,9 +28,9 @@ version changes.
 | `subagents` | public | the Sonnet, Opus and web-research workers, the model default |
 | `dev-tools` | public | Zed, session sharing, debugging, quiet transcript |
 | `setup-maintenance` | public | this skill, the health check, the memory guard and the deploy guard |
-| a product-named plugin | the product's own repo | that product's skills, guards and rules, loaded only in its folders |
+| a domain's plugin | that domain's own repo (`claude-config-carescribe` for CareScribe work) | that domain's skills, guards and rules, loaded only in its folders |
 
-A plugin named for a product belongs in the private repo; any other belongs in the public one.
+A plugin that serves one domain belongs in that domain's repo, whether or not its name carries the product (`work-linear-tickets`, `manage-pull-requests`). Any other plugin belongs in the public one.
 
 claude-config may use files from claude-config-private, and no other setup repo imports or runs files from
 another, through `~/.claude/lib` or a path into the other checkout. A helper that two repos need is copied into the repo that needs it, inside the
