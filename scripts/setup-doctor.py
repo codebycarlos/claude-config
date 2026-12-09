@@ -42,9 +42,15 @@ NOISE = ("__pycache__", ".DS_Store", ".pyc")
 DEPLOY_GLOBS = ("*.md", "writing-samples/*.md", "reviewers/*.md", "hooks/*", "lib/*")
 PENDING_CLEANUP = {"concision-check.py", "github-skill-guard.py", "jscpd-turn.py", "oxlint-edit.py",
                    "slopcheck-last-message.py", "writing-as-me-reminder.py",
-                   # Moved into plugins; the deployed copies stay until every session has restarted.
-                   "DELEGATION.md", "WRITING.md", "REMEMBERING.md", "SPENDING.md", "WRITING-AS-ME.md",
-                   "WRITING-SAMPLES.md"}
+                   }
+# Moved into plugins; the deployed copies stay until every session has restarted. Exact paths
+# under the config dir, so a same-named file anywhere else still has to have a source.
+MOVED_PATHS = {"DELEGATION.md", "WRITING.md", "REMEMBERING.md", "SPENDING.md", "WRITING-AS-ME.md",
+               "WRITING-SAMPLES.md",
+               "lib/critic-stamp.py", "lib/miss-ledger.py", "lib/readability.py", "lib/slopcheck-confirmed.py",
+               *(f"writing-samples/{n}.md" for n in (
+                   "code-comments", "commits", "customer", "linear", "notion", "pr-descriptions",
+                   "review-comments", "slack-announcements", "slack-casual", "slack-dev"))}
 PREFIXED_NAMES = {"github/github-workflow", "writing/writing-critic"}
 SHELL_RC = (".zshrc", ".zshenv", ".zprofile", ".bashrc", ".bash_profile", ".profile")
 
@@ -373,7 +379,8 @@ def orphaned_deployed_files(ctx):
     tracked = set()
     for root in ctx.roots:
         tracked.update(git_lines(root, "ls-files"))
-    shipped = {Path(t).name for t in tracked if t.startswith("lib/") or "/hooks/" in t}
+    # A helper kept inside one plugin (hooks/lib/) does not make a same-named file in ~/.claude/lib shipped.
+    shipped = {Path(t).name for t in tracked if (t.startswith("lib/") or "/hooks/" in t) and "/hooks/lib/" not in t}
     problems = []
     for pattern in DEPLOY_GLOBS:
         for path in sorted(ctx.config.glob(pattern)):
@@ -382,7 +389,7 @@ def orphaned_deployed_files(ctx):
             rel = str(path.relative_to(ctx.config))
             if rel in tracked or rel == "CLAUDE.md":
                 continue
-            if (rel.startswith(("hooks/", "lib/")) and path.name in shipped) or path.name in PENDING_CLEANUP or rel.startswith("writing-samples/"):
+            if (rel.startswith(("hooks/", "lib/")) and path.name in shipped) or path.name in PENDING_CLEANUP or rel in MOVED_PATHS:
                 continue
             problems.append(f"{rel}: nothing in the repos produces it, so it is a leftover or an edit that only exists here")
     return problems
