@@ -1,17 +1,4 @@
 {
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -S \"$HOME/.claude/lib/dispatch.py\" \"${CLAUDE_PLUGIN_ROOT}/hooks/attribution-evidence-guard.py\"",
-            "statusMessage": "Checking reviewer claims"
-          }
-        ]
-      }
-    ]
-  },
   "modules": [
     "./register.tsx"
   ]

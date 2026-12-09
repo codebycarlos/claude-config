@@ -1,16 +1,5 @@
 {
   "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -S \"$HOME/.claude/lib/dispatch.py\" \"${CLAUDE_PLUGIN_ROOT}/hooks/ticket-title-guard.py\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
     "SessionStart": [
       {
         "matcher": "startup|resume|clear|compact",

@@ -1,7 +1,6 @@
 import type { Register } from 'claude-code'
 import { lengthVerdict } from '../reply-length/guard'
 
-const PLUGIN_GUARDS = [{ plugin: 'github', file: 'attribution-evidence-guard.py' }]
 const GUARD_LIST = 'hooks/reply-guards.json'
 const MAX_RETRIES = 2
 const GUARD_TIMEOUT_MS = 20000
@@ -39,10 +38,6 @@ function installPaths(installed: string): Record<string, string> {
     if (installPath) paths[key.split('@')[0]] = installPath
   }
   return paths
-}
-
-function installedGuards(paths: Record<string, string>, plugins: typeof PLUGIN_GUARDS): string[] {
-  return plugins.filter(({ plugin }) => paths[plugin]).map(({ plugin, file }) => `${paths[plugin]}/hooks/${file}`)
 }
 
 function listedFiles(stdout: string): string[] {
@@ -88,7 +83,7 @@ export const register: Register = on => {
               const list = await $.process.run(['cat', `${root}/${GUARD_LIST}`]).catch(() => undefined)
               for (const file of listedFiles(list?.stdout ?? '')) listed.push(`${root}/hooks/${file}`)
             }
-            guards = [...installedGuards(paths, PLUGIN_GUARDS), ...listed]
+            guards = listed
           }
           cwd ??= (await $.process.run(['pwd'])).stdout.trim()
           const messages = await $.session.messages()
