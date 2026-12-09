@@ -1,4 +1,5 @@
 import type { Register } from 'claude-code'
+import { guideText } from './guides'
 
 const WATCH_ONLY = true
 const REPORT_CAP = 'Report back in 100 words at most: done, blocked or a question.'
@@ -23,6 +24,7 @@ export const register: Register = on => {
     const isHaikuType = HAIKU_TYPE.test(e.subagentType ?? '')
     const model = e.model ?? (isOpusType || isHaikuType ? undefined : 'sonnet')
     const prompt = HAS_CAP.test(e.prompt) ? e.prompt : `${e.prompt.trimEnd()}\n\n${REPORT_CAP}`
-    return next({ ...e, model, prompt })
+    const guides = await guideText($)
+    return next({ ...e, model, prompt: guides === '' ? prompt : `${prompt}\n\n${guides}` })
   })
 }
