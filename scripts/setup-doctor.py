@@ -34,8 +34,7 @@ HERE = Path(__file__).resolve().parent.parent
 DEFAULT_REPO = HERE if (HERE / ".git").exists() else Path.home() / "Code" / "claude-config"
 
 IMPORT_SHIM = b"@AGENTS.md\n"
-# model is tracked on purpose (the author's default); the drift comparison still ignores it.
-VOLATILE_SETTINGS_KEYS = ("effortLevel", "feedbackSurveyState")
+VOLATILE_SETTINGS_KEYS = ("model", "effortLevel", "feedbackSurveyState")
 # Paths the deploy copies, so an untracked file matching one of these is a file
 # that will never reach ~/.claude however many times the deploy runs.
 DEPLOYED_PREFIXES = ("hooks/", "lib/", "plugins/", "writing-samples/", "reviewers/")
