@@ -43,7 +43,9 @@ def main():
     index = int(sys.argv[1]) - 1 if len(sys.argv) > 1 else 0
     chunks = parts(text)
     if index < len(chunks):
-        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": chunks[index]}}))
+        # The three hooks run in parallel and their outputs can arrive in any order, so each part says where it sits.
+        head = f"Writing guide, part {index + 1} of {len(chunks)} (the parts can arrive in any order; the guide is complete once all {len(chunks)} have loaded):\n\n"
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": head + chunks[index]}}))
     return 0
 
 
