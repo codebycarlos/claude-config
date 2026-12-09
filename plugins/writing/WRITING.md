@@ -235,7 +235,7 @@ ease 60, the plain English level GOV.UK asks for
 - The budgets, and what the Stop hook measures a reply against: 105 words for Slack, 120 for a
   review comment, 195 for a chat reply, 325 for a pull request description, 195 for a ticket,
   52 for a commit message, 1560 for a document. The Slack, review, pull request and ticket budgets were first set from my own
-  writing in `~/.claude/writing-samples/`, and I have since raised them by about 30% because newer
+  writing in the `writing-samples/` folder of the voice plugin, and I have since raised them by about 30% because newer
   models keep replies concise on their own.
 
   The measured figures: three quarters of my Slack replies fit in 72 words, my

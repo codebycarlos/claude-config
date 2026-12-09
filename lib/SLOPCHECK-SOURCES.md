@@ -57,7 +57,7 @@ against the author's own pooled figure. Every threshold sits above the highest v
 single one of his sample files reaches, so `--test` and a check of his own writing stay
 clean; the two features whose ranges overlap between his writing and an agent draft
 (sentence length, long-sentence share) print with no threshold. `--calibrate` recomputes
-the table from `~/.claude/writing-samples/`. spaCy adds two more features when it imports
+the table from the voice plugin's `writing-samples/` folder. spaCy adds two more features when it imports
 in the same interpreter, and its absence changes nothing else.
 
 **Entailment** asks whether one clause of a sentence already carries another. It runs
