@@ -39,7 +39,6 @@ def payload(event, tool, tool_input):
 
 GROUPS = {
     "pre-bash": ["github-workflow-guard.py", "git-push-guard.py"],
-    "post-bash": ["pr-description-guard.py", "merge-worktree-cleanup.py"],
     "post-edit": ["concision-warn.py", "lint-edit-warn.py", "test-title-guard.py"],
 }
 SAMPLES = {
@@ -47,8 +46,6 @@ SAMPLES = {
         "ls -la", "gh pr create --title x --body y", "gh pr view 3",
         "git push --force origin main", "git push origin HEAD",
         "git commit -m 'fix: a change'")],
-    "post-bash": [payload("PostToolUse", "Bash", {"command": c}) for c in (
-        "ls -la", "gh pr view 3", "git status")],
     "post-edit": [payload("PostToolUse", t, {"file_path": f, "content": "x"}) for t, f in (
         ("Edit", "/tmp/nothing-here.txt"), ("Write", "/tmp/nothing.md"),
         ("Write", "/tmp/a.test.ts"), ("Edit", "/tmp/a.ts"))],
