@@ -122,21 +122,6 @@ test('a push of a ref that is not checked out lints a throwaway worktree and rem
   expect(processes.find(argv => argv[0].endsWith('/eslint'))?.[0]).toBe(`${scratch}/node_modules/.bin/eslint`)
 })
 
-const reports = `${HOME}/.claude/state/knip/reports`
-
-test('a finished knip report is shown once, and a run starts for the pushed ref', async ($, on) => {
-  const { bash, processes, files } = arrange($, on, {
-    cwd: ROOT,
-    files: { [`${HOME}/.claude/lib/knip-delta.py`]: '', [`${ROOT}/package.json`]: '{}', [`${reports}/other-abc.done`]: 'unused export foo\n' },
-    proc: repo({ extra: argv => (argv[0] === 'ls' ? undefined : {}) }),
-  })
-  const result = await bash(PUSH)
-  expect(result.context?.join('\n')).toBe('knip, on an earlier push:\n\nunused export foo')
-  expect(processes.some(argv => argv[0] === '/bin/sh' && argv[2].includes('knip-delta.py') && argv[2].includes(TIP))).toBe(true)
-  expect(processes).toContainEqual(['rm', '-f', `${reports}/other-abc.done`])
-  expect(Object.keys(files)).toContain(`${reports}/other-abc.done`)
-})
-
 
 test('why-this-change hits arrive as a note before the push', async ($, on) => {
   const { bash, processes } = arrange($, on, {

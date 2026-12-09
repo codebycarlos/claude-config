@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 import { arrange, type Proc } from '../bash-command-common/testing'
 
-const SKIP = { CLAUDE_SKIP_ESLINT_PUSH_GUARD: '1', CLAUDE_SKIP_KNIP_DELTA: '1', CLAUDE_SKIP_WHY_THIS_CHANGE: '1' }
+const SKIP = { CLAUDE_SKIP_ESLINT_PUSH_GUARD: '1', CLAUDE_SKIP_WHY_THIS_CHANGE: '1' }
 
 const pr = (body: string, commits: string[], state = 'OPEN') =>
   JSON.stringify({ number: 7, url: 'https://github.com/o/r/pull/7', state, title: 'Fix the thing', body, commits: commits.map(messageHeadline => ({ messageHeadline })) })

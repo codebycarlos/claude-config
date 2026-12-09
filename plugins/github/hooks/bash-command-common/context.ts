@@ -10,7 +10,6 @@ export function registerBash(on: Parameters<Register>[0], checks: Check[]) {
       CLAUDE_ALLOW_NO_PROOF: await $.env.get('CLAUDE_ALLOW_NO_PROOF'),
       CLAUDE_ALLOW_REPO_GIT_IDENTITY: await $.env.get('CLAUDE_ALLOW_REPO_GIT_IDENTITY'),
       CLAUDE_SKIP_ESLINT_PUSH_GUARD: await $.env.get('CLAUDE_SKIP_ESLINT_PUSH_GUARD'),
-      CLAUDE_SKIP_KNIP_DELTA: await $.env.get('CLAUDE_SKIP_KNIP_DELTA'),
       CLAUDE_SKIP_WHY_THIS_CHANGE: await $.env.get('CLAUDE_SKIP_WHY_THIS_CHANGE'),
     }
     const home = (await $.env.get('HOME')) ?? ''

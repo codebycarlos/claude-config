@@ -231,49 +231,6 @@ export const eslintPushGuard: Check = async ctx => {
     : undefined
 }
 
-export const knipDeltaGuard: Check = async ctx => {
-  if (ctx.env.CLAUDE_SKIP_KNIP_DELTA === '1') {
-    return undefined
-  }
-  const script = `${ctx.home}/.claude/lib/knip-delta.py`
-  const invocations = pushInvocations(ctx.command)
-  if (invocations.length === 0 || !(await ctx.exists(script))) {
-    return undefined
-  }
-  const root = await ctx.git(ctx.cwd, 'rev-parse', '--show-toplevel')
-  if (!root || !(await ctx.exists(`${root}/package.json`))) {
-    return undefined
-  }
-  const reports = `${ctx.home}/.claude/state/knip/reports`
-  const current = await ctx.git(root, 'symbolic-ref', '--short', '-q', 'HEAD')
-  for (const args of invocations) {
-    for (const [ref] of refsPushed(args, current)) {
-      const tip = await ctx.git(root, 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`)
-      if (!tip) {
-        continue
-      }
-      const stem = `${reports}/${root.split('/').pop()}-${tip.slice(0, 12)}`
-      if ((await ctx.exists(stem + '.done')) || (await ctx.exists(stem + '.running'))) {
-        continue
-      }
-      await ctx.run(['mkdir', '-p', reports])
-      const quote = (s: string) => `'${s.replace(/'/g, "'\\''")}'`
-      const job = `touch ${quote(stem + '.running')}; python3 ${quote(script)} ${quote(tip)} --repo ${quote(root)} > ${quote(stem + '.part')} 2>/dev/null; mv ${quote(stem + '.part')} ${quote(stem + '.done')}; rm -f ${quote(stem + '.running')}`
-      await ctx.run(['/bin/sh', '-c', `(${job}) </dev/null >/dev/null 2>&1 &`])
-    }
-  }
-  const ready: string[] = []
-  for (const name of (await ctx.list(reports)).filter(n => n.endsWith('.done')).sort()) {
-    const path = `${reports}/${name}`
-    const text = ((await ctx.read(path)) ?? '').trim()
-    await ctx.run(['rm', '-f', path])
-    if (text) {
-      ready.push(text)
-    }
-  }
-  return ready.length ? { note: 'knip, on an earlier push:\n\n' + ready.join('\n\n') } : undefined
-}
-
 function pushedBranches(words: string[]) {
   const branches: string[] = []
   words.forEach((token, index) => {
