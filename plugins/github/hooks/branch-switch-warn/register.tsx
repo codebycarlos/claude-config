@@ -3,25 +3,33 @@ import { registerBash } from '../bash-command-common/context'
 import { expandUser, gitRuns, joinPath } from '../bash-command-common/shell'
 import type { Check, Ctx } from '../bash-command-common/types'
 
-export const WARNING = "Switching branches in a checkout needs the user's explicit permission. Use a git worktree instead."
+export const WARNING = "The main checkout stays on main unless the user says otherwise. Use a git worktree for another branch."
 
 const OPT_OUT = 'CLAUDE_ALLOW_BRANCH_SWITCH=1'
 
-async function switches(ctx: Ctx, sub: string, args: string[], directory: string): Promise<boolean> {
-  if (sub === 'switch') {
-    return true
-  }
-  if (sub !== 'checkout' || args.includes('--') || args.includes('-p') || args.includes('--patch')) {
+const MAIN_BRANCHES = ['main', 'master']
+
+async function leavesMain(ctx: Ctx, sub: string, args: string[], directory: string): Promise<boolean> {
+  if (sub !== 'switch' && sub !== 'checkout') {
     return false
   }
-  if (args.some(a => a === '-b' || a === '-B' || a === '--orphan')) {
+  if (sub === 'checkout' && (args.includes('--') || args.includes('-p') || args.includes('--patch'))) {
+    return false
+  }
+  if (args.some(a => ['-b', '-B', '-c', '-C', '--create', '--force-create', '--detach', '-d', '--orphan'].includes(a))) {
     return true
   }
-  const target = args.find(a => !a.startsWith('-'))
+  const target = args.find(a => a === '-' || !a.startsWith('-'))
   if (target === undefined) {
     return false
   }
-  return !(await ctx.exists(joinPath(directory, expandUser(target, ctx.home))))
+  if (MAIN_BRANCHES.includes(target)) {
+    return false
+  }
+  if (sub === 'checkout' && (await ctx.exists(joinPath(directory, expandUser(target, ctx.home))))) {
+    return false
+  }
+  return true
 }
 
 async function inLinkedWorktree(ctx: Ctx, directory: string): Promise<boolean> {
@@ -51,7 +59,7 @@ export const branchSwitchWarn: Check = async ctx => {
         directory = joinPath(directory, expandUser(words[i + 1], ctx.home))
       }
     }
-    if ((await switches(ctx, run.sub, run.args, directory)) && !(await inLinkedWorktree(ctx, directory))) {
+    if ((await leavesMain(ctx, run.sub, run.args, directory)) && !(await inLinkedWorktree(ctx, directory))) {
       return { note: WARNING }
     }
   }

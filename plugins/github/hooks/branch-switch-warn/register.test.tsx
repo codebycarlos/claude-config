@@ -17,7 +17,7 @@ const linkedWorktree = (argv: readonly string[]): Proc | undefined => {
 
 const warned = (result: { context?: readonly string[] }) => (result.context ?? []).includes(WARNING)
 
-test('a branch switch in the main checkout is warned about', async ($, on) => {
+test('moving the main checkout off main is warned about', async ($, on) => {
   const { bash } = arrange($, on, { proc: mainCheckout })
   for (const command of [
     'git switch feature',
@@ -25,10 +25,17 @@ test('a branch switch in the main checkout is warned about', async ($, on) => {
     'git switch --detach HEAD~1',
     'git checkout feature',
     'git checkout -b new-branch',
-    'git -C /work/other switch main',
-    'cd /work/other && git checkout main',
+    'git -C /work/other switch feature',
+    'cd /work/other && git checkout feature',
   ]) {
     expect(warned(await bash(command))).toBe(true)
+  }
+})
+
+test('moving the main checkout back to main is quiet', async ($, on) => {
+  const { bash } = arrange($, on, { proc: mainCheckout })
+  for (const command of ['git switch main', 'git checkout main', 'git -C /work/other switch master']) {
+    expect(warned(await bash(command))).toBe(false)
   }
 })
 
