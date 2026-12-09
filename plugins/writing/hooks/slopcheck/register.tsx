@@ -40,6 +40,6 @@ export const register: Register = on => {
   on('tool.run', { tool: 'mcp__writing__slopcheck' }, async ($, e) => {
     const out = await runScripts($, e)
 
-    return { result: { content: [{ type: 'text', text: out.text }], isError: out.isError } }
+    return out.isError ? { deny: out.text } : { result: out.text }
   }).catch(() => ({ deny: 'slopcheck: the check did not run.' }))
 }

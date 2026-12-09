@@ -1,15 +1,26 @@
 // Refuses a reply whose copy-paste drafts carry a confirmed slopcheck hit.
-// A draft is a fenced block opened by four or more backticks. Prose and
-// triple-backtick blocks outside a draft are never checked.
+// A draft is a fenced block opened by four or more backticks, or a run of
+// blockquote lines. Prose and triple-backtick code blocks are never checked.
 const OPEN = /^[ \t]*(`{4,})[^`]*$/
+const QUOTE = /^[ \t]{0,3}>[ \t]?(.*)$/
 const RUN_TIMEOUT_MS = 15000
 
 export function drafts(text: string): string[] {
   const found: string[] = []
   let body: string[] | undefined
   let ticks = 0
+  let quote: string[] | undefined
   for (const line of text.split(/\r?\n/)) {
     if (body === undefined) {
+      const q = QUOTE.exec(line)
+      if (q) {
+        quote = [...(quote ?? []), q[1]]
+        continue
+      }
+      if (quote) {
+        found.push(quote.join('\n'))
+        quote = undefined
+      }
       const m = OPEN.exec(line)
       if (m) {
         body = []
@@ -23,6 +34,7 @@ export function drafts(text: string): string[] {
     }
   }
   if (body && body.length) found.push(body.join('\n'))
+  if (quote) found.push(quote.join('\n'))
   return found
 }
 

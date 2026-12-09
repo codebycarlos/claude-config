@@ -30,7 +30,7 @@ export function branchNameProblem(name: string) {
     return `'${name}' carries an agent prefix. ${REQUIRED_FORM}`
   }
   if (BARE_TICKET.test(name)) {
-    return `'${name}' is a bare ticket key with no slug describing the work. ${REQUIRED_FORM}`
+    return `'${name}' is a ticket key with no slug describing the work. ${REQUIRED_FORM}`
   }
   if (looksGenerated(name)) {
     return `'${name}' is an auto-generated name. Name the branch after the ticket and the work. ${REQUIRED_FORM}`
