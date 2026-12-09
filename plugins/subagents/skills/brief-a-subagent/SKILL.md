@@ -1,36 +1,13 @@
-# Delegating to subagents
+---
+name: brief-a-subagent
+description: How to brief a subagent and what you owe its output before relaying or pushing it. Load before any Agent spawn (the Agent tool refuses a spawn until this skill is loaded), and before reviewing a subagent's result.
+metadata:
+  version: "1.0.0"
+---
 
-Referenced from `~/.claude/CLAUDE.md`. Governs every brief you write for a subagent and what you do with its output. This file carries only the delegation mechanics; the rules themselves live in their own homes (the repo's `AGENTS.md`, the writing guides, memory), and a brief points at those homes instead of copying them in, because a paraphrase is where the copies start to diverge: "comments only where the surrounding files carry them" became a six-line JSDoc header.
+# Briefing a subagent
 
-## Run work in parallel
-
-Doing one thing at a time when two were independent is the commonest way a session wastes his
-time. Before you wait on anything, ask what else could already be running.
-
-- Where two pieces of work do not feed each other, start both. A CI run, a ticket edit, a design
-  fetch and a code change are independent: put the tool calls in one block, or hand one to a
-  subagent and keep the other yourself.
-- Waiting is not work. Blocked on a build, a CI job or a long command is the moment to start the
-  next task, not to sit on the result.
-- A subagent needs one spawn and saves the whole wait, so reach for it whenever a blocked task
-  and a free task both need doing.
-- Serialise only where the second step needs the first step's answer, and say which dependency
-  forces the order when you do.
-- Make every independent tool call of a turn in one block, agents included. Each turn re-reads
-  the whole context, so three reads sent one at a time need three re-reads.
-- Wait on a build, a CI run or an agent with one blocking command and a timeout (`gh run watch`,
-  a Bash `timeout`, a background task's notification). A loop of short sleeps, or a turn that
-  ends only to check again, re-reads the context on every pass.
-
-## Keep the author posted
-
-He should never have to ask how it is going. While agents or long commands run:
-
-- At launch, say what each agent does and roughly when it should be back.
-- As each agent reports, send one line: how many are back, what the finished one found, and how
-  long the rest should last.
-- When a run lasts much longer than you said, say so and say what it is doing, rather than waiting
-  in silence.
+Governs every brief you write for a subagent and what you do with its output. This skill carries only the delegation mechanics; the rules themselves live in their own homes (the repo's `AGENTS.md`, the writing guides, memory), and a brief points at those homes instead of copying them in, because a paraphrase is where the copies start to diverge: "comments only where the surrounding files carry them" became a six-line JSDoc header.
 
 ## What always gets delegated
 
@@ -75,17 +52,6 @@ You own what the subagent produced. Before you push it, relay it, or report it d
 - Read the diff yourself and check it against the `AGENTS.md` sections the brief named, and check which commit holds the work as well as what is in it. A summary is what the agent intended, and only the diff shows what it did. Documents count as much as code: read the page the agent published, in full. Token spend is not a reason to skip the read, and neither is "the author reviews it anyway"; they judge the framing, you check the facts held up.
 - Read the agent's tool record for work outside the brief (files it was not asked to touch, commits or pushes it was not asked to make), and report anything you find rather than letting it ride.
 - Check every claim you relay: mark what was run against what was read, and test one instance of any rule or measurement again before it reaches the author or a document. Relayed claims have fallen apart on first contact (a "rule" contradicted by its own source, a bench result explained by a wrong flag).
-- A subagent's mistake reported by the author is a brief-writing failure first. Fix the output, then fix the brief pattern in this file's sources or in memory.
+- A subagent's mistake reported by the author is a brief-writing failure first. Fix the output, then fix the brief pattern in this skill's sources or in memory.
 - A mistake the author spots in any piece of work means reviewing that whole piece again, since it probably holds more. Fix the reported spot, then run a fresh pass over the artefact it came from (a `review-work:adversarial-reviewer` for a document or a PR) and report what else it found.
 - A notice that an agent is "completed" can mean it ended its turn while its own background check keeps running, and the notice says "waiting on its own background work" when so. Never kill a build until its agent's latest notice is a final report; only builds left by a stopped or finished agent are safe to kill, by PID.
-
-## Working with the author
-
-- **Do the check yourself.** Never end a reply by asking him to look something up when you have machine access: read the file, query the log, run the command, inspect the binary. Where a route is blocked, try the next and say which failed. Escalate only for a blocker that is his to clear, such as a permission on his own machine, and say what you tried and what the grant unblocks.
-- **Only an explicit yes to your last question is approval.** A message that answers or asks about something else is not one, and nor is a resigned "ok fine" followed by a different instruction, least of all for a write to shared infrastructure he has just questioned. After a rejection, restore the last agreed state and ask what next. Keep an unrequested alternative on a backup branch and mention it in one line.
-- **An approval covers the follow-ups that answer the same question on the same ticket.** Once he has approved a line of work (running the tests and writing the results into the description), the follow-up probes and the write-up go ahead without asking again. Ask for anything new in kind: a comment instead of a description edit, a metered run past the spending threshold, a different ticket.
-- **Wasted CPU is a top-priority bug:** orphaned engines, runaway test copies, duplicate builds, idle loops. Fix leaks ahead of feature work and kill your own strays by PID as soon as you find them. The limit on agents is the Mac's load and stability, never a fixed count: while it stays responsive with memory and CPU headroom, keep adding agents, and let builds queue through the build slot.
-- **Pause means everything.** When he says pause, stop all work that spends his machine or tokens, not only this session: tell every running developer, reviewer and subagent to finish its step and hold, stop the merge loop and the watcher, start no session and no release, and leave pushed branches and tickets as they are. Resume only on "carry on", then restart what you stopped. Until the product has its own pause, do it by hand and list what you stopped and what you could not reach.
-- **Cap the work waiting on his review.** Finished output he has not read (branches, reports, drafts) piles up when agents work faster than he reads. Stop starting new work once five such items wait, and say so. Five is a default for him to change.
-- **Never drive a GUI app with synthetic keystrokes** (System Events `keystroke`, `cmd+shift+W` in a loop). A keystroke has no target: it goes to whatever is frontmost when it fires. Act on the specific window or element (`click (button 1 of window i whose subrole is "AXCloseButton")`), check the element belongs to the app you mean, and close only windows you opened.
-- **Keep the Mac awake with `caffeinate`.** When work needs it awake or unlocked (window tests, overnight runs), run `caffeinate` directly. Mac sleep silently kills in-flight agents. Never set `pmset -a disablesleep` by hand. During a long pipeline, check output files and processes on disk when a report is overdue, since completion notifications alone are not enough.

@@ -38,8 +38,10 @@ Read it before writing or editing any memory.
 bills me per call. Claude's own token spend is guarded elsewhere; this covers everybody else's
 meter.
 
-**@~/.claude/DELEGATION.md**: how you brief a subagent and what you owe its output before
-pushing or relaying it. In force on every Agent spawn.
+**The `brief-a-subagent` skill (`subagents` plugin)**: how you brief a subagent and what you owe its
+output before pushing or relaying it. Load it before any Agent spawn; the Agent tool refuses a
+spawn until it is loaded. The rules needed before a spawn (parallel work, keeping me posted,
+working with me) arrive at session start from the same plugin.
 
 ## When two of these disagree
 
@@ -60,7 +62,7 @@ order is written down. Highest authority first:
    there, so it rarely meets the writing rules. Where it does, in a commit message or a PR
    description, the repo's convention wins, since the reader is that repo's reviewer.
 
-`DELEGATION.md` never conflicts with the others: it points at them, so where a source it points
-at changes, the source wins and `DELEGATION.md` needs no edit. `SPENDING.md` governs what you
+The `brief-a-subagent` skill and the delegation text never conflict with the others: they point at them, so where a source they point
+at changes, the source wins and they need no edit. `SPENDING.md` governs what you
 run rather than what you write, so it meets none of the files above. It sits under my direct
 instruction like everything else: if I say run it, run it.
