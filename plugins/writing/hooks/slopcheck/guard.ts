@@ -184,7 +184,6 @@ export async function guard($: Dollar, e: Event, cwd: string | undefined, memo: 
 }
 
 export async function runScripts($: Dollar, input: Event) {
-  const home = (await $.env.get('HOME')) ?? ''
   const hasText = typeof input.text === 'string' && input.text !== ''
   const hasFile = typeof input.file === 'string' && input.file !== ''
   if (hasText === hasFile) {
@@ -193,10 +192,9 @@ export async function runScripts($: Dollar, input: Event) {
   const target = hasFile ? String(input.file) : '-'
   const stdin = hasFile ? undefined : String(input.text)
   const dest = typeof input.for === 'string' && input.for ? input.for : 'chat'
-  const scripts = home + '/.claude/lib/'
   const own = $.plugin.root + '/hooks/lib/'
   const [slop, read] = await Promise.all([
-    $.process.run(['python3', scripts + 'slopcheck.py', '--for', dest, target], { stdin, timeoutMs: 120000 }),
+    $.process.run(['python3', own + 'slopcheck.py', '--for', dest, target], { stdin, timeoutMs: 120000 }),
     $.process.run(['python3', own + 'readability.py', target], { stdin, timeoutMs: 60000 }),
   ])
   const part = (name: string, ran: { exitCode: number; stdout: string; stderr: string }) =>

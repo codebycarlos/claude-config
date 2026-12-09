@@ -185,7 +185,7 @@ test('a push is refused when a new commit message names the private setup', asyn
   expect(result.deny).toMatch(/^Commit eeeeeeeeee names the private setup in its message \(bare section reference/)
   const probe = processes.find(argv => argv[0] === 'python3')
   expect(probe?.[1]).toBe('-I')
-  expect(probe?.at(-1)).toBe('/home/tester/.claude/lib/slopcheck.py')
+  expect(probe?.at(-1)?.endsWith('/github/scripts/slopcheck.py')).toBe(true)
 })
 
 test('a push with a clean commit message passes', async ($, on) => {

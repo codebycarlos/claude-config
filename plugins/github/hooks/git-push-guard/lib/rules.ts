@@ -242,7 +242,7 @@ for _, line, label, _, matched in module.bare_section_refs(text):
 `
 
 async function privateSetupHit(host: Host, text: string) {
-  const out = await host.run(['python3', '-I', '-c', SLOPCHECK_PROBE, `${host.home}/.claude/lib/slopcheck.py`], { stdin: text, timeoutMs: 20000 })
+  const out = await host.run(['python3', '-I', '-c', SLOPCHECK_PROBE, `${host.pluginRoot}/scripts/slopcheck.py`], { stdin: text, timeoutMs: 20000 })
   if (!out) {
     return undefined
   }

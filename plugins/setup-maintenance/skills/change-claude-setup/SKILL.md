@@ -2,7 +2,7 @@
 name: change-claude-setup
 description: How to change the author's Claude configuration - the instruction files, skills, hooks, agents and scripts in the claude-config repo. Covers where every file lives, deploying a change so it actually loads, and what to do when the repo and the deployed copy disagree. Use whenever editing anything under ~/.claude or ~/Code/claude-config, adding or changing a skill or hook, or when the session-start guard says the config is out of step.
 metadata:
-  version: "2.8.2"
+  version: "2.9.0"
 ---
 
 # Changing the Claude configuration
@@ -32,12 +32,11 @@ version changes.
 
 A plugin that serves one domain belongs in that domain's repo, whether or not its name carries the product (`work-linear-tickets`, `manage-pull-requests`).
 
-claude-config may use files from claude-config-private, and no other setup repo imports or runs files from
-another, through `~/.claude/lib` or a path into the other checkout. A helper that two repos need is copied into the repo that needs it, inside the
-plugin that calls it (`plugins/<plugin>/hooks/lib/`) and loaded relative to the plugin's own folder,
-and it is never deployed into `~/.claude/lib`, where it would overwrite another repo's file of the same
-name. A duplicate is the accepted price. Within claude-config, a library that two or more of its own plugins
-call lives once in its `lib/` and deploys to `~/.claude/lib`.
+Every plugin carries what it needs in its own folder and loads it relative to its own root (`plugins/<plugin>/hooks/lib/`, or its `scripts/`).
+
+- A plugin never loads from `~/.claude/lib`, from another plugin or from another checkout, and no setup repo imports or runs files from another.
+- A helper that two plugins need is copied into each. The duplicate is the accepted price.
+- The root `lib/` stays for the author's own manual commands and for files that belong to no plugin.
 
 The exceptions, which live in the repos and are never deployed to `~/.claude`:
 
@@ -203,7 +202,7 @@ A hook is the enforcement layer under an instruction file: the file asks, the ho
 
 1. Write it in the owning plugin's `hooks/`, following the pattern of an existing hook in the plugin: drain stdin so Claude Code never blocks, then print one JSON object.
    `systemMessage` addresses the author, and a non-zero exit with a message on stderr blocks the
-   action. Import shared libraries after `sys.path.insert(0, os.path.expanduser("~/.claude/lib"))`.
+   action. Load helpers from the plugin's own folder (`sys.path.insert(0, <plugin root>/hooks/lib)`), never from `~/.claude/lib`.
 2. Register it in that plugin's `hooks/hooks.json` under the right event. Only the hooks that
    belong to no plugin (the terminal and app integrations) belong in `settings.json`.
    A `"type": "command"` entry also needs a section in the plugin's `hooks/COMMAND-HOOKS.md`

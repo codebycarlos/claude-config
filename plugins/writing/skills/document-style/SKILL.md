@@ -148,7 +148,7 @@ Read the domain's Notion skill, where there is one, before editing a page.
 ## Before it goes anywhere
 
 Write the document to a file, even where the destination is Notion or a ticket and no file is
-otherwise needed, then run `python3 ~/.claude/lib/slopcheck.py <file>`.
+otherwise needed, then run `python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/slopcheck.py <file>`.
 
 Every document gets two passes, and the second pass only removes. The first pass gets the content
 down. The second pass reads it as the reader, with one question per sentence: does this change

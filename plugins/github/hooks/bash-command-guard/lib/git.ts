@@ -273,7 +273,7 @@ async function foldProblem(ctx: Ctx, segment: string[], tokens: string[]) {
 
 async function dogfoodProblem(ctx: Ctx) {
   const top = await ctx.git(ctx.cwd, 'rev-parse', '--show-toplevel')
-  const slopcheck = `${ctx.home}/.claude/lib/slopcheck.py`
+  const slopcheck = `${ctx.pluginRoot}/scripts/slopcheck.py`
   if (!top || !CONFIG_REPOS.includes(basename(top)) || !(await ctx.exists(slopcheck))) {
     return undefined
   }

@@ -80,7 +80,7 @@ test('a commit staging a config instruction file with slopcheck hits is refused'
   const report = ['CONFIRMED (fix these)', '  WRITING.md:3 a banned phrase', '    detail', '', 'WATCHLIST'].join('\n')
   const { bash } = arrange($, on, {
     cwd: '/work/claude-config',
-    files: { [`${HOME}/.claude/lib/slopcheck.py`]: '', '/work/claude-config/WRITING.md': 'x' },
+    files: { [new URL('../../scripts/slopcheck.py', import.meta.url).pathname]: '', '/work/claude-config/WRITING.md': 'x' },
     proc: argv => {
       if (argv.includes('--show-toplevel')) {
         return { stdout: '/work/claude-config' }

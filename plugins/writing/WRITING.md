@@ -220,7 +220,7 @@ ease 60, the plain English level GOV.UK asks for
   `commit`, or `notion`, `pr`, `ticket`, `doc` for a document:
 
   ```sh
-  python3 ~/.claude/lib/slopcheck.py --for <dest> <file>; python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/readability.py <file>
+  python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/slopcheck.py --for <dest> <file>; python3 ${CLAUDE_PLUGIN_ROOT}/hooks/lib/readability.py <file>
   ```
 - Fix each hit by opening the file and rewriting the sentence. A blind search-and-replace passes
   the check and ships a broken sentence. The script's last line says who fixes it, and it depends
