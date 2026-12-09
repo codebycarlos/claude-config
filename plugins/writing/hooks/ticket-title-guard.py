@@ -101,16 +101,26 @@ def earlier_refusals(entries):
 
 
 def reply_text(entries):
-    """The assistant text written since the turn began, or None."""
-    texts = []
+    """The final message of the turn: assistant text after the last tool_use, or None.
+
+    Narration before a tool call is not the reply the author reads, so a bare
+    key there is not checked.
+    """
+    blocks = []
     for entry in reversed(entries):
         if starts_turn(entry):
             break
         if entry.get("type") != "assistant":
             continue
-        for block in entry.get("message", {}).get("content", []) or []:
-            if isinstance(block, dict) and block.get("type") == "text":
-                texts.append(block.get("text", ""))
+        blocks.extend(reversed(entry.get("message", {}).get("content", []) or []))
+    texts = []
+    for block in blocks:
+        if not isinstance(block, dict):
+            continue
+        if block.get("type") == "tool_use":
+            break
+        if block.get("type") == "text":
+            texts.append(block.get("text", ""))
     return "\n".join(reversed(texts)) if texts else None
 
 
