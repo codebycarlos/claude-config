@@ -97,6 +97,6 @@ export function report(drift: string[]): string | undefined {
   return (
     'CONFIG OUT OF STEP: what Claude Code reads from ~/.claude does not match ' +
     `the claude-config repo, so some rules may not be loaded.\n${lines}\n` +
-    '  Deploy with: python3 ~/Code/claude-config/scripts/deploy-config.py'
+    '  Deploy with: python3 ~/Code/claude-config/plugins/setup-maintenance/scripts/deploy-config.py'
   )
 }

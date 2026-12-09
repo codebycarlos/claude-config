@@ -2,14 +2,14 @@
 name: change-claude-setup
 description: How to change the author's Claude configuration - the instruction files, skills, hooks, agents and scripts in the claude-config repo. Covers where every file lives, deploying a change so it actually loads, and what to do when the repo and the deployed copy disagree. Use whenever editing anything under ~/.claude or ~/Code/claude-config, adding or changing a skill or hook, or when the session-start guard says the config is out of step.
 metadata:
-  version: "2.9.1"
+  version: "2.9.2"
 ---
 
 # Changing the Claude configuration
 
 The setup lives in `~/Code/claude-config` (public) and in private repos: `~/Code/claude-config-private`,
 the source of record for the author's own files, and one repo per domain that holds that domain's
-plugins and conventions. `scripts/deploy-config.py` deploys every repo whose `plugins/` the private
+plugins and conventions. `plugins/setup-maintenance/scripts/deploy-config.py` deploys every repo whose `plugins/` the private
 `settings.json` registers. Claude Code reads two kinds of output from them.
 
 Plain files
@@ -102,7 +102,7 @@ labels are registered with launchd.
    and carries no plugin prefix (Claude Code shows `plugin:name`). A hook or mod name ends in
    `-guard` (blocks), `-warn` (flags), `-rewrite` (changes input) or `-context`
    (adds text); a hook that mixes effects is split. Plugin names cannot start with `claude-`.
-2. Deploy it: `python3 ~/Code/claude-config/scripts/deploy-config.py`. That copies only what is
+2. Deploy it: `python3 ~/Code/claude-config/plugins/setup-maintenance/scripts/deploy-config.py`. That copies only what is
    safe, reports anything it left alone, registers the marketplaces, installs or updates every
    enabled plugin, and never removes a file from `~/.claude/hooks`, `~/.claude/scripts` or
    `~/.claude/lib`, and restores what it changed if a hook path in `settings.json` is missing

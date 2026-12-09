@@ -9,9 +9,9 @@ time the setup feels off. A check whose prerequisite is missing on this machine
 (no private half, no chezmoi, no Windows daemons) is skipped rather than failed,
 so the same script works on a colleague's copy.
 
-  python3 scripts/setup-doctor.py            # every check, one line each
-  python3 scripts/setup-doctor.py --quiet    # failures and skips only
-  python3 scripts/setup-doctor.py --only hooks conventions
+  python3 plugins/setup-maintenance/scripts/setup-doctor.py            # every check, one line each
+  python3 plugins/setup-maintenance/scripts/setup-doctor.py --quiet    # failures and skips only
+  python3 plugins/setup-maintenance/scripts/setup-doctor.py --only hooks conventions
 
 Exit status is 1 when any check fails, so a deploy script can stop on it.
 """
@@ -30,7 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from settings_example import public_example
 
-HERE = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parents[3]
 DEFAULT_REPO = HERE if (HERE / ".git").exists() else Path.home() / "Code" / "claude-config"
 
 IMPORT_SHIM = b"@AGENTS.md\n"
@@ -79,7 +79,7 @@ class Ctx:
     def halves(self):
         """The private half and every repo whose plugins/ folder the private settings.json registers."""
         if self._deploy is None:
-            path = self.repo / "scripts" / "deploy-config.py"
+            path = self.repo / "plugins" / "setup-maintenance" / "scripts" / "deploy-config.py"
             if not path.exists():
                 return [self.private] if self.private else []
             spec = importlib.util.spec_from_file_location("deploy_config", path)
@@ -108,9 +108,9 @@ class Ctx:
 
     @property
     def guard(self):
-        """The drift classification the deployed-config-guard mod uses, ported to scripts/config_drift.py."""
+        """The drift classification the deployed-config-guard mod uses, ported to config_drift.py."""
         if self._guard is None:
-            path = self.repo / "scripts" / "config_drift.py"
+            path = self.repo / "plugins" / "setup-maintenance" / "scripts" / "config_drift.py"
             if not path.exists():
                 raise Skip(f"{path} missing")
             spec = importlib.util.spec_from_file_location("config_drift", path)
@@ -287,7 +287,7 @@ def settings_example(ctx):
 
     try:
         if fold(private, True) != fold(example):
-            return ["run scripts/sync-settings.py, then commit both"]
+            return ["run plugins/setup-maintenance/scripts/sync-settings.py, then commit both"]
     except ValueError as exc:
         return [f"settings did not parse: {exc}"]
     return []

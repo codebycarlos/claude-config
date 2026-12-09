@@ -9,7 +9,7 @@ The example is for the public repo, so it keeps only the two setup marketplaces,
 plugins that come from them or from a public source, and no custom theme. Plugins of the
 private marketplace and of every other marketplace stay in the private settings.json.
 
-Usage: python3 scripts/sync-settings.py [--example-only]
+Usage: python3 plugins/setup-maintenance/scripts/sync-settings.py [--example-only]
 """
 
 import json
@@ -24,9 +24,9 @@ live = pathlib.Path.home() / ".claude" / "settings.json"
 # settings.json lives in the private half: its hook commands carry absolute
 # paths, so it names a home directory. The example beside this repo's other
 # files is written from it with the home directory replaced.
-private = pathlib.Path(__file__).resolve().parent.parent.parent / "claude-config-private"
+private = pathlib.Path(__file__).resolve().parents[3].parent / "claude-config-private"
 here = private / "settings.json"
-example = pathlib.Path(__file__).resolve().parent.parent / "settings.example.json"
+example = pathlib.Path(__file__).resolve().parents[3] / "settings.example.json"
 
 settings = json.loads(live.read_text())
 dropped = [k for k in VOLATILE if settings.pop(k, None) is not None]

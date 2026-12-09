@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 LIVE = Path.home() / ".claude"
-REPO = Path(__file__).resolve().parent.parent
+REPO = Path(__file__).resolve().parents[3]
 PRIVATE = REPO.parent / "claude-config-private"
 FOLDERS = ("hooks", "scripts", "lib")
 DEPLOYED = ("hooks", "lib")

@@ -13,10 +13,10 @@ Safe means one of:
 Anything else is left alone and printed. Pass --force to copy those too, which
 discards the deployed version.
 
-  python3 scripts/deploy-config.py            # copy what is safe, report the rest
-  python3 scripts/deploy-config.py --dry-run  # say what it would do
-  python3 scripts/deploy-config.py --force    # also overwrite local edits
-  python3 scripts/deploy-config.py --adopt    # pull a checkout's AGENTS.md edits back in
+  python3 plugins/setup-maintenance/scripts/deploy-config.py            # copy what is safe, report the rest
+  python3 plugins/setup-maintenance/scripts/deploy-config.py --dry-run  # say what it would do
+  python3 plugins/setup-maintenance/scripts/deploy-config.py --force    # also overwrite local edits
+  python3 plugins/setup-maintenance/scripts/deploy-config.py --adopt    # pull a checkout's AGENTS.md edits back in
 
 Skills, agents, hooks and mods are not copied: they ship as plugins from each
 half's plugins/ folder, which Claude Code installs from the marketplaces named
@@ -45,7 +45,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+REPO = Path(__file__).resolve().parents[3]
 LIVE = Path.home() / ".claude"
 # The half that names an employer, their products or colleagues lives in a
 # sibling private repo with the same layout. It is optional: without it this
@@ -606,7 +606,7 @@ def main():
         print(f"  PLUGIN-INSTRUCTIONS: {note}")
     if not args.dry_run:
         print("\nsetup-doctor:", flush=True)
-        subprocess.run([sys.executable, str(REPO / "scripts" / "setup-doctor.py"), "--quiet"])
+        subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "setup-doctor.py"), "--quiet"])
     return 1 if refused else 0
 
 

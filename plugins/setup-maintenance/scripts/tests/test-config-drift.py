@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that the drift comparison strips only the nodeterm app's hooks.
 
-Run with: python3 ~/Code/claude-config/scripts/tests/test-config-drift.py
+Run with: python3 ~/Code/claude-config/plugins/setup-maintenance/scripts/tests/test-config-drift.py
 """
 
 import importlib.util

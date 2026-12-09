@@ -4,7 +4,7 @@ description: Runs the health check over the Claude configuration and says what e
 context: fork
 model: sonnet
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Checking the Claude setup
@@ -15,9 +15,9 @@ symlink and so never loads, a sleep hold that outlived its session. Claude Code'
 checks the installation and cannot be extended, so this script sits beside it.
 
 ```sh
-python3 ~/Code/claude-config/scripts/setup-doctor.py            # every check, grouped
-python3 ~/Code/claude-config/scripts/setup-doctor.py --quiet    # failures and skips only
-python3 ~/Code/claude-config/scripts/setup-doctor.py --only hooks conventions
+python3 ~/Code/claude-config/plugins/setup-maintenance/scripts/setup-doctor.py            # every check, grouped
+python3 ~/Code/claude-config/plugins/setup-maintenance/scripts/setup-doctor.py --quiet    # failures and skips only
+python3 ~/Code/claude-config/plugins/setup-maintenance/scripts/setup-doctor.py --only hooks conventions
 ```
 
 `deploy-config.py` runs it after every deploy. A check needing something the machine lacks, such as the private half or
