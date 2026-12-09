@@ -2,7 +2,7 @@
 name: change-claude-setup
 description: How to change the author's Claude configuration - the instruction files, skills, hooks, agents and scripts in the claude-config repo. Covers where every file lives, deploying a change so it actually loads, and what to do when the repo and the deployed copy disagree. Use whenever editing anything under ~/.claude or ~/Code/claude-config, adding or changing a skill or hook, or when the session-start guard says the config is out of step.
 metadata:
-  version: "2.7.3"
+  version: "2.8.0"
 ---
 
 # Changing the Claude configuration
@@ -206,6 +206,9 @@ A hook is the enforcement layer under an instruction file: the file asks, the ho
    action. Import shared libraries after `sys.path.insert(0, os.path.expanduser("~/.claude/lib"))`.
 2. Register it in that plugin's `hooks/hooks.json` under the right event. Only the hooks that
    belong to no plugin (the terminal and app integrations) belong in `settings.json`.
+   A `"type": "command"` entry also needs a section in the plugin's `hooks/COMMAND-HOOKS.md`
+   naming its script, why a mod cannot do the job, and what would let it move. The health check
+   fails a command hook the file does not name.
 3. Bump the plugin version, deploy, then restart, since hooks load at startup.
 4. Check it fires, and check it stays quiet when it should. A guard that cries wolf gets ignored,
    which is worse than not having it: measure it against the author's own writing or config before

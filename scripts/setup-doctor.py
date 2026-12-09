@@ -44,7 +44,8 @@ PENDING_CLEANUP = {"concision-check.py", "github-skill-guard.py", "jscpd-turn.py
                    "slopcheck-last-message.py", "writing-as-me-reminder.py", "deployed-config-guard.py",
                    "merge-worktree-cleanup.py", "pr-description-guard.py", "uncommitted-work-guard.py",
                    "git-push-guard.py", "github-workflow-guard.py", "screen-guard.py", "concision-warn.py",
-                   "agent-brief-guard.py", "blocking-question-guard.py",
+                   "agent-brief-guard.py", "blocking-question-guard.py", "attribution-evidence-guard.py",
+                   "ticket-title-guard.py",
                    }
 # Moved into plugins; the deployed copies stay until every session has restarted. Exact paths
 # under the config dir, so a same-named file anywhere else still has to have a source.
@@ -516,6 +517,40 @@ def hook_commands_resolve(ctx):
         for ref in re.findall(r"\.claude/(hooks/[\w.-]+)", command):
             if not any((root / ref).exists() for root in ctx.roots):
                 problems.append(f"settings.json names {ref}, which is missing from the repo")
+    return problems
+
+
+def command_hook_scripts(plugin_path):
+    text = read_text(plugin_path / "hooks" / "hooks.json")
+    try:
+        data = json.loads(text) if text else {}
+    except ValueError:
+        return []
+    scripts = []
+    for groups in (data.get("hooks") or {}).values():
+        for group in groups:
+            for hook in group.get("hooks", []):
+                if hook.get("type") != "command":
+                    continue
+                names = re.findall(r"[\w.-]+\.(?:py|sh|md|ts|js)\b", hook.get("command", ""))
+                scripts.append(names[-1] if names else hook.get("command", "").split()[0])
+    return scripts
+
+
+@check("hooks", "every command hook says in COMMAND-HOOKS.md why it is not a mod")
+def command_hooks_explained(ctx):
+    problems = []
+    for root, name, plugin in ctx.plugin_dirs():
+        scripts = command_hook_scripts(plugin)
+        if not scripts:
+            continue
+        doc = read_text(plugin / "hooks" / "COMMAND-HOOKS.md")
+        if doc is None:
+            problems.append(f"{root.name}/plugins/{name}: command hooks with no hooks/COMMAND-HOOKS.md")
+            continue
+        for script in sorted(set(scripts)):
+            if script not in doc:
+                problems.append(f"{root.name}/plugins/{name}: hooks/COMMAND-HOOKS.md does not name {script}")
     return problems
 
 
