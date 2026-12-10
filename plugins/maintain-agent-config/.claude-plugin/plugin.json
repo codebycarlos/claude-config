@@ -1,0 +1,8 @@
+{
+  "name": "maintain-agent-config",
+  "version": "1.7.3",
+  "description": "Changing and checking the Claude configuration: how the repos deploy, the health check, the memory permanence guard and the deploy-drift guard",
+  "author": {
+    "name": "setup-maintenance"
+  }
+}

@@ -10,7 +10,7 @@ and the aim it could work against.
 - **Guidance lives in files, enforcement lives in hooks.** A rule that keeps being broken and that
   a script can check moves into a hook (`441fa3d: my Claude Code setup, with the rules that are
   enforced rather than asked`).
-- **Every rule has one home.** `CLAUDE.md` is an index with no rules of its own, `plugins/writing/WRITING.md`
+- **Every rule has one home.** `CLAUDE.md` is an index with no rules of its own, `plugins/check-writing-rules/WRITING.md`
   holds what binds chat, the `document-style` skill holds document-length rules, the voice file
   holds the author's registers, and slopcheck holds any phrasing a regex can catch.
 - **Context goes where the work needs it.** Everything imported with `@` loads on every request,

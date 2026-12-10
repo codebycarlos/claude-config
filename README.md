@@ -6,7 +6,7 @@ reminders, and spends tokens where the work needs them.
 ## Quick start
 
 ```sh
-python3 plugins/setup-maintenance/scripts/deploy-config.py
+python3 plugins/maintain-agent-config/scripts/deploy-config.py
 ```
 
 Restart Claude Code afterwards. The script copies the instruction files into `~/.claude`, registers
@@ -55,7 +55,7 @@ A rule lives in one place, because two copies diverge.
 ## Checks
 
 ```sh
-python3 plugins/setup-maintenance/scripts/setup-doctor.py
+python3 plugins/maintain-agent-config/scripts/setup-doctor.py
 claude plugin validate plugins/<name>
 ```
 

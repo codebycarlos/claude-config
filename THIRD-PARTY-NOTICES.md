@@ -5,7 +5,7 @@ by others and keeps its own licence.
 
 ## A11Y.md
 
-`plugins/ui-design/skills/accessibility-rules/references/` is a vendored copy of A11Y.md
+`plugins/design-ui-mockups/skills/accessibility-rules/references/` is a vendored copy of A11Y.md
 (https://github.com/fecarrico/A11Y.md). Its licence and copyright notice follow.
 
 ```
@@ -34,7 +34,7 @@ SOFTWARE.
 
 ## Sources behind the phrase checker
 
-`plugins/writing/SLOPCHECK-SOURCES.md` lists every external source that a rule in `plugins/writing/hooks/lib/slopcheck.py` draws on,
+`plugins/check-writing-rules/SLOPCHECK-SOURCES.md` lists every external source that a rule in `plugins/check-writing-rules/hooks/lib/slopcheck.py` draws on,
 with its licence. Where a rule is adapted from a source under CC BY 4.0, CC BY-SA 4.0, the Open
 Government Licence v3 or Apache 2.0, that source's attribution applies to the rule. Rules adapted
 from the Wikipedia page "Signs of AI writing" carry CC BY-SA 4.0, not MIT.

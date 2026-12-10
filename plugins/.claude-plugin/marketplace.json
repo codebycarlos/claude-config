@@ -6,22 +6,22 @@
   "plugins": [
     {
       "name": "check-writing-rules",
-      "source": "./writing",
+      "source": "./check-writing-rules",
       "description": "Writing rules enforced: reply length and phrasing checks, the slopcheck tool and emission guard, drafting in the author's voice, document style, the miss ledger, and the critic and fact-checker agents"
     },
     {
       "name": "guard-github-commands",
-      "source": "./github",
+      "source": "./guard-github-commands",
       "description": "GitHub guards: Bash command guards and rewrites, push, merge and PR-text guards and the stranded-work check"
     },
     {
       "name": "design-ui-mockups",
-      "source": "./ui-design",
+      "source": "./design-ui-mockups",
       "description": "UI and design work: Figma mockups and motion matching, and the UI claim guard"
     },
     {
       "name": "delegate-to-subagents",
-      "source": "./subagents",
+      "source": "./delegate-to-subagents",
       "description": "Subagent defaults: the haiku, sonnet, opus and web-research workers, and the model default rewrite"
     },
     {
@@ -31,7 +31,7 @@
     },
     {
       "name": "maintain-agent-config",
-      "source": "./setup-maintenance",
+      "source": "./maintain-agent-config",
       "description": "Changing and checking the Claude configuration: how the repos deploy, the health check, the memory permanence guard and the deploy-drift guard"
     }
   ],

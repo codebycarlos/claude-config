@@ -8,4 +8,4 @@ CHANGELOG*
 
 # The list of sources behind slopcheck's rules. It quotes the words each source
 # bans, so the checker fires on its own bibliography.
-plugins/writing/SLOPCHECK-SOURCES.md
+plugins/check-writing-rules/SLOPCHECK-SOURCES.md
