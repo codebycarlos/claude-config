@@ -107,7 +107,7 @@ CLI_MANAGED_KEYS = ("model", "effortLevel", "feedbackSurveyState")
 
 
 # Hook commands inside an app's own install belong to that app, which rewrites them itself.
-APP_HOOK_PREFIXES = (f"{Path.home()}/.nodeterm/", "$HOME/.nodeterm/")  # comparable() folds the home path
+APP_HOOK_PREFIXES = (f"{Path.home()}/.nodeterm/agent-hooks/", "$HOME/.nodeterm/agent-hooks/")  # comparable() folds the home path
 
 
 def app_owned(hook):

@@ -668,6 +668,120 @@ def plugin_validate(ctx):
     return problems
 
 
+# --- skill descriptions and names --------------------------------------------
+
+MAX_DESCRIPTION = 1024
+GENERIC_WORDS = {"work", "tools", "dev", "setup", "ui", "data", "review", "manage", "share", "helper",
+                 "utils", "files", "documents"}
+RESERVED_WORDS = {"claude", "anthropic"}
+# A name tied to Claude's own configuration may keep the word claude.
+CONFIG_WORDS = {"config", "setup", "settings"}
+# Plugins that fail the generic-word rule and wait on a decision to split, so they warn.
+AWAITING_SPLIT = {"dev-tools"}
+
+
+def unquote(value):
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+        inner = value[1:-1]
+        return inner.replace("''", "'") if value[0] == "'" else inner.replace('\\"', '"')
+    return value
+
+
+def frontmatter_fields(text):
+    """Top-level frontmatter keys, with `>-` and `|` blocks and continuation lines folded with spaces."""
+    lines = (text or "").splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}
+    fields, key, parts, block = {}, None, [], False
+
+    def close():
+        if key is not None:
+            value = " ".join(p for p in parts if p)
+            fields[key] = value if block else unquote(value)
+
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        if line[:1] not in (" ", "\t", "") and ":" in line:
+            close()
+            key, _, rest = line.partition(":")
+            rest = rest.strip()
+            block = rest[:1] in (">", "|")
+            parts = [] if block else [rest]
+        elif key is not None:
+            parts.append(line.strip())
+    close()
+    return fields
+
+
+def registered_plugins(ctx):
+    """(marketplace, plugin folder) for every plugin of every registered directory marketplace."""
+    found, seen = [], set()
+    markets = (ctx.settings().get("extraKnownMarketplaces") or {}).items()
+    for market, spec in markets:
+        root = Path(os.path.expanduser(((spec or {}).get("source") or {}).get("path") or ""))
+        text = read_text(root / ".claude-plugin" / "marketplace.json")
+        try:
+            entries = json.loads(text or "{}").get("plugins") or []
+        except ValueError:
+            continue
+        for entry in entries:
+            source = entry.get("source")
+            if not isinstance(source, str):
+                continue
+            folder = (root / source).resolve()
+            if folder in seen or not folder.is_dir():
+                continue
+            seen.add(folder)
+            found.append((market, folder))
+    return found
+
+
+def name_problems(kind, name, where):
+    words = [w for w in name.split("-") if w]
+    out = []
+    if not 2 <= len(words) <= 5:
+        out.append(f"{where}: {kind} name '{name}' has {len(words)} words, it needs two to five")
+    if words and all(w in GENERIC_WORDS for w in words):
+        out.append(f"{where}: {kind} name '{name}' is only generic words")
+    if RESERVED_WORDS & set(words) and not ("claude" in words and CONFIG_WORDS & set(words)):
+        out.append(f"{where}: {kind} name '{name}' holds the word claude or anthropic")
+    return out
+
+
+@check("hooks", "no SKILL.md description runs past 1024 characters")
+def description_length(ctx):
+    problems = []
+    for market, folder in registered_plugins(ctx):
+        for path in sorted(folder.glob("skills/*/SKILL.md")):
+            description = frontmatter_fields(read_text(path)).get("description", "")
+            where = f"{market}/{folder.name}/{path.parent.name}"
+            if not description:
+                problems.append(f"{where}: no description")
+            elif len(description) > MAX_DESCRIPTION:
+                problems.append(f"{where}: description is {len(description)} characters, the limit is {MAX_DESCRIPTION}")
+    return problems
+
+
+@check("hooks", "plugin and skill names have two to five words and no generic or reserved word")
+def name_rules(ctx):
+    problems = []
+    for market, folder in registered_plugins(ctx):
+        text = read_text(folder / ".claude-plugin" / "plugin.json")
+        try:
+            name = json.loads(text or "{}").get("name") or folder.name
+        except ValueError:
+            name = folder.name
+        found = name_problems("plugin", name, f"{market}/{name}")
+        if name in AWAITING_SPLIT:
+            found = [f"WARN {line}: awaiting a split decision" for line in found]
+        problems += found
+        for path in sorted(folder.glob("skills/*/SKILL.md")):
+            skill = frontmatter_fields(read_text(path)).get("name") or path.parent.name
+            problems += name_problems("skill", skill, f"{market}/{name}/{skill}")
+    return problems
+
+
 # --- conventions -------------------------------------------------------------
 
 def default_branch(checkout):
@@ -954,7 +1068,9 @@ def main():
             continue
         try:
             problems = fn(ctx)
-            status = "FAIL" if problems else "ok"
+            status = "ok"
+            if problems:
+                status = "FAIL" if any(not p.startswith("WARN ") for p in problems) else "warn"
         except Skip as exc:
             status, problems = "skip", [str(exc)]
         failed += status == "FAIL"

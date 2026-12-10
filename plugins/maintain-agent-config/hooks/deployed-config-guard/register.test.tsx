@@ -1,4 +1,5 @@
 import { expect, test } from 'claude-code/testing'
+import { comparable } from './logic'
 
 const HOME = '/home/x'
 const files: Record<string, string> = {
@@ -58,4 +59,19 @@ test('git failing never breaks session start', async ($, on) => {
   on('prompt.submit', (_: any, e: any) => ({ text: e.text, context: e.context }))
   await start($)
   expect((await submit($)).context ?? []).toEqual([])
+})
+
+test('settings.json compares equal when only the nodeterm agent hooks differ', () => {
+  const app = (h: string) => `if [ -r '${h}/.nodeterm/agent-hooks/claude.sh' ]; then sh '${h}/.nodeterm/agent-hooks/claude.sh'; fi`
+  const user = 'python3 /x/.nodeterm/foo.py'
+  const repo = { hooks: { PreToolUse: [{ hooks: [{ type: 'command', command: user }] }] } }
+  const live = {
+    hooks: {
+      PreToolUse: [{ hooks: [{ type: 'command', command: user }, { type: 'command', command: app(HOME) }] }],
+      Stop: [{ hooks: [{ type: 'command', command: app(HOME) }] }],
+    },
+  }
+  expect(comparable('settings.json', JSON.stringify(live), HOME)).toBe(comparable('settings.json', JSON.stringify(repo), HOME))
+  const other = { hooks: { Stop: [{ hooks: [{ type: 'command', command: 'sh /x/.nodeterm/other.sh' }] }] } }
+  expect(comparable('settings.json', JSON.stringify(other), HOME)).not.toBe(comparable('settings.json', '{"hooks":{}}', HOME))
 })

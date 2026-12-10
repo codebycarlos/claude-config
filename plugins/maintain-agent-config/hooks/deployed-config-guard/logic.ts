@@ -10,7 +10,7 @@ export const WATCHED_GLOBS = [
 const SKIP_PREFIXES = ['conventions/', 'daemons/', 'plugins/']
 const CLI_MANAGED_KEYS = ['model', 'effortLevel', 'feedbackSurveyState']
 // Hooks inside an app's own install belong to that app, which rewrites them itself.
-const APP_HOOK_PREFIXES = ['$HOME/.nodeterm/']
+const APP_HOOK_PREFIXES = ['$HOME/.nodeterm/agent-hooks/']
 
 function withoutAppHooks(hooks: any): any {
   const kept: any = {}
