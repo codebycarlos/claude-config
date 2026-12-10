@@ -106,48 +106,9 @@ IMPORT_SHIM = b"@AGENTS.md\n"
 CLI_MANAGED_KEYS = ("model", "effortLevel", "feedbackSurveyState")
 
 
-# Hook commands inside an app's own install belong to that app, which rewrites them itself.
-APP_HOOK_PREFIXES = (f"{Path.home()}/.nodeterm/agent-hooks/", "$HOME/.nodeterm/agent-hooks/")  # comparable() folds the home path
-
-
-def app_owned(hook):
-    command = hook.get("command", "")
-    return any(prefix in command for prefix in APP_HOOK_PREFIXES)
-
-
-def without_app_hooks(data):
-    """The hooks table with app-owned entries removed, and any group or event left empty."""
-    kept = {}
-    for event, groups in (data.get("hooks") or {}).items():
-        out = []
-        for group in groups:
-            hooks = [h for h in group.get("hooks", []) if not app_owned(h)]
-            if hooks:
-                out.append({**group, "hooks": hooks})
-        if out:
-            kept[event] = out
-    return kept
-
-
-def with_live_app_hooks(repo_raw, live_raw):
-    """The repo's settings.json bytes plus every app-owned hook entry from the live file."""
-    try:
-        repo, live = json.loads(repo_raw), json.loads(live_raw)
-    except (TypeError, ValueError):
-        return repo_raw
-    hooks = repo.setdefault("hooks", {})
-    for event, groups in (live.get("hooks") or {}).items():
-        for group in groups:
-            mine = [h for h in group.get("hooks", []) if app_owned(h)]
-            if not mine:
-                continue
-            target = next((g for g in hooks.setdefault(event, []) if g.get("matcher") == group.get("matcher")), None)
-            if target is None:
-                target = {**{k: v for k, v in group.items() if k != "hooks"}, "hooks": []}
-                hooks[event].append(target)
-            have = {h.get("command") for h in target["hooks"]}
-            target["hooks"] += [h for h in mine if h.get("command") not in have]
-    return (json.dumps(repo, indent=2, ensure_ascii=False) + "\n").encode()
+# Hook entries an app installs and owns: see app_hooks.py.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from app_hooks import owned as app_owned, without_app_hooks, with_live_app_hooks  # noqa: E402
 
 
 def comparable(rel, raw):

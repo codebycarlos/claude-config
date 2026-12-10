@@ -1,5 +1,5 @@
 import { expect, test } from 'claude-code/testing'
-import { comparable } from './logic'
+import { appHookMarkers, comparable } from './logic'
 
 const HOME = '/home/x'
 const files: Record<string, string> = {
@@ -74,4 +74,15 @@ test('settings.json compares equal when only the nodeterm agent hooks differ', (
   expect(comparable('settings.json', JSON.stringify(live), HOME)).toBe(comparable('settings.json', JSON.stringify(repo), HOME))
   const other = { hooks: { Stop: [{ hooks: [{ type: 'command', command: 'sh /x/.nodeterm/other.sh' }] }] } }
   expect(comparable('settings.json', JSON.stringify(other), HOME)).not.toBe(comparable('settings.json', '{"hooks":{}}', HOME))
+})
+
+test('settings.json compares equal when only hooks of another app, named in the markers file, differ', () => {
+  const markers = appHookMarkers('{"markers": ["SomeApp/outside/"]}')
+  const appHook = { type: 'command', command: "'/h/Library/SomeApp/outside/register.sh' start" }
+  const user = { type: 'command', command: 'python3 /x/foo.py' }
+  const repo = { hooks: { PreToolUse: [{ hooks: [user] }] } }
+  const live = { hooks: { PreToolUse: [{ hooks: [user] }], SessionStart: [{ hooks: [appHook] }] } }
+  expect(comparable('settings.json', JSON.stringify(live), HOME, markers)).toBe(comparable('settings.json', JSON.stringify(repo), HOME, markers))
+  expect(comparable('settings.json', JSON.stringify(live), HOME)).not.toBe(comparable('settings.json', JSON.stringify(repo), HOME))
+  expect(appHookMarkers('not json')).toEqual(['/.nodeterm/agent-hooks/'])
 })

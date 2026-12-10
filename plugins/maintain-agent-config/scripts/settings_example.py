@@ -1,5 +1,7 @@
 """The public view of a settings.json: what settings.example.json may carry."""
 
+from app_hooks import markers, owned, without_app_hooks
+
 PUBLIC_MARKETPLACES = ("claude-config", "claude-config-private")
 PUBLIC_PLUGIN_SOURCES = ("claude-config", "claude-plugins-official", "builtin")
 
@@ -22,26 +24,14 @@ APP_HOOK_MARKERS = ("/Library/Application Support/", "claude-island", ".kanban-c
 
 def app_installed(group):
     """A hook that belongs to a desktop app on the author's machine, which the setup does not own."""
-    return all(any(marker in h.get("command", "") for marker in APP_HOOK_MARKERS) for h in group.get("hooks") or [{}])
+    return all(any(marker in h.get("command", "") for marker in APP_HOOK_MARKERS) or owned(h) for h in group.get("hooks") or [{}])
 
 
 def without_nodeterm_hooks(settings):
-    """A copy of the settings without the hooks the nodeterm app installs, and any group left empty.
+    """A copy of the settings without the hooks the apps install, and any group left empty.
 
-    The app rewrites those itself on every launch, so the private repo does not track them.
+    The apps rewrite those themselves on every launch, so the private repo does not track them.
     """
     shown = dict(settings)
-    events = {}
-    for event, groups in (shown.get("hooks") or {}).items():
-        kept = []
-        for group in groups:
-            if "hooks" not in group:
-                kept.append(group)
-                continue
-            rest = [h for h in group["hooks"] if "/.nodeterm/agent-hooks/" not in h.get("command", "")]
-            if rest:
-                kept.append({**group, "hooks": rest})
-        if kept:
-            events[event] = kept
-    shown["hooks"] = events
+    shown["hooks"] = without_app_hooks(settings)
     return shown

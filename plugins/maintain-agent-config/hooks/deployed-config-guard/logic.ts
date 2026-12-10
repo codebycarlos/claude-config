@@ -9,14 +9,26 @@ export const WATCHED_GLOBS = [
 ]
 const SKIP_PREFIXES = ['conventions/', 'daemons/', 'plugins/']
 const CLI_MANAGED_KEYS = ['model', 'effortLevel', 'feedbackSurveyState']
-// Hooks inside an app's own install belong to that app, which rewrites them itself.
-const APP_HOOK_PREFIXES = ['$HOME/.nodeterm/agent-hooks/']
+// Hooks an app installs belong to that app, which rewrites them itself. The nodeterm folder is
+// built in; any other app's marker comes from app-hook-markers.json in the private half
+// (the same file the scripts read), so no product is named here.
+export const APP_HOOK_MARKERS = ['/.nodeterm/agent-hooks/']
 
-function withoutAppHooks(hooks: any): any {
+/** The built-in markers plus the strings of a parsed app-hook-markers.json. */
+export function appHookMarkers(fileText?: string): string[] {
+  try {
+    const extra = JSON.parse(fileText ?? '{}').markers
+    return [...APP_HOOK_MARKERS, ...(Array.isArray(extra) ? extra.filter((m: any) => typeof m === 'string' && m) : [])]
+  } catch {
+    return APP_HOOK_MARKERS
+  }
+}
+
+function withoutAppHooks(hooks: any, markers: string[]): any {
   const kept: any = {}
   for (const [event, groups] of Object.entries<any>(hooks ?? {})) {
     const out = groups
-      .map((g: any) => ({ ...g, hooks: (g.hooks ?? []).filter((h: any) => !APP_HOOK_PREFIXES.some(x => (h.command ?? '').includes(x))) }))
+      .map((g: any) => ({ ...g, hooks: (g.hooks ?? []).filter((h: any) => !markers.some(x => (h.command ?? '').includes(x))) }))
       .filter((g: any) => g.hooks.length)
     if (out.length) kept[event] = out
   }
@@ -39,14 +51,14 @@ function sorted(value: any): any {
 }
 
 /** Text to compare: a literal home path folded to $HOME, and the keys the CLI owns dropped from settings.json. */
-export function comparable(rel: string, raw: string | undefined, home: string): string | undefined {
+export function comparable(rel: string, raw: string | undefined, home: string, markers: string[] = APP_HOOK_MARKERS): string | undefined {
   if (raw === undefined) return raw
   const folded = raw.split(home).join('$HOME')
   if (rel.split('/').pop() !== 'settings.json') return folded
   try {
     const data = JSON.parse(folded)
     for (const key of CLI_MANAGED_KEYS) delete data[key]
-    data.hooks = withoutAppHooks(data.hooks)
+    data.hooks = withoutAppHooks(data.hooks, markers)
     return JSON.stringify(sorted(data))
   } catch {
     return folded

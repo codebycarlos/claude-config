@@ -1,5 +1,5 @@
 import type { Register } from 'claude-code'
-import { WATCHED_GLOBS, classify, classifyCheckout, comparable, report, watched } from './logic'
+import { WATCHED_GLOBS, appHookMarkers, classify, classifyCheckout, comparable, report, watched } from './logic'
 
 /**
  * Compares the config repos with ~/.claude at session start. session.start cannot add
@@ -59,12 +59,13 @@ async function drift($: any): Promise<string | undefined> {
     }
   }
 
+  const markers = appHookMarkers(await read(`${priv}/app-hook-markers.json`))
   const found: string[] = []
   const tracked = watched((await git(repo, ['ls-files', ...WATCHED_GLOBS])) ?? '')
   const results = await Promise.all(
     tracked.map(async rel => {
-      const repoNow = comparable(rel, await read(`${repo}/${rel}`), home)
-      const liveNow = comparable(rel, await read(`${live}/${rel}`), home)
+      const repoNow = comparable(rel, await read(`${repo}/${rel}`), home, markers)
+      const liveNow = comparable(rel, await read(`${live}/${rel}`), home, markers)
       if (repoNow === undefined || liveNow === undefined || repoNow === liveNow) {
         return classify(rel, { repo: repoNow, live: liveNow })
       }
@@ -72,7 +73,7 @@ async function drift($: any): Promise<string | undefined> {
       return classify(rel, {
         repo: repoNow,
         live: liveNow,
-        head: head === null ? null : comparable(rel, head, home),
+        head: head === null ? null : comparable(rel, head, home, markers),
         repoMs: await mtime(`${repo}/${rel}`),
         liveMs: await mtime(`${live}/${rel}`),
       })
