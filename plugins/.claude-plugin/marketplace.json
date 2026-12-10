@@ -43,6 +43,11 @@
       "name": "maintain-agent-config",
       "source": "./maintain-agent-config",
       "description": "Changing and checking the Claude configuration: how the repos deploy, the health check, the memory permanence guard and the deploy-drift guard"
+    },
+    {
+      "name": "add-local-instructions",
+      "source": "./add-local-instructions",
+      "description": "Add your own text to skills and agents of shared plugins"
     }
   ],
   "description": "The author's public Claude Code plugins: writing, GitHub workflow, PR review, UI design, subagents, Zed, transcript display, language-server wrapper, nodeterm and setup maintenance"

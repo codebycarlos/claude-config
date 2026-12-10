@@ -1,0 +1,15 @@
+{
+  "name": "add-local-instructions",
+  "version": "0.2.7",
+  "description": "Adds your own instructions to a skill or agent in a shared plugin, for you or for one repo, without forking the plugin.",
+  "author": {
+    "name": "claude-config"
+  },
+  "keywords": [
+    "skills",
+    "agents",
+    "hooks",
+    "instructions",
+    "customisation"
+  ]
+}
