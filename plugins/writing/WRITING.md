@@ -211,9 +211,17 @@ ease 60, the plain English level GOV.UK asks for
 
 ## Before it goes anywhere
 
-- The two checkers run on drafts and documents: copy I will send, a ticket, a PR description, a
-  page. A chat reply to me goes out without them. It still follows every rule in this file, and
-  it still carries no em dash or en dash.
+- Two checks run on every draft and document: copy I will send, a ticket, a PR description, a
+  page. That includes a draft you volunteer in a chat reply, or one I only asked a question
+  about ("what do we tell Lil?"). Run both without being asked, and show me the draft only after
+  both have passed. The chat reply around a draft goes out unchecked, and still follows every
+  rule in this file, including no em dash or en dash.
+  1. **slopcheck**, a script. You run it, fix each hit, and run it again until it is clean. It
+     catches phrasing, length and reading level.
+  2. **`writing-critic`**, a fresh-context agent. Once slopcheck is clean, send every draft that
+     leaves under my name to it with the file path and nothing else. It judges what a script
+     cannot, and stamps the text it passes. The Stop hook sends back a fenced draft that has no
+     stamp.
 - The two commands, joined by a semicolon so the reading level still prints when
   slopcheck finds hits and exits non-zero. Pass `--for` with where the copy is headed, so the
   ledger records the surface and the fix is sent to the right hand: `chat` (the default), `slack`,
@@ -252,7 +260,8 @@ ease 60, the plain English level GOV.UK asks for
   - A draft I am going to copy out comes back whole, fenced as before.
   - Never repeat the hook's own wording back to me: the line is a summary, and I have already read the hook on screen.
 - Hand over copy meant for another surface as one copy-pasteable block per comment, wrapped in a
-  four-backtick fence or a blockquote so my copy shortcut can find it.
+  four-backtick fence so my copy shortcut can find it. A blockquote is for quoting what someone
+  else wrote: the Stop hook exempts it from the critic stamp, so a draft in one skips the pass.
 - Hand over a file meant for me to open at the folder the domain's rules name, and give that path in the reply. With no domain rule in context, ask where it belongs. Nothing is opened on my screen (a Finder window, a browser tab, an artifact, an app) until I say yes to it, and a path in the scratchpad or `/tmp` is for your working files only.
 - Swap a delivered file in whole: write the new version to a temp file and `mv` it over the old one, never let ffmpeg or a script write onto the delivered path. A clip open in Finder's preview plays black when overwritten underneath it although the file is intact. A video reported black or broken gets a check for a rewrite while open (`lsof | grep <folder>`) before any change to the encode.
 - Build a UI mock-up on the Design canvas (the Artifact tool's `quickstart` with `intent:
