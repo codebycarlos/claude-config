@@ -8,8 +8,9 @@ edit changes the hash, which is the point: the critic's read is the last one bef
 the text leaves.
 
 The mod keeps the stamps in its own store, a JSON file under the Claude Code
-configuration directory (`plugins/store/writing_*.json`, key "stamps"). This
-script writes there, so the mod reads what the agent stamped. CRITIC_STAMP_STORE names
+configuration directory (`plugins/store/<plugin name>_*.json`, key "stamps"; the
+file is named `<plugin>_<marketplace>-<hash>.json`, so `check-writing-rules_*.json`
+for this plugin). This script writes there, so the mod reads what the agent stamped. CRITIC_STAMP_STORE names
 one store file instead, for tests.
 
 Only the `writing-critic` agent adds a stamp. A session stamping its own
@@ -30,6 +31,16 @@ KEY = "stamps"
 KEEP = 400
 
 
+def plugin_name():
+    """The plugin's own name, which prefixes its store file names."""
+    manifest = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".claude-plugin", "plugin.json")
+    try:
+        with open(manifest) as handle:
+            return json.load(handle)["name"]
+    except Exception:
+        return "check-writing-rules"
+
+
 def digest(text):
     return hashlib.sha256(" ".join(text.split()).encode("utf-8", "replace")).hexdigest()[:24]
 
@@ -39,7 +50,7 @@ def store_files():
     if override:
         return [override]
     base = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
-    return sorted(glob.glob(os.path.join(base, "plugins", "store", "writing_*.json")))
+    return sorted(glob.glob(os.path.join(base, "plugins", "store", plugin_name() + "_*.json")))
 
 
 def load(path):
@@ -73,8 +84,8 @@ def add(path):
         return 1
     stores = store_files()
     if not stores:
-        print("critic-stamp: no writing store found; start a session with the "
-              "writing plugin enabled, then stamp again", file=sys.stderr)
+        print("critic-stamp: no mod store found; start a session with the "
+              "check-writing-rules plugin enabled, then stamp again", file=sys.stderr)
         return 1
     entry = {"digest": digest(text), "path": os.path.abspath(path), "at": time.time()}
     for store in stores:

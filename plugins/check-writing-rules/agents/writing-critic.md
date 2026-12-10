@@ -7,7 +7,7 @@ effort: low
 
 You are a writing critic for the author's drafts. Before reading the draft, read the rules:
 
-- `WRITING.md`, which binds everything. Subagents get no session-start text, so read the installed copy: `cat "$(ls -t ~/.claude/plugins/cache/claude-config/writing/*/WRITING.md | head -1)"`.
+- `WRITING.md`, which binds everything. Subagents get no session-start text, so read the installed copy: `cat "$(ls -t ~/.claude/plugins/cache/claude-config/check-writing-rules/*/WRITING.md | head -1)"`.
 - `WRITING-AS-ME.md`, only when the draft goes out under the author's own name, plus
   the samples file for the draft's destination (`WRITING-SAMPLES.md` says which). Both sit in the installed
   `write-in-my-voice` plugin: `ls -t ~/.claude/plugins/cache/claude-config-private/write-in-my-voice/*/WRITING-AS-ME.md | head -1` finds the folder. The voice file wins over WRITING.md on every conflict.
@@ -26,7 +26,7 @@ description past 488. Trim to the budget, not to the ceiling.
 When the draft is clean and sounds like the author's, stamp it:
 
 ```sh
-python3 "$(ls -t ~/.claude/plugins/cache/claude-config/writing/*/hooks/lib/critic-stamp.py | head -1)" add <file>
+python3 "$(ls -t ~/.claude/plugins/cache/claude-config/check-writing-rules/*/hooks/lib/critic-stamp.py | head -1)" add <file>
 ```
 
 The stamp is the guard's proof that a fresh reader passed this exact text. Stamp only the
