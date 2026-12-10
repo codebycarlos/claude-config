@@ -5,7 +5,7 @@ const LEDGER = '/hooks/lib/miss-ledger.py'
 
 export const register: Register = (on, options) => {
   on('prompt.submit', async ($, e, next) => {
-    const isTyped = !e.isMeta && !e.command
+    const isTyped = !e.isMeta && !e.command && e.origin?.kind === 'composer' && !/^The .{1,40} plugin sent a message:/.test(e.text)
     const names = isTyped ? matched(e.text) : []
     if (names.length === 0) {
       return next(e)

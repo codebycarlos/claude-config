@@ -61,3 +61,21 @@ test('live: a failing ledger still adds the skill pointer and never blocks', liv
   expect(result.drop).toBeUndefined()
 })
 
+
+test('live: a hit from a plugin-submitted prompt adds nothing', live, async ($, on) => {
+  const runs: any[][] = []
+  host(on, runs)
+  bottom(on, [])
+  const result = await $.prompt.submit({ text: 'You did it again', wait: false, origin: { kind: 'plugin' } } as any)
+  expect(result.context ?? []).toEqual([])
+  expect(runs).toEqual([])
+})
+
+test('live: a composer prompt that quotes a plugin message adds nothing', live, async ($, on) => {
+  const runs: any[][] = []
+  host(on, runs)
+  bottom(on, [])
+  const result = await $.prompt.submit(submitted('The writing plugin sent a message: write it again, you did it again'))
+  expect(result.context ?? []).toEqual([])
+  expect(runs).toEqual([])
+})
