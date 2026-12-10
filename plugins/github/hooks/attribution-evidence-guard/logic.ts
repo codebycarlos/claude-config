@@ -9,8 +9,8 @@
 // quote. A summary of the thread is not enough, since the summary is what goes
 // wrong.
 //
-// Names come from the reviewer profiles' headings and the GitHub login map in
-// memory, so no name is written here.
+// Names come from the default list and the GitHub login map in memory, so no
+// name is written here.
 
 const VERB = new RegExp(
   '\\b(?:argued|said|asked(?: for)?|pushed (?:back|for)|wanted|suggested|objected|raised|rejected|' +
@@ -64,11 +64,6 @@ export function followUp(miss: string): string {
     `"${miss}". Fetch the whole thread, then write the reply again with the comment's link and its ` +
     'exact words as a quote, or drop the claim.'
   )
-}
-
-// First line of a reviewer profile: "# Name ...".
-export function headingName(text: string): string | undefined {
-  return /^#\s+(\S+)/.exec(text.split('\n')[0] ?? '')?.[1]
 }
 
 // Names from the GitHub login map: "login = Full Name (...)".

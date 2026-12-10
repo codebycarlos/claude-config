@@ -37,9 +37,9 @@ IMPORT_SHIM = b"@AGENTS.md\n"
 VOLATILE_SETTINGS_KEYS = ("model", "effortLevel", "feedbackSurveyState")
 # Paths the deploy copies, so an untracked file matching one of these is a file
 # that will never reach ~/.claude however many times the deploy runs.
-DEPLOYED_PREFIXES = ("hooks/", "lib/", "plugins/", "writing-samples/", "reviewers/")
+DEPLOYED_PREFIXES = ("hooks/", "lib/", "plugins/", "writing-samples/")
 NOISE = ("__pycache__", ".DS_Store", ".pyc")
-DEPLOY_GLOBS = ("*.md", "writing-samples/*.md", "reviewers/*.md", "hooks/*", "lib/*")
+DEPLOY_GLOBS = ("*.md", "writing-samples/*.md", "hooks/*", "lib/*")
 PENDING_CLEANUP = {"concision-check.py", "github-skill-guard.py", "jscpd-turn.py", "oxlint-edit.py",
                    "slopcheck-last-message.py", "writing-as-me-reminder.py", "deployed-config-guard.py",
                    "merge-worktree-cleanup.py", "pr-description-guard.py", "uncommitted-work-guard.py",
@@ -792,7 +792,7 @@ def instruction_files_clean(ctx):
     script = slopcheck_path(ctx)
     problems = []
     for root in ctx.roots:
-        files = [root / p for p in git_lines(root, "ls-files", "*.md") if not p.startswith(("writing-samples/", "reviewers/", "plugins/write-in-my-voice/writing-samples/"))]
+        files = [root / p for p in git_lines(root, "ls-files", "*.md") if not p.startswith(("writing-samples/", "plugins/write-in-my-voice/writing-samples/"))]
         if not files:
             continue
         try:

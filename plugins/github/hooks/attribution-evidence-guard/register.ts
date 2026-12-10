@@ -1,5 +1,5 @@
 import type { Register } from 'claude-code'
-import { DEFAULT_PEOPLE, followUp, headingName, mapNames, unbacked } from './logic'
+import { DEFAULT_PEOPLE, followUp, mapNames, unbacked } from './logic'
 
 export const register: Register = on => {
   let answeringFollowUp = false
@@ -32,14 +32,6 @@ async function loadPeople($: any): Promise<Set<string>> {
   const found = new Set(DEFAULT_PEOPLE)
   const home = (await $.env.get('HOME').catch(() => undefined)) ?? ''
   const base = `${home}/.claude`
-  try {
-    for (const entry of await $.fs.list(`${base}/reviewers`)) {
-      if (entry.name.endsWith('.md')) {
-        const name = headingName(await $.fs.read(`${base}/reviewers/${entry.name}`).catch(() => ''))
-        if (name) found.add(name)
-      }
-    }
-  } catch {}
   try {
     for (const project of await $.fs.list(`${base}/projects`)) {
       const file = `${base}/projects/${project.name}/memory/github-login-name-map.md`

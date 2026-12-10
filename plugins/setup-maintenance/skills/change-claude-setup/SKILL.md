@@ -2,7 +2,7 @@
 name: change-claude-setup
 description: How to change the author's Claude configuration - the instruction files, skills, hooks, agents and scripts in the claude-config repo. Covers where every file lives, deploying a change so it actually loads, and what to do when the repo and the deployed copy disagree. Use whenever editing anything under ~/.claude or ~/Code/claude-config, adding or changing a skill or hook, or when the session-start guard says the config is out of step.
 metadata:
-  version: "2.9.2"
+  version: "2.10.0"
 ---
 
 # Changing the Claude configuration
@@ -101,7 +101,22 @@ labels are registered with launchd.
    Names: kebab-case everywhere. A skill or agent name says what it does and what it acts on,
    and carries no plugin prefix (Claude Code shows `plugin:name`). A hook or mod name ends in
    `-guard` (blocks), `-warn` (flags), `-rewrite` (changes input) or `-context`
-   (adds text); a hook that mixes effects is split. Plugin names cannot start with `claude-`.
+   (adds text); a hook that mixes effects is split.
+
+   A plugin name follows these rules, each with its reason:
+   - Verb and thing, as in `review-pull-requests`, so the name says what the plugin does and what it acts on.
+   - Name the system or product it touches, so two plugins that do the same job on different systems do not collide.
+   - No generic word standing alone as the name or its subject (work, tools, dev, setup, ui, data, review, manage, share, helper, utils, files, documents). Such a word fits every plugin, so it routes none of them.
+   - The plugin is the whole job and each skill is one step of it, so a skill name carries no plugin prefix.
+   - Kebab-case: lowercase letters, digits and hyphens, at most 64 characters, two to five words, since the limit is what `claude plugin validate --strict` enforces and longer names stop working as names.
+   - Anthropic reserves the words `claude` and `anthropic`: a plugin name containing either fails `claude plugin validate --strict`, and a plugin name may not start with `claude-`, `anthropic-` or `cc-plugin-`. One deliberate exception: a skill name tied to Claude's own configuration, such as `change-claude-setup`, may keep the word.
+
+   A skill `description` is at most 1024 characters, in the third person, and says what the
+   skill does and when to use it, because the model chooses the skill from that text alone.
+   Sources: the Agent Skills best practices
+   (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) and the
+   plugins reference (https://code.claude.com/docs/en/plugins-reference). The ai-marketplace
+   repo's `CLAUDE.md` holds the same rule on purpose, so the two copies change together.
 2. Deploy it: `python3 ~/Code/claude-config/plugins/setup-maintenance/scripts/deploy-config.py`. That copies only what is
    safe, reports anything it left alone, registers the marketplaces, installs or updates every
    enabled plugin, and never removes a file from `~/.claude/hooks`, `~/.claude/scripts` or

@@ -2,7 +2,7 @@
 name: brief-a-subagent
 description: How to brief a subagent and what you owe its output before relaying or pushing it. Load before any Agent spawn (the Agent tool refuses a spawn until this skill is loaded), and before reviewing a subagent's result.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Briefing a subagent
@@ -34,5 +34,5 @@ You own what the subagent produced. Before you push it, relay it, or report it d
 - Read the agent's tool record for work outside the brief (files it was not asked to touch, commits or pushes it was not asked to make), and report anything you find rather than letting it ride.
 - Check every claim you relay: mark what was run against what was read, and test one instance of any rule or measurement again before it reaches the author or a document. Relayed claims have fallen apart on first contact (a "rule" contradicted by its own source, a bench result explained by a wrong flag).
 - A subagent's mistake reported by the author is a brief-writing failure first. Fix the output, then fix the brief pattern in this skill's sources or in memory.
-- A mistake the author spots in any piece of work means reviewing that whole piece again, since it probably holds more. Fix the reported spot, then run a fresh pass over the artefact it came from (a `review-work:adversarial-reviewer` for a document or a PR) and report what else it found.
+- A mistake the author spots in any piece of work means reviewing that whole piece again, since it probably holds more. Fix the reported spot, then run a fresh pass over the artefact it came from (a `review-pull-requests:adversarial-reviewer` for a document or a PR) and report what else it found.
 - A notice that an agent is "completed" can mean it ended its turn while its own background check keeps running, and the notice says "waiting on its own background work" when so. Never kill a build until its agent's latest notice is a final report; only builds left by a stopped or finished agent are safe to kill, by PID.

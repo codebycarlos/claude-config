@@ -4,7 +4,7 @@ In force before every Agent spawn and whenever you coordinate agents or long com
 
 ## What always gets delegated
 
-A review meant to prove the work wrong is sent to a fresh `review-work:adversarial-reviewer` agent, never to the session that
+A review meant to prove the work wrong is sent to a fresh `review-pull-requests:adversarial-reviewer` agent, never to the session that
 wrote the work or has already read it. The whole value is the independent read: a session
 holding its own reasoning defends it, so the same session grading its own diff writes a
 summary and calls it a challenge. This holds for a PR, a branch, a document or a single claim,

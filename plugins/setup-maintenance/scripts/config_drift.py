@@ -20,7 +20,6 @@ LIVE = Path.home() / ".claude"
 WATCHED_GLOBS = (
     "*.md",
     "writing-samples/*.md",
-    "reviewers/*.md",
     "hooks/*",
     "lib/*",
     "settings.json",

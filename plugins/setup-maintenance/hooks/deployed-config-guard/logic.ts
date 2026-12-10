@@ -1,7 +1,6 @@
 export const WATCHED_GLOBS = [
   '*.md',
   'writing-samples/*.md',
-  'reviewers/*.md',
   'hooks/*',
   'lib/*',
   'settings.json',
