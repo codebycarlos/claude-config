@@ -22,15 +22,15 @@ version changes.
 
 | Plugin | Repo | Holds |
 |---|---|---|
-| `writing` | public | reply and slop checks, voice and document skills, the critic agents |
-| `github` | public | Bash command guards, push, merge and PR-text guards |
-| `ui-design` | public | mockups, Figma motion, UI proof and previews |
-| `subagents` | public | the Sonnet, Opus and web-research workers, the model default |
+| `check-writing-rules` | public | reply and slop checks, voice and document skills, the critic agents |
+| `guard-github-commands` | public | Bash command guards, push, merge and PR-text guards |
+| `design-ui-mockups` | public | mockups, Figma motion, UI proof and previews |
+| `delegate-to-subagents` | public | the Sonnet, Opus and web-research workers, the model default |
 | `dev-tools` | public | Zed, session sharing, debugging, quiet transcript |
-| `setup-maintenance` | public | this skill, the health check, the memory guard and the deploy guard |
+| `maintain-agent-config` | public | this skill, the health check, the memory guard and the deploy guard |
 | a domain's plugin | that domain's own repo (`claude-config-carescribe` for CareScribe work) | that domain's skills, guards and rules, loaded only in its folders |
 
-A plugin that serves one domain belongs in that domain's repo, whether or not its name carries the product (`work-linear-tickets`, `manage-pull-requests`).
+A plugin that serves one domain belongs in that domain's repo, whether or not its name carries the product.
 
 Every plugin carries what it needs in its own folder and loads it relative to its own root (`plugins/<plugin>/hooks/lib/`, or its `scripts/`).
 
@@ -140,7 +140,7 @@ prompt in that session, whatever `settings.json` says now. The order below keeps
 
 ## When the guard says the config is out of step
 
-The `deployed-config-guard` hook of `setup-maintenance` runs at session start and names each file that differs. Read
+The `deployed-config-guard` hook of `maintain-agent-config` runs at session start and names each file that differs. Read
 what it says:
 
 - **"in the repo, never deployed"** and **"the repo copy is behind"**: run the deploy script.

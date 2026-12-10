@@ -1,4 +1,4 @@
-# Command hooks in setup-maintenance
+# Command hooks in maintain-agent-config
 
 Every hook in this plugin is a TypeScript mod except the one below. It is a `"type": "command"`
 entry in `hooks/hooks.json`.

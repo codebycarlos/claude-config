@@ -1,6 +1,6 @@
 {
-  "name": "subagents",
-  "version": "1.9.0",
+  "name": "delegate-to-subagents",
+  "version": "1.9.1",
   "description": "Subagent defaults: the haiku, sonnet, opus and web-research workers, and the model default rewrite",
   "author": {
     "name": "claude-config"

@@ -9,7 +9,7 @@ working conventions live in each repo and are loaded there.
 
 Read these. Each governs a different thing.
 
-**The `writing` plugin's `WRITING.md`**: how you write anything for me: chat replies, plans,
+**The `check-writing-rules` plugin's `WRITING.md`**: how you write anything for me: chat replies, plans,
 summaries, research docs, status reports. A session-start hook puts it in context, so it is always
 in force, on every message.
 
@@ -22,7 +22,7 @@ in force, on every message.
 - A prompt that looks like a copy task gets a reminder naming the files.
 - The files load on demand, so they do not spend context on every turn.
 
-**The `document-style` skill (`writing` plugin)**: the extra rules a long-form document needs (research doc, Notion
+**The `document-style` skill (`check-writing-rules` plugin)**: the extra rules a long-form document needs (research doc, Notion
 page, ticket body, README, runbook): structure, formatting per destination, procedures, and
 editing a document that already exists. It does not repeat `WRITING.md`, so a document follows
 both.
@@ -33,15 +33,15 @@ loads the one belonging to the directory the session starts in, so a session sta
 `platform-wrapper` gets none: open the sub-repo's file yourself. It is not imported here because
 the path differs per repo.
 
-**The `setup-maintenance` plugin's `REMEMBERING.md`**: what memory may hold and what belongs in the
+**The `maintain-agent-config` plugin's `REMEMBERING.md`**: what memory may hold and what belongs in the
 setup instead. A hook injects it when you write or edit a memory file, so read it there before
 saving anything.
 
-**The `setup-maintenance` plugin's `SPENDING.md`**: what to check, and what to ask me, before running
+**The `maintain-agent-config` plugin's `SPENDING.md`**: what to check, and what to ask me, before running
 anything that bills me per call. Claude's own token spend is guarded elsewhere; this covers
 everybody else's meter. A session-start hook puts it in context.
 
-**The `brief-a-subagent` skill (`subagents` plugin)**: how you brief a subagent and what you owe its
+**The `brief-a-subagent` skill (`delegate-to-subagents` plugin)**: how you brief a subagent and what you owe its
 output before pushing or relaying it. Load it before any Agent spawn; the Agent tool refuses a
 spawn until it is loaded. The rules needed before a spawn (parallel work, keeping me posted,
 working with me) arrive at session start from the same plugin.
@@ -56,7 +56,7 @@ order is written down. Highest authority first:
    every point of conflict. My registers use emoji, fragments and shorthand, all of which
    `WRITING.md` bans. That is not a conflict to resolve, the voice file wins. Exclamation marks
    are the exception: I use them, but you never add one to copy for me.
-3. **`WRITING.md` (`writing`), for everything else you write.** The floor under all writing, including copy in
+3. **`WRITING.md` (`check-writing-rules`), for everything else you write.** The floor under all writing, including copy in
    my voice, on every point `WRITING-AS-ME.md` is silent about.
 4. **The `document-style` skill.** It adds document rules to `WRITING.md` rather than overriding it.
    The two are deduplicated on purpose: a rule lives in one file or the other, never both, so

@@ -2,9 +2,9 @@ import { expect, test } from 'claude-code/testing'
 import { arrange, verdict } from '../bash-command-common/testing'
 import { githubCalls, isWrite } from './register'
 
-const ENABLED = { '/work/.claude/settings.local.json': JSON.stringify({ enabledPlugins: { 'manage-pull-requests@some-marketplace': true } }) }
+const ENABLED = { '/work/.claude/settings.local.json': JSON.stringify({ enabledPlugins: { 'manage-team-pull-requests@some-marketplace': true } }) }
 const CWD = '/work/repo/sub'
-const LOADED = [{ role: 'assistant', text: '', toolUses: [{ tool_use_id: 't', tool: 'Skill', input: { skill: 'manage-pull-requests:manage-pull-requests' } }] }]
+const LOADED = [{ role: 'assistant', text: '', toolUses: [{ tool_use_id: 't', tool: 'Skill', input: { skill: 'manage-team-pull-requests:manage-pull-requests' } }] }]
 
 function session($: unknown, on: any, id: string, messages: unknown[] | (() => never) = [], files: Record<string, string> = ENABLED) {
   const world = arrange($, on, { files, cwd: CWD })

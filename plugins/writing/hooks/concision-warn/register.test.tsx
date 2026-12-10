@@ -13,7 +13,7 @@ async function setup($: any, on: any, world: World = {}) {
     files[HOME + '/.claude/run/concision-state.json'] = world.state
   }
   on('session.start', (_: any, e: any) => ({ cwd: e.cwd }))
-  on('tool.register', () => ({ value: { tool: 'mcp__writing__slopcheck' } }))
+  on('tool.register', () => ({ value: { tool: 'mcp__check-writing-rules__slopcheck' } }))
   on('env.get', (_: any, e: any) => ({ value: e.name === 'HOME' ? HOME : undefined }))
   on('clock.now', () => ({ value: 1_000_000_000_000 }))
   on('fs.read', (_: any, e: any) => (e.path in files ? { value: files[e.path]! } : { deny: 'ENOENT' }))

@@ -27,11 +27,11 @@
     "cc-plugin-you-should-know@builtin": true,
     "swift-lsp@claude-plugins-official": true,
     "dev-tools@claude-config": true,
-    "subagents@claude-config": true,
-    "setup-maintenance@claude-config": true,
-    "ui-design@claude-config": true,
-    "writing@claude-config": true,
-    "github@claude-config": true
+    "delegate-to-subagents@claude-config": true,
+    "maintain-agent-config@claude-config": true,
+    "design-ui-mockups@claude-config": true,
+    "check-writing-rules@claude-config": true,
+    "guard-github-commands@claude-config": true
   },
   "extraKnownMarketplaces": {
     "claude-config": {

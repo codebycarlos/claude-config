@@ -43,7 +43,7 @@ async function setup($: any, on: any, world: World = {}) {
   on('tool.register', (_: any, e: any) => {
     seen.registered.push(e.name)
 
-    return { value: { tool: 'mcp__writing__slopcheck' } }
+    return { value: { tool: 'mcp__check-writing-rules__slopcheck' } }
   })
   on('env.get', (_: any, e: any) => ({ value: e.name === 'HOME' ? HOME : e.name === 'CLAUDE_SKIP_WRITING_CHECKS' && world.skip ? '1' : undefined }))
   on('store.get', () => ({ value: world.noStore ? undefined : stamps }))
@@ -182,7 +182,7 @@ test('a published page with no stamp is refused', async ($, on) => {
 
 test('the slopcheck tool checks text for a destination and scores it', async ($, on) => {
   const seen = await setup($, on)
-  await call($, { tool: 'mcp__writing__slopcheck', text: 'Draft text.', for: 'slack' })
+  await call($, { tool: 'mcp__check-writing-rules__slopcheck', text: 'Draft text.', for: 'slack' })
   const argvs = seen.run.map(argv => argv.join(' '))
   expect(argvs.some(argv => argv.startsWith('python3 ') && argv.endsWith('/hooks/lib/slopcheck.py --for slack -'))).toBe(true)
   expect(argvs.some(argv => argv.startsWith('python3 ') && argv.endsWith('/hooks/lib/readability.py -'))).toBe(true)

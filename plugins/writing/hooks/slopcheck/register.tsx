@@ -37,7 +37,7 @@ export const register: Register = on => {
     return reason ? { deny: reason } : next(e)
   }).catch(($, e, next) => next(e))
 
-  on('tool.run', { tool: 'mcp__writing__slopcheck' }, async ($, e) => {
+  on('tool.run', { tool: 'mcp__check-writing-rules__slopcheck' }, async ($, e) => {
     const out = await runScripts($, e)
 
     return out.isError ? { deny: out.text } : { result: out.text }

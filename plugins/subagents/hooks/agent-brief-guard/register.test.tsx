@@ -19,7 +19,7 @@ test('refused before the skill loads', async ($, on) => {
 
 test('allowed after a successful Skill call', async ($, on) => {
   await setup($, on)
-  await skill($, 'subagents:brief-a-subagent')
+  await skill($, 'delegate-to-subagents:brief-a-subagent')
   expect((await spawn($)).deny).toBe(undefined)
 })
 
@@ -37,5 +37,5 @@ test('still refused after a failed Skill call', async ($, on) => {
 
 test('writing-critic is exempt', async ($, on) => {
   await setup($, on)
-  expect((await spawn($, { subagent_type: 'writing:writing-critic' })).deny).toBe(undefined)
+  expect((await spawn($, { subagent_type: 'check-writing-rules:writing-critic' })).deny).toBe(undefined)
 })

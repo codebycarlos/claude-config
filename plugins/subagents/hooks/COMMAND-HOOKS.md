@@ -1,4 +1,4 @@
-# Command hooks in subagents
+# Command hooks in delegate-to-subagents
 
 Every hook in this plugin is a TypeScript mod except the one below. It is a `"type": "command"`
 entry in `hooks/hooks.json`.

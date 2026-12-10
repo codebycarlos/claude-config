@@ -5,7 +5,7 @@ type Verdict = { deny: string } | { note: string } | undefined
 type Kind = 'read' | 'write'
 
 const SKILL_NAME = /(^|:)manage-pull-requests$/
-const PLUGIN_KEY = 'manage-pull-requests@'
+const PLUGIN_KEY = /^manage-(?:[a-z]+-)?pull-requests@/
 const OPERATORS = new Set(['|', '||', '&&', ';', '&', '(', ')', '{', '}', '|&'])
 const READ_VERBS = new Set(['view', 'list', 'diff', 'status', 'checks', 'watch', 'search', 'browse'])
 const NON_WRITE_GROUPS = new Set(['auth', 'search', 'help'])
@@ -102,7 +102,7 @@ async function skillEnabled($: any, cwd: string) {
       } catch {
         continue
       }
-      if (Object.entries(plugins).some(([key, value]) => key.startsWith(PLUGIN_KEY) ? value === true : false)) {
+      if (Object.entries(plugins).some(([key, value]) => PLUGIN_KEY.test(key) ? value === true : false)) {
         return true
       }
     }
