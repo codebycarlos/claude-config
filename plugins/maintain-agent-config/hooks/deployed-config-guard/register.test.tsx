@@ -1,5 +1,5 @@
 import { expect, test } from 'claude-code/testing'
-import { appHookMarkers, comparable } from './logic'
+import { appHookMarkers, appPluginKeys, comparable } from './logic'
 
 const HOME = '/home/x'
 const files: Record<string, string> = {
@@ -85,4 +85,13 @@ test('settings.json compares equal when only hooks of another app, named in the 
   expect(comparable('settings.json', JSON.stringify(live), HOME, markers)).toBe(comparable('settings.json', JSON.stringify(repo), HOME, markers))
   expect(comparable('settings.json', JSON.stringify(live), HOME)).not.toBe(comparable('settings.json', JSON.stringify(repo), HOME))
   expect(appHookMarkers('not json')).toEqual(['/.nodeterm/agent-hooks/'])
+})
+
+test('settings.json compares equal when only an app-owned plugin key differs', () => {
+  const keys = appPluginKeys('{"app_plugin_keys": ["some-app@some-app"]}')
+  const repo = { enabledPlugins: { 'a@b': true } }
+  const live = { enabledPlugins: { 'a@b': true, 'some-app@some-app': true } }
+  expect(comparable('settings.json', JSON.stringify(live), HOME, [], keys)).toBe(comparable('settings.json', JSON.stringify(repo), HOME, [], keys))
+  expect(comparable('settings.json', JSON.stringify(live), HOME)).not.toBe(comparable('settings.json', JSON.stringify(repo), HOME))
+  expect(appPluginKeys('not json')).toEqual([])
 })

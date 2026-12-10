@@ -108,7 +108,7 @@ CLI_MANAGED_KEYS = ("model", "effortLevel", "feedbackSurveyState")
 
 # Hook entries an app installs and owns: see app_hooks.py.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from app_hooks import owned as app_owned, without_app_hooks, with_live_app_hooks  # noqa: E402
+from app_hooks import owned as app_owned, without_app_hooks, without_app_plugins, with_live_app_hooks  # noqa: E402
 
 
 def comparable(rel, raw):
@@ -126,6 +126,8 @@ def comparable(rel, raw):
     for key in CLI_MANAGED_KEYS:
         data.pop(key, None)
     data["hooks"] = without_app_hooks(data)
+    if "enabledPlugins" in data:
+        data["enabledPlugins"] = without_app_plugins(data)
     return json.dumps(data, sort_keys=True).encode()
 
 

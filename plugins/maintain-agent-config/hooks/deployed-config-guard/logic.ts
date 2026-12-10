@@ -24,6 +24,16 @@ export function appHookMarkers(fileText?: string): string[] {
   }
 }
 
+/** The enabledPlugins keys an app owns, from "app_plugin_keys" in the same file. */
+export function appPluginKeys(fileText?: string): string[] {
+  try {
+    const keys = JSON.parse(fileText ?? '{}').app_plugin_keys
+    return Array.isArray(keys) ? keys.filter((k: any) => typeof k === 'string' && k) : []
+  } catch {
+    return []
+  }
+}
+
 function withoutAppHooks(hooks: any, markers: string[]): any {
   const kept: any = {}
   for (const [event, groups] of Object.entries<any>(hooks ?? {})) {
@@ -51,7 +61,7 @@ function sorted(value: any): any {
 }
 
 /** Text to compare: a literal home path folded to $HOME, and the keys the CLI owns dropped from settings.json. */
-export function comparable(rel: string, raw: string | undefined, home: string, markers: string[] = APP_HOOK_MARKERS): string | undefined {
+export function comparable(rel: string, raw: string | undefined, home: string, markers: string[] = APP_HOOK_MARKERS, pluginKeys: string[] = []): string | undefined {
   if (raw === undefined) return raw
   const folded = raw.split(home).join('$HOME')
   if (rel.split('/').pop() !== 'settings.json') return folded
@@ -59,6 +69,7 @@ export function comparable(rel: string, raw: string | undefined, home: string, m
     const data = JSON.parse(folded)
     for (const key of CLI_MANAGED_KEYS) delete data[key]
     data.hooks = withoutAppHooks(data.hooks, markers)
+    if (data.enabledPlugins) data.enabledPlugins = Object.fromEntries(Object.entries(data.enabledPlugins).filter(([k]) => !pluginKeys.includes(k)))
     return JSON.stringify(sorted(data))
   } catch {
     return folded

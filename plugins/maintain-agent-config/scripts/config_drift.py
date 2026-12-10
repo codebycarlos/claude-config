@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from app_hooks import without_app_hooks  # noqa: E402
+from app_hooks import without_app_hooks, without_app_plugins  # noqa: E402
 
 REPO = Path.home() / "Code" / "claude-config"
 LIVE = Path.home() / ".claude"
@@ -110,6 +110,8 @@ def comparable(rel, raw):
         return raw
     for key in CLI_MANAGED_KEYS:
         data.pop(key, None)
+    if "enabledPlugins" in data:
+        data["enabledPlugins"] = without_app_plugins(data)
     if isinstance(data.get("hooks"), dict):
         data["hooks"] = without_app_hooks(data)
         if not data["hooks"]:

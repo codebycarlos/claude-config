@@ -1,6 +1,6 @@
 """The public view of a settings.json: what settings.example.json may carry."""
 
-from app_hooks import markers, owned, without_app_hooks
+from app_hooks import markers, owned, without_app_hooks, without_app_plugins
 
 PUBLIC_MARKETPLACES = ("claude-config", "claude-config-private")
 PUBLIC_PLUGIN_SOURCES = ("claude-config", "claude-plugins-official", "builtin")
@@ -34,4 +34,6 @@ def without_nodeterm_hooks(settings):
     """
     shown = dict(settings)
     shown["hooks"] = without_app_hooks(settings)
+    if "enabledPlugins" in settings:
+        shown["enabledPlugins"] = without_app_plugins(settings)
     return shown

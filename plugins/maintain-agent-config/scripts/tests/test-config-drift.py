@@ -83,5 +83,19 @@ with tempfile.TemporaryDirectory() as tmp:
     os.environ["APP_HOOK_MARKERS_FILE"] = str(Path(tmp) / "missing.json")
     check("without the data file only nodeterm is an app", deploy.app_owned(other), False)
 
+# An app-owned enabledPlugins key: ignored when comparing, carried over on a write
+with tempfile.TemporaryDirectory() as tmp:
+    marker_file = Path(tmp) / "app-hook-markers.json"
+    marker_file.write_text(json.dumps({"app_plugin_keys": ["some-app@some-app"]}))
+    os.environ["APP_HOOK_MARKERS_FILE"] = str(marker_file)
+    rb3 = json.dumps({"enabledPlugins": {"a@b": True, "some-app@some-app": False}}).encode()
+    lb3 = json.dumps({"enabledPlugins": {"a@b": True, "some-app@some-app": True}}).encode()
+    check("drift ignores the app-owned plugin key", drift.comparable("settings.json", lb3), drift.comparable("settings.json", rb3))
+    check("deploy ignores the app-owned plugin key", deploy.comparable("settings.json", lb3), deploy.comparable("settings.json", rb3))
+    check("private body drops the app-owned plugin key", without_nodeterm_hooks(json.loads(lb3))["enabledPlugins"], {"a@b": True})
+    check("another plugin key still counts", deploy.comparable("settings.json", json.dumps({"enabledPlugins": {"a@b": False}}).encode()) == deploy.comparable("settings.json", lb3), False)
+    check("write carries the live plugin key", json.loads(deploy.with_live_app_hooks(rb3, lb3))["enabledPlugins"]["some-app@some-app"], True)
+    check("write adds the key when the repo lacks it", json.loads(deploy.with_live_app_hooks(b'{"enabledPlugins": {"a@b": true}}', lb3))["enabledPlugins"]["some-app@some-app"], True)
+
 print("FAIL" if failed else "ok")
 sys.exit(1 if failed else 0)
