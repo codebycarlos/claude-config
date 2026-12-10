@@ -8,7 +8,7 @@ description: >-
   your changes"). It carries the one command that keeps being missed, `zed
   --diff`, and the `open-zed-diff` tool that builds the trees a git range needs before it goes through it.
 metadata:
-  version: "2.2.1"
+  version: "2.2.2"
 ---
 
 # Showing the user something in Zed

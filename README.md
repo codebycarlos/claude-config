@@ -28,7 +28,9 @@ folder, so you can copy one on its own.
 | `delegate-to-subagents` | Sonnet, Opus, Haiku and web-research workers with model and effort pinned |
 | `maintain-agent-config` | `change-claude-setup`, `check-claude-setup`, the deploy and doctor scripts, the memory guard |
 | `design-ui-mockups` | `design-canvas-mockup`, `match-figma-motion`, a guard against unverified UI claims |
-| `dev-tools` | `open-in-zed`, a quiet transcript display, a TypeScript language server wrapper |
+| `open-diffs-in-zed` | `open-in-zed` and the `open-zed-diff` tool |
+| `quiet-transcript-display` | a quiet transcript display |
+| `wrap-typescript-language-server` | a TypeScript language server wrapper that caps the Node heap |
 
 ## Where a rule goes
 

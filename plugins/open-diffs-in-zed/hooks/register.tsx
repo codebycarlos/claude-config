@@ -1,11 +1,11 @@
 import type { Register } from 'claude-code'
 
-const TOOL = (name: string) => new RegExp(`^mcp__dev-tools__${name}$`)
+const TOOL = (name: string) => new RegExp(`^mcp__open-diffs-in-zed__${name}$`)
 const LOCKFILE = /(^|\/)(bun\.lock|package-lock\.json|yarn\.lock|pnpm-lock\.yaml)$/
 const ZED_DIFF_FILE = /(^|[\s;&|(])zed\s+(?:(?:-[a-z]+|--[a-z-]+)\s+)*[^\s;&|]*\.diff(\s|$|[;&|)])/
 
 const OPEN_DIFF_DENY =
-  'Opening a .diff file in Zed shows plain text with no highlighting or per-file view. Call the open-zed-diff tool (mcp__dev-tools__open-zed-diff) with the two revisions instead.'
+  'Opening a .diff file in Zed shows plain text with no highlighting or per-file view. Call the open-zed-diff tool (mcp__open-diffs-in-zed__open-zed-diff) with the two revisions instead.'
 
 type OpenDiffInput = { from: string; to?: string; name?: string }
 

@@ -25,9 +25,19 @@
       "description": "Subagent defaults: the haiku, sonnet, opus and web-research workers, and the model default rewrite"
     },
     {
-      "name": "dev-tools",
-      "source": "./dev-tools",
-      "description": "Developer tools: open diffs and files in Zed, the quiet transcript display and the TypeScript language server wrapper"
+      "name": "open-diffs-in-zed",
+      "source": "./open-diffs-in-zed",
+      "description": "Open diffs and files in Zed: the open-in-zed skill and the open-zed-diff tool that builds the trees a git range needs"
+    },
+    {
+      "name": "quiet-transcript-display",
+      "source": "./quiet-transcript-display",
+      "description": "Quiet transcript display: hides routine tool rows so the transcript shows what matters"
+    },
+    {
+      "name": "wrap-typescript-language-server",
+      "source": "./wrap-typescript-language-server",
+      "description": "A typescript-language-server wrapper that caps the Node heap and runs the real binary"
     },
     {
       "name": "maintain-agent-config",
@@ -35,5 +45,5 @@
       "description": "Changing and checking the Claude configuration: how the repos deploy, the health check, the memory permanence guard and the deploy-drift guard"
     }
   ],
-  "description": "The author's public Claude Code plugins: writing, GitHub workflow, PR review, UI design, subagents, developer tools, nodeterm and setup maintenance"
+  "description": "The author's public Claude Code plugins: writing, GitHub workflow, PR review, UI design, subagents, Zed, transcript display, language-server wrapper, nodeterm and setup maintenance"
 }

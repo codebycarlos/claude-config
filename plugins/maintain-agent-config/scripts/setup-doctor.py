@@ -144,6 +144,9 @@ class Ctx:
                 folder = manifest.parent.parent
                 if folder.is_symlink():
                     continue
+                ignored = git(root, "check-ignore", "-q", str(manifest.relative_to(root)))
+                if ignored is not None and ignored.returncode == 0:
+                    continue  # kept on disk for live sessions, untracked and excluded
                 found.append((root, folder.name, folder))
         return found
 
@@ -677,7 +680,7 @@ RESERVED_WORDS = {"claude", "anthropic"}
 # A name tied to Claude's own configuration may keep the word claude.
 CONFIG_WORDS = {"config", "setup", "settings"}
 # Plugins that fail the generic-word rule and wait on a decision to split, so they warn.
-AWAITING_SPLIT = {"dev-tools"}
+AWAITING_SPLIT = set()
 
 
 def unquote(value):

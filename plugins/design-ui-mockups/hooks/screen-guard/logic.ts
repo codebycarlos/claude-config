@@ -19,7 +19,7 @@ export const OVERRIDE = 'SCREEN_OK=1'
 export const ASK_TOOLS = [
   'mcp__claude-in-chrome__navigate',
   'mcp__claude-in-chrome__tabs_create_mcp',
-  'mcp__dev-tools__open-zed-diff',
+  'mcp__open-diffs-in-zed__open-zed-diff',
 ]
 export const ASK = "This puts something on the author's screen."
 export const REFUSED =

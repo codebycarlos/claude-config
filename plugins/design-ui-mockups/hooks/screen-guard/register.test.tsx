@@ -54,7 +54,7 @@ const CASES: Array<[string, string, Record<string, unknown>, 'ask' | 'deny' | 'a
   ['an artifact publish', 'Artifact', { action: 'publish', file_path: 'a.html' }, 'allow'],
   ['a browser navigate', 'mcp__claude-in-chrome__navigate', { url: 'https://x' }, 'ask'],
   ['a browser tab', 'mcp__claude-in-chrome__tabs_create_mcp', {}, 'ask'],
-  ['the Zed diff tool', 'mcp__dev-tools__open-zed-diff', { from: 'main' }, 'ask'],
+  ['the Zed diff tool', 'mcp__open-diffs-in-zed__open-zed-diff', { from: 'main' }, 'ask'],
 ]
 
 for (const [name, tool, input, want] of CASES) {

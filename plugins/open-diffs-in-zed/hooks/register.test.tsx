@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-const OPEN = 'mcp__dev-tools__open-zed-diff'
+const OPEN = 'mcp__open-diffs-in-zed__open-zed-diff'
 
 const ok = (stdout = '', exitCode = 0, stderr = '') => ({ value: { exitCode, stdout, stderr, isStdoutTruncated: false, isStderrTruncated: false } })
 

@@ -1,0 +1,8 @@
+{
+  "name": "wrap-typescript-language-server",
+  "version": "1.0.0",
+  "description": "A typescript-language-server wrapper that caps the Node heap (TS_LSP_MAX_MB, default 2048) and runs the real binary",
+  "author": {
+    "name": "claude-config"
+  }
+}
