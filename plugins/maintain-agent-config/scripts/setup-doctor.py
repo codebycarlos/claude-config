@@ -28,6 +28,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import app_hooks  # noqa: E402
 from settings_example import public_example
 
 HERE = Path(__file__).resolve().parents[3]
@@ -740,6 +741,15 @@ def registered_plugins(ctx):
     return found
 
 
+def app_owned_markets():
+    """Marketplaces an app ships and rewrites, listed under "skip_name_check" in app-hook-markers.json."""
+    try:
+        data = json.loads(app_hooks.markers_file().read_text(encoding="utf-8"))
+        return {m for m in data.get("skip_name_check") or [] if isinstance(m, str)}
+    except (OSError, ValueError, AttributeError):
+        return set()
+
+
 def name_problems(kind, name, where):
     words = [w for w in name.split("-") if w]
     out = []
@@ -769,7 +779,10 @@ def description_length(ctx):
 @check("hooks", "plugin and skill names have two to five words and no generic or reserved word")
 def name_rules(ctx):
     problems = []
+    skipped = app_owned_markets()
     for market, folder in registered_plugins(ctx):
+        if market in skipped:
+            continue
         text = read_text(folder / ".claude-plugin" / "plugin.json")
         try:
             name = json.loads(text or "{}").get("name") or folder.name
