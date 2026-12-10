@@ -128,3 +128,70 @@ test('a failing slopcheck runner lets the reply through', async ($, on) => {
   expect(shown).toEqual([DRAFT_BAD])
   expect(seen.length).toBe(1)
 })
+
+const UNSTAMPED = 'Here it is.\n````\nThe fix is in.\n````'
+const STAMPED = 'Here it is.\n````\nThe fix has landed.\n````'
+const QUOTED = 'Here it is.\n> The fix is in.'
+
+function digestOnly() {
+  slop = stdin => {
+    const stamped = JSON.parse(stdin).raw.includes('landed')
+    return { value: { exitCode: 0, stdout: JSON.stringify({ problem: null, digests: [stamped ? 'd-stamped' : 'd-unstamped'] }), stderr: '' } }
+  }
+}
+
+function skipValue(name: string, skip: boolean) {
+  if (name !== 'CLAUDE_SKIP_WRITING_CHECKS') return undefined
+  return skip ? '1' : undefined
+}
+
+function stampStore(on: any, digests: string[] | undefined, skip = false) {
+  on('store.get', () => ({ value: digests?.map(digest => ({ digest })) }))
+  on('env.get', (_: any, e: any) => ({ value: skipValue(e.name, skip) }))
+}
+
+test('a fenced draft with no critic stamp is retried and the unstamped text is never shown', async ($, on) => {
+  const session = mock.session(on)
+  const seen: string[] = []
+  bottom(on, [UNSTAMPED, STAMPED], seen)
+  host(on, () => '')
+  digestOnly()
+  stampStore(on, ['d-stamped'])
+  const { shown } = await run($)
+  expect(seen).toEqual([UNSTAMPED, STAMPED])
+  expect(shown).toEqual([STAMPED])
+  expect(JSON.stringify(session.appended()[0].message)).toContain('no critic stamp')
+})
+
+test('a blockquote draft needs no critic stamp', async ($, on) => {
+  const seen: string[] = []
+  bottom(on, [QUOTED], seen)
+  host(on, () => '')
+  digestOnly()
+  stampStore(on, [])
+  const { shown } = await run($)
+  expect(shown).toEqual([QUOTED])
+  expect(seen.length).toBe(1)
+})
+
+test('CLAUDE_SKIP_WRITING_CHECKS lets an unstamped fenced draft through', async ($, on) => {
+  const seen: string[] = []
+  bottom(on, [UNSTAMPED], seen)
+  host(on, () => '')
+  digestOnly()
+  stampStore(on, [], true)
+  const { shown } = await run($)
+  expect(shown).toEqual([UNSTAMPED])
+  expect(seen.length).toBe(1)
+})
+
+test('a missing stamp store lets the draft through', async ($, on) => {
+  const seen: string[] = []
+  bottom(on, [UNSTAMPED], seen)
+  host(on, () => '')
+  digestOnly()
+  stampStore(on, undefined)
+  const { shown } = await run($)
+  expect(shown).toEqual([UNSTAMPED])
+  expect(seen.length).toBe(1)
+})
