@@ -241,7 +241,7 @@ ease 60, the plain English level GOV.UK asks for
   it was too long and 10 said it sounded like AI. A status update that ran to 500 words has to
   earn every one of them.
 - The budgets, and what the Stop hook measures a reply against: 105 words for Slack, 120 for a
-  review comment, 195 for a chat reply, 325 for a pull request description, 195 for a ticket,
+  review comment, 195 for a chat reply, 650 for a pull request description, 195 for a ticket,
   52 for a commit message, 1560 for a document. The Slack, review, pull request and ticket budgets were first set from my own
   writing in the `writing-samples/` folder of the voice plugin, and I have since raised them by about 30% because newer
   models keep replies concise on their own.

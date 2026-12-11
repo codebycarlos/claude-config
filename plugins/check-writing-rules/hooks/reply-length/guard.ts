@@ -1,5 +1,5 @@
 // Word budgets per surface, and the multiple past which a reply goes back for a rewrite.
-export const BUDGETS: Record<string, number> = { slack: 105, review: 120, chat: 195, pr: 325, ticket: 195, doc: 1560 }
+export const BUDGETS: Record<string, number> = { slack: 105, review: 120, chat: 195, pr: 650, ticket: 195, doc: 1560 }
 export const DEFAULT_SURFACE = 'chat'
 export const BLOCK_OVER_BUDGET = 2.5
 export const BLOCK_OVER_TURN_BUDGET = 3

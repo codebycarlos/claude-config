@@ -34,7 +34,7 @@ export const CEILINGS: Record<string, number> = {
   review: 156,
   slack: 260,
   ticket: 260,
-  pr: 488,
+  pr: 1625,
   customer: 325,
   doc: 2340,
 }

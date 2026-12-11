@@ -21,7 +21,7 @@ Where the brief asks for fixes, edit the file the brief names and nothing else.
 
 Length is part of the read. `WRITING.md` gives the budget per surface, and the emission guard
 refuses a commit message past 105 words, a comment past 156, a Slack message past 260 and a PR
-description past 488. Trim to the budget, not to the ceiling.
+description past 1625. Trim to the budget, not to the ceiling. A pull request description keeps its list of commits, since the repo's PR rules require it as the opening section.
 
 When the draft is clean and sounds like the author's, stamp it:
 
