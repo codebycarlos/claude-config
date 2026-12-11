@@ -7,6 +7,7 @@ import {
   LABEL,
   LONG_OVERRIDE,
   SETUP_REPO,
+  SKIP_OVERRIDE,
   cdDirectory,
   extract,
   firstGroup,
@@ -153,7 +154,9 @@ export async function guard($: Dollar, e: Event, cwd: string | undefined, memo: 
   if (!isExtracted(tool)) {
     return undefined
   }
-  if ((await $.env.get('CLAUDE_SKIP_WRITING_CHECKS')) === '1') {
+  const isSkipped =
+    (await $.env.get('CLAUDE_SKIP_WRITING_CHECKS')) === '1' || SKIP_OVERRIDE.test(String(e.command ?? ''))
+  if (isSkipped) {
     return undefined
   }
   const home = (await $.env.get('HOME')) ?? ''

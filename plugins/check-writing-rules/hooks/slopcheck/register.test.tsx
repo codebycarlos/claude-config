@@ -151,6 +151,13 @@ test('the skip switch skips every check', async ($, on) => {
   expect(seen.helper.length).toBe(0)
 })
 
+test('the skip switch in the command skips every check', async ($, on) => {
+  const seen = await setup($, on, {})
+  const answer: any = await call($, { tool: 'Bash', command: 'CLAUDE_SKIP_WRITING_CHECKS=1 git commit -m "chore: tidy the helper"' })
+  expect(answer.deny).toBeUndefined()
+  expect(seen.helper.length).toBe(0)
+})
+
 
 
 
