@@ -130,8 +130,10 @@ fluently as true ones. Every claim you write starts from that distrust and has t
   another file. Give the reader the current version of a fact and nothing about how it got there.
   slopcheck catches the position-pointing wordings. The test: if someone pushes an unrelated
   commit tomorrow, does this sentence become false?
-- Second person and active voice. Say who does the action. "We" and "our" are right when the
-  company is the actor.
+- Choose the person by where the text goes.
+  - **Tickets, documents, PR descriptions and commit messages:** impersonal. Make the thing the subject, not the writer or the team: "The test window showed 2 of 2 clicks working", "The fix has not been run on 42", "Likely cause:". Avoid "I", "we" and "our" in these. Name who acted only where the reader needs it.
+  - **Chat and Slack:** "we" for work a team did together, "I" for work only you did. Check who did the work before writing "we".
+  - **Instructions to the reader:** second person ("you").
 - Put the condition before the instruction.
 - Present tense. Single verbs. One meaning available for every "it" and "this". The same word for
   the same thing throughout, including its capitalisation.
