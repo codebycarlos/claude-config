@@ -15,7 +15,6 @@ const EDITORS = new Set(['zed', 'code', 'cursor'])
 const APP_TARGET = /\.app\/?$/
 const SHOWS =
   /\bwebbrowser\.open|\bpython3?\s+-m\s+webbrowser|\bheadless\s*[:=]\s*(False|false)\b|--headed\b|\bosascript\b.*\bactivate\b|\bxdg-open\b/
-export const OVERRIDE = 'SCREEN_OK=1'
 export const ASK_TOOLS = [
   'mcp__claude-in-chrome__navigate',
   'mcp__claude-in-chrome__tabs_create_mcp',
@@ -24,8 +23,7 @@ export const ASK_TOOLS = [
 export const ASK = "This puts something on the author's screen."
 export const REFUSED =
   "Refused: this brings a window in front of the author's apps. Draw it through the " +
-  "project's test runner or render offscreen. A guided check the author asked for: " +
-  `put ${OVERRIDE} in the command.`
+  "project's test runner or render offscreen."
 
 export type Decision = { kind: 'ask' | 'deny'; reason: string } | undefined
 
@@ -180,7 +178,11 @@ const hasLetter = (flags: string[], letters: string) =>
   flags.some(flag => [...letters].some(letter => flag.includes(letter)))
 const basename = (path: string) => path.replace(/\/+$/, '').split('/').pop() ?? ''
 
-export function segmentShows(words: string[]): boolean {
+const ENV_ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/
+
+export function segmentShows(allWords: string[]): boolean {
+  const first = allWords.findIndex(word => !ENV_ASSIGNMENT.test(word))
+  const words = first === -1 ? [] : allWords.slice(first)
   const command = words.length ? basename(words[0]!) : ''
   if (EDITORS.has(command)) {
     return true
@@ -195,9 +197,6 @@ export function segmentShows(words: string[]): boolean {
 }
 
 export function bashDecision(command: string): Decision {
-  if (command.includes(OVERRIDE)) {
-    return undefined
-  }
   const writesForwardCode = FORWARD.test(command) && WRITES_CODE.test(command)
   const scratch = TEMP_PATH.test(command) || !CODE_TREE.test(command)
   if (writesForwardCode && scratch) {
